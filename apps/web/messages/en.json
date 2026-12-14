@@ -1,0 +1,12 @@
+{
+  "Metadata": {
+    "title": "UyumKontrol",
+    "description": "Regulatory compliance checks for network and security changes"
+  },
+  "Home": {
+    "title": "UyumKontrol",
+    "subtitle": "Before changing a device, see the relevant regulation articles, what to do and not to do, and which evidence to keep.",
+    "comingSoon": "The platform is under development.",
+    "disclaimer": "UyumKontrol is a decision support tool, not legal advice."
+  }
+}

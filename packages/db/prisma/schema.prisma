@@ -1,0 +1,11 @@
+// UyumKontrol veri modeli.
+// Faz 0: yalnızca bağlantı ve pgvector eklentisi. Domain modelleri Faz 1'de eklenecek.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
