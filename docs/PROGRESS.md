@@ -17,7 +17,7 @@ Kabul kriterleri:
 - [x] `pnpm dev` ile boş uygulama açılıyor (Türkçe ana sayfa, `/api/health` 200)
 - [x] `pnpm test` yeşil (8 test: unit + DB entegrasyon + i18n anahtar eşitliği)
 - [x] `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm test:e2e` (3 test) lokalde yeşil
-- [ ] CI yeşil (PR üzerinde doğrulanacak)
+- [x] CI yeşil (PR #1)
 
 Faz 1 öncesi açık ürün soruları (alan uzmanı kararı bekleniyor):
 
