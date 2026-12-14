@@ -1,0 +1,12 @@
+{
+  "Metadata": {
+    "title": "UyumKontrol",
+    "description": "Ağ ve güvenlik değişiklikleri için mevzuat uyum kontrol platformu"
+  },
+  "Home": {
+    "title": "UyumKontrol",
+    "subtitle": "Cihazda değişiklik yapmadan önce ilgili mevzuat maddelerini, yapılması ve yapılmaması gerekenleri ve saklanacak kanıtları görün.",
+    "comingSoon": "Platform geliştirme aşamasında.",
+    "disclaimer": "UyumKontrol bir karar destek aracıdır, hukuki görüş değildir."
+  }
+}
