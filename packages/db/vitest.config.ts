@@ -4,6 +4,7 @@ export default defineProject({
   test: {
     name: "db",
     environment: "node",
+    fileParallelism: false,
     include: ["src/**/*.test.ts"],
   },
 });
