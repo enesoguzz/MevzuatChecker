@@ -42,6 +42,7 @@ export default async function RuleTrialPage({
   const sp = (await searchParams) as SearchParams;
   const t = await getTranslations("Admin");
   const tOutcome = await getTranslations("Outcome");
+  const tStatus = await getTranslations("Status");
   const db = getPrisma();
 
   const opId = values(sp.op)[0] ?? "";
@@ -88,7 +89,7 @@ export default async function RuleTrialPage({
               {operations.map((o) => (
                 <option key={o.id} value={o.id}>
                   {o.code} — {o.name}
-                  {o.status !== "published" ? ` (${o.status})` : ""}
+                  {o.status !== "published" ? ` (${tStatus(o.status)})` : ""}
                 </option>
               ))}
             </NativeSelect>
