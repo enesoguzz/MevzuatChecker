@@ -6,7 +6,7 @@ ilerleme: [docs/PROGRESS.md](docs/PROGRESS.md), kararlar: [docs/DECISIONS.md](do
 ```bash
 cp .env.example .env
 pnpm install
-pnpm db:up && pnpm db:deploy
+pnpm db:up && pnpm db:deploy && pnpm db:seed
 pnpm dev
 ```
 
