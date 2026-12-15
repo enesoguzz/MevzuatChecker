@@ -7,6 +7,244 @@
     "title": "UyumKontrol",
     "subtitle": "Before changing a device, see the relevant regulation articles, what to do and not to do, and which evidence to keep.",
     "comingSoon": "The platform is under development.",
-    "disclaimer": "UyumKontrol is a decision support tool, not legal advice."
+    "disclaimer": "UyumKontrol is a decision support tool, not legal advice.",
+    "catalogLink": "Operations in scope",
+    "adminLink": "Admin panel",
+    "signIn": "Sign in"
+  },
+  "Auth": {
+    "signInTitle": "Sign in",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "invalidCredentials": "Invalid email or password.",
+    "signOut": "Sign out",
+    "signInFailed": "Could not sign in. Please try again."
+  },
+  "Catalog": {
+    "title": "Operations in scope",
+    "subtitle": "Only published and verified content is listed.",
+    "empty": "No published operations yet.",
+    "parameters": "Parameters",
+    "ruleCount": "{count, plural, =0 {No published rules} one {# published rule} other {# published rules}}",
+    "required": "required",
+    "optional": "optional"
+  },
+  "Status": {
+    "draft": "Draft",
+    "reviewed": "Reviewed",
+    "published": "Published",
+    "archived": "Archived"
+  },
+  "Outcome": {
+    "compliant": "Compliant",
+    "conditional": "Conditionally compliant",
+    "risky": "Risky",
+    "non_compliant": "Non-compliant",
+    "not_evaluated": "Not evaluated"
+  },
+  "ParamType": {
+    "enum": "Single choice",
+    "multi_enum": "Multiple choice",
+    "bool": "Yes/No",
+    "number": "Number",
+    "text": "Text"
+  },
+  "Admin": {
+    "title": "Admin panel",
+    "contentWarning": "Regulatory content must only be published after verification by a domain expert. Unknown content stays as PLACEHOLDER.",
+    "nav": {
+      "dashboard": "Overview",
+      "regulations": "Regulations",
+      "controls": "Controls",
+      "deviceTypes": "Device types",
+      "operations": "Operations",
+      "rules": "Rules",
+      "import": "Import",
+      "history": "Change history",
+      "catalog": "Catalog"
+    },
+    "common": {
+      "new": "New",
+      "save": "Save",
+      "saved": "Saved.",
+      "create": "Create",
+      "edit": "Edit",
+      "delete": "Delete",
+      "back": "Back",
+      "status": "Status",
+      "code": "Code",
+      "name": "Name",
+      "title": "Title",
+      "description": "Description",
+      "actions": "Actions",
+      "updatedAt": "Updated",
+      "none": "No records.",
+      "optional": "optional",
+      "onePerLine": "One item per line",
+      "yes": "Yes",
+      "no": "No",
+      "select": "Select…",
+      "placeholderHint": "Write PLACEHOLDER if you do not know the real content."
+    },
+    "workflow": {
+      "toReviewed": "Mark as reviewed",
+      "toPublished": "Publish",
+      "toDraft": "Back to draft",
+      "toArchived": "Archive",
+      "reviewedBy": "Reviewed by {who}, {when}",
+      "publishedBy": "Published by {who}, {when}",
+      "editResetsReview": "Note: editing reviewed or published content moves it back to draft; it must be reviewed and published again."
+    },
+    "dashboard": {
+      "intro": "Content by review status.",
+      "entity": "Entity"
+    },
+    "entities": {
+      "regulation": "Regulation",
+      "article": "Article",
+      "control": "Control",
+      "deviceType": "Device type",
+      "operation": "Operation",
+      "rule": "Rule",
+      "parameter": "Parameter",
+      "controlArticleMap": "Control–article mapping",
+      "vendor": "Vendor"
+    },
+    "regulations": {
+      "title": "Regulations",
+      "new": "New regulation",
+      "issuer": "Issuer",
+      "version": "Version",
+      "effectiveDate": "Effective date",
+      "sourceUrl": "Source URL",
+      "license": "License",
+      "attribution": "Attribution",
+      "articles": "Articles",
+      "newArticle": "New article"
+    },
+    "articles": {
+      "number": "Article / section no",
+      "body": "Text",
+      "summary": "Summary",
+      "regulation": "Regulation"
+    },
+    "controls": {
+      "title": "Controls",
+      "new": "New control",
+      "category": "Category",
+      "mappedArticles": "Mapped articles",
+      "mappingHelp": "Select the regulation articles this control maps to.",
+      "saveMapping": "Save mapping"
+    },
+    "deviceTypes": {
+      "title": "Device types",
+      "new": "New device type"
+    },
+    "operations": {
+      "title": "Operations",
+      "new": "New operation",
+      "deviceType": "Device type",
+      "vendor": "Vendor",
+      "noVendor": "Vendor independent",
+      "parameters": "Parameters",
+      "rules": "Rules for this operation",
+      "addParameter": "Add / update parameter",
+      "paramKey": "Key",
+      "paramLabel": "Label",
+      "paramType": "Type",
+      "paramOptions": "Options",
+      "paramOptionsHelp": "One option per line: value|Label (single/multiple choice only)",
+      "paramRequired": "Required",
+      "paramOrder": "Order",
+      "paramHelp": "Help text",
+      "paramKeyHelp": "Saving with an existing key updates that parameter."
+    },
+    "rules": {
+      "title": "Rules",
+      "new": "New rule",
+      "ruleKey": "Rule key",
+      "version": "Version",
+      "operation": "Operation",
+      "control": "Control",
+      "outcome": "Outcome",
+      "priority": "Priority",
+      "priorityHelp": "Only sets the display order of findings; does not affect the outcome.",
+      "conditions": "Conditions (JSON)",
+      "conditionsHelp": "Fields: params.[key] and org.[field]. Operators: eq, neq, in, nin, contains, not_contains, contains_any, contains_all, contains_none, gt, gte, lt, lte, exists, not_exists. Use '{\"all\": []}' for an unconditional rule.",
+      "availableFields": "Available fields",
+      "mustDo": "Must do",
+      "mustNotDo": "Must not do",
+      "evidenceRequired": "Evidence to keep",
+      "rationale": "Rationale / note",
+      "versions": "Versions",
+      "newVersion": "Open new version",
+      "immutable": "This version is published/archived and cannot be changed. Open a new version to make changes.",
+      "latest": "Latest version",
+      "publishedVersion": "Published version"
+    },
+    "import": {
+      "title": "Bulk import",
+      "intro": "Upload a CSV (one file per entity) or a JSON bundle with all entities. Imported and changed records enter as draft; unchanged records are not touched. Preview first.",
+      "format": "Format",
+      "json": "JSON bundle",
+      "csv": "CSV",
+      "entity": "CSV entity",
+      "file": "File",
+      "orPaste": "or paste the content",
+      "preview": "Preview (nothing is written)",
+      "apply": "Import",
+      "resultPreview": "Preview result",
+      "resultApplied": "Import complete",
+      "failed": "There are errors; nothing was written.",
+      "created": "New",
+      "updated": "Changed",
+      "unchanged": "Same",
+      "row": "Row",
+      "field": "Field",
+      "message": "Error",
+      "templates": "Templates and columns: docs/import/README.md",
+      "columns": "Columns",
+      "entities": {
+        "regulations": "Regulations",
+        "articles": "Articles",
+        "controls": "Controls",
+        "controlArticleMaps": "Control–article mappings",
+        "deviceTypes": "Device types",
+        "vendors": "Vendors",
+        "operations": "Operations",
+        "parameters": "Parameters",
+        "rules": "Rules"
+      }
+    },
+    "history": {
+      "title": "Change history",
+      "intro": "All content changes are written to the immutable audit log (last 200 entries).",
+      "when": "When",
+      "who": "Who",
+      "action": "Action",
+      "entity": "Record",
+      "change": "Change",
+      "actions": {
+        "content_create": "Create",
+        "content_update": "Update",
+        "content_status": "Status change",
+        "content_delete": "Delete",
+        "content_new_version": "New version",
+        "content_import": "Import"
+      }
+    },
+    "errors": {
+      "not_found": "Record not found.",
+      "invalid_transition": "This status change is not allowed.",
+      "immutable": "A published rule version cannot be changed; open a new version.",
+      "dependency_not_published": "The related operation and control must be published first.",
+      "invalid_conditions": "Conditions do not match the operation's parameters.",
+      "has_dependents": "Other records depend on this record.",
+      "conflict": "This code is already in use.",
+      "validation": "Please fix the highlighted fields.",
+      "invalid_json": "Invalid JSON.",
+      "unknown": "An unexpected error occurred."
+    }
   }
 }

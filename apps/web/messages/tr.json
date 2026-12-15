@@ -7,6 +7,244 @@
     "title": "UyumKontrol",
     "subtitle": "Cihazda değişiklik yapmadan önce ilgili mevzuat maddelerini, yapılması ve yapılmaması gerekenleri ve saklanacak kanıtları görün.",
     "comingSoon": "Platform geliştirme aşamasında.",
-    "disclaimer": "UyumKontrol bir karar destek aracıdır, hukuki görüş değildir."
+    "disclaimer": "UyumKontrol bir karar destek aracıdır, hukuki görüş değildir.",
+    "catalogLink": "Kapsamdaki işlemler",
+    "adminLink": "Yönetim paneli",
+    "signIn": "Giriş yap"
+  },
+  "Auth": {
+    "signInTitle": "Giriş yap",
+    "email": "E-posta",
+    "password": "Parola",
+    "submit": "Giriş yap",
+    "invalidCredentials": "E-posta veya parola hatalı.",
+    "signOut": "Çıkış yap",
+    "signInFailed": "Giriş yapılamadı. Lütfen tekrar deneyin."
+  },
+  "Catalog": {
+    "title": "Kapsamdaki işlemler",
+    "subtitle": "Yalnızca yayımlanmış ve doğrulanmış içerik listelenir.",
+    "empty": "Henüz yayımlanmış işlem yok.",
+    "parameters": "Parametreler",
+    "ruleCount": "{count, plural, =0 {Yayımlanmış kural yok} one {# yayımlanmış kural} other {# yayımlanmış kural}}",
+    "required": "zorunlu",
+    "optional": "isteğe bağlı"
+  },
+  "Status": {
+    "draft": "Taslak",
+    "reviewed": "İncelendi",
+    "published": "Yayımlandı",
+    "archived": "Arşivlendi"
+  },
+  "Outcome": {
+    "compliant": "Uygun",
+    "conditional": "Koşullu Uygun",
+    "risky": "Riskli",
+    "non_compliant": "Uygun Değil",
+    "not_evaluated": "Değerlendirilemedi"
+  },
+  "ParamType": {
+    "enum": "Tek seçim",
+    "multi_enum": "Çoklu seçim",
+    "bool": "Evet/Hayır",
+    "number": "Sayı",
+    "text": "Metin"
+  },
+  "Admin": {
+    "title": "Yönetim paneli",
+    "contentWarning": "Mevzuat içeriği yalnızca alan uzmanı tarafından doğrulandıktan sonra yayımlanmalıdır. Bilinmeyen içerik PLACEHOLDER olarak bırakılır.",
+    "nav": {
+      "dashboard": "Özet",
+      "regulations": "Mevzuat",
+      "controls": "Kontroller",
+      "deviceTypes": "Cihaz tipleri",
+      "operations": "İşlemler",
+      "rules": "Kurallar",
+      "import": "İçe aktar",
+      "history": "Değişiklik geçmişi",
+      "catalog": "Katalog"
+    },
+    "common": {
+      "new": "Yeni",
+      "save": "Kaydet",
+      "saved": "Kaydedildi.",
+      "create": "Oluştur",
+      "edit": "Düzenle",
+      "delete": "Sil",
+      "back": "Geri",
+      "status": "Durum",
+      "code": "Kod",
+      "name": "Ad",
+      "title": "Başlık",
+      "description": "Açıklama",
+      "actions": "İşlemler",
+      "updatedAt": "Güncellenme",
+      "none": "Kayıt yok.",
+      "optional": "isteğe bağlı",
+      "onePerLine": "Her satıra bir madde",
+      "yes": "Evet",
+      "no": "Hayır",
+      "select": "Seçin…",
+      "placeholderHint": "Gerçek içeriği bilmiyorsanız PLACEHOLDER yazın."
+    },
+    "workflow": {
+      "toReviewed": "İncelendi olarak işaretle",
+      "toPublished": "Yayımla",
+      "toDraft": "Taslağa geri al",
+      "toArchived": "Arşivle",
+      "reviewedBy": "İnceleyen: {who}, {when}",
+      "publishedBy": "Yayımlayan: {who}, {when}",
+      "editResetsReview": "Not: İncelenmiş ya da yayımlanmış içeriği değiştirmek onu tekrar taslağa alır; yeniden inceleme ve yayın gerekir."
+    },
+    "dashboard": {
+      "intro": "İçeriğin inceleme durumuna göre dağılımı.",
+      "entity": "Varlık"
+    },
+    "entities": {
+      "regulation": "Mevzuat",
+      "article": "Madde",
+      "control": "Kontrol",
+      "deviceType": "Cihaz tipi",
+      "operation": "İşlem",
+      "rule": "Kural",
+      "parameter": "Parametre",
+      "controlArticleMap": "Kontrol–madde eşlemesi",
+      "vendor": "Üretici"
+    },
+    "regulations": {
+      "title": "Mevzuat",
+      "new": "Yeni mevzuat",
+      "issuer": "Yayımlayan kurum",
+      "version": "Sürüm",
+      "effectiveDate": "Yürürlük tarihi",
+      "sourceUrl": "Kaynak URL",
+      "license": "Lisans",
+      "attribution": "Atıf metni",
+      "articles": "Maddeler",
+      "newArticle": "Yeni madde"
+    },
+    "articles": {
+      "number": "Madde / bölüm no",
+      "body": "Metin",
+      "summary": "Özet",
+      "regulation": "Mevzuat"
+    },
+    "controls": {
+      "title": "Kontroller",
+      "new": "Yeni kontrol",
+      "category": "Kategori",
+      "mappedArticles": "Eşlenen maddeler",
+      "mappingHelp": "Bu kontrolün bağlı olduğu mevzuat maddelerini seçin.",
+      "saveMapping": "Eşlemeyi kaydet"
+    },
+    "deviceTypes": {
+      "title": "Cihaz tipleri",
+      "new": "Yeni cihaz tipi"
+    },
+    "operations": {
+      "title": "İşlemler",
+      "new": "Yeni işlem",
+      "deviceType": "Cihaz tipi",
+      "vendor": "Üretici",
+      "noVendor": "Üreticiden bağımsız",
+      "parameters": "Parametreler",
+      "rules": "Bu işlemin kuralları",
+      "addParameter": "Parametre ekle / güncelle",
+      "paramKey": "Anahtar",
+      "paramLabel": "Etiket",
+      "paramType": "Tip",
+      "paramOptions": "Seçenekler",
+      "paramOptionsHelp": "Her satıra bir seçenek: deger|Etiket (yalnızca tek/çoklu seçim için)",
+      "paramRequired": "Zorunlu",
+      "paramOrder": "Sıra",
+      "paramHelp": "Yardım metni",
+      "paramKeyHelp": "Aynı anahtarla kaydetmek mevcut parametreyi günceller."
+    },
+    "rules": {
+      "title": "Kurallar",
+      "new": "Yeni kural",
+      "ruleKey": "Kural anahtarı",
+      "version": "Sürüm",
+      "operation": "İşlem",
+      "control": "Kontrol",
+      "outcome": "Sonuç",
+      "priority": "Öncelik",
+      "priorityHelp": "Yalnızca bulguların gösterim sırasını belirler; sonucu etkilemez.",
+      "conditions": "Koşullar (JSON)",
+      "conditionsHelp": "Alanlar: params.[anahtar] ve org.[alan]. Operatörler: eq, neq, in, nin, contains, not_contains, contains_any, contains_all, contains_none, gt, gte, lt, lte, exists, not_exists. Koşulsuz kural için '{\"all\": []}'.",
+      "availableFields": "Kullanılabilir alanlar",
+      "mustDo": "Yapılması gerekenler",
+      "mustNotDo": "Yapılmaması gerekenler",
+      "evidenceRequired": "Saklanması gereken kanıtlar",
+      "rationale": "Gerekçe / not",
+      "versions": "Sürümler",
+      "newVersion": "Yeni sürüm aç",
+      "immutable": "Bu sürüm yayımlanmış/arşivlenmiş olduğu için değiştirilemez. Değişiklik için yeni sürüm açın.",
+      "latest": "Son sürüm",
+      "publishedVersion": "Yayındaki sürüm"
+    },
+    "import": {
+      "title": "Toplu içe aktarma",
+      "intro": "CSV (varlık başına bir dosya) ya da tüm varlıkları içeren JSON paketi yükleyin. İçe aktarılan ve değişen her kayıt taslak olarak girer; değişmeyen kayıtlara dokunulmaz. Önce önizleme yapın.",
+      "format": "Biçim",
+      "json": "JSON paketi",
+      "csv": "CSV",
+      "entity": "CSV varlığı",
+      "file": "Dosya",
+      "orPaste": "veya içeriği yapıştırın",
+      "preview": "Önizle (değişiklik yazılmaz)",
+      "apply": "İçe aktar",
+      "resultPreview": "Önizleme sonucu",
+      "resultApplied": "İçe aktarma tamamlandı",
+      "failed": "Hatalar var; hiçbir değişiklik yazılmadı.",
+      "created": "Yeni",
+      "updated": "Değişen",
+      "unchanged": "Aynı",
+      "row": "Satır",
+      "field": "Alan",
+      "message": "Hata",
+      "templates": "Şablonlar ve sütunlar: docs/import/README.md",
+      "columns": "Sütunlar",
+      "entities": {
+        "regulations": "Mevzuat",
+        "articles": "Maddeler",
+        "controls": "Kontroller",
+        "controlArticleMaps": "Kontrol–madde eşlemeleri",
+        "deviceTypes": "Cihaz tipleri",
+        "vendors": "Üreticiler",
+        "operations": "İşlemler",
+        "parameters": "Parametreler",
+        "rules": "Kurallar"
+      }
+    },
+    "history": {
+      "title": "Değişiklik geçmişi",
+      "intro": "Tüm içerik değişiklikleri değiştirilemez denetim kaydına yazılır (son 200 kayıt).",
+      "when": "Zaman",
+      "who": "Kim",
+      "action": "Aksiyon",
+      "entity": "Kayıt",
+      "change": "Değişiklik",
+      "actions": {
+        "content_create": "Oluşturma",
+        "content_update": "Güncelleme",
+        "content_status": "Durum değişikliği",
+        "content_delete": "Silme",
+        "content_new_version": "Yeni sürüm",
+        "content_import": "İçe aktarma"
+      }
+    },
+    "errors": {
+      "not_found": "Kayıt bulunamadı.",
+      "invalid_transition": "Bu durum değişikliği yapılamaz.",
+      "immutable": "Yayımlanmış kural sürümü değiştirilemez; yeni sürüm açın.",
+      "dependency_not_published": "Önce bağlı işlem ve kontrol yayımlanmalı.",
+      "invalid_conditions": "Koşullar işlemin parametreleriyle uyumsuz.",
+      "has_dependents": "Bu kayda bağlı başka kayıtlar var.",
+      "conflict": "Bu kod zaten kullanılıyor.",
+      "validation": "Lütfen işaretli alanları düzeltin.",
+      "invalid_json": "Geçersiz JSON.",
+      "unknown": "Beklenmeyen bir hata oluştu."
+    }
   }
 }
