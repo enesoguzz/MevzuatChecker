@@ -1,0 +1,4 @@
+operationCode,key,label,type,options,required,order,helpText
+FW_MGMT_ACCESS,interface_zone,Arayüz bölgesi,enum,internal:İç ağ|dmz:DMZ|wan:İnternet (WAN),evet,1,
+FW_MGMT_ACCESS,mgmt_protocols,Yönetim protokolleri,multi_enum,https:HTTPS|ssh:SSH|http:HTTP|telnet:Telnet,evet,2,
+FW_MGMT_ACCESS,restricted_source,Kaynak IP kısıtlaması var mı?,bool,,evet,3,
