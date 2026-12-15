@@ -53,7 +53,7 @@ Kabul kriterleri:
 - [x] Yalnızca `published` içerik son kullanıcıya görünüyor (e2e: taslak işlem katalogda yok; yayımlanmış
       işlem düzenlenince katalogdan çıkıyor; entegrasyon testleri: `content.test.ts`)
 - [x] `pnpm lint`, `pnpm typecheck`, `pnpm test` (64 test), `pnpm build`, `pnpm test:e2e` (5 test) lokalde yeşil
-- [ ] CI yeşil (PR üzerinde doğrulanacak)
+- [x] CI yeşil (PR #2)
 
 Sonraki faz için notlar:
 
