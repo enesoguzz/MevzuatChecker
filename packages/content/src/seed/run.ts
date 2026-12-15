@@ -2,7 +2,7 @@ import path from "node:path";
 import { config } from "dotenv";
 import { createPrismaClient } from "@uyumkontrol/db";
 import { applyImport } from "../import";
-import { ensurePlatformAdmin } from "./admin";
+import { ensurePlatformAdmin } from "../admin";
 import { seedBundle } from "./bundle";
 
 config({ path: path.resolve(import.meta.dirname, "../../../../.env"), quiet: true });

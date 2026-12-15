@@ -3,7 +3,7 @@ import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { validateImportBundle } from "@uyumkontrol/shared";
 import { applyImport } from "../import";
 import { resetWithAdmin, testDb, testUrl, actor } from "../test-helpers";
-import { ensurePlatformAdmin } from "./admin";
+import { ensurePlatformAdmin } from "../admin";
 import { seedBundle } from "./bundle";
 
 describe("seed bundle", () => {

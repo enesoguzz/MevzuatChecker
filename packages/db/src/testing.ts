@@ -5,9 +5,11 @@ import type { PrismaClient } from "./generated/prisma/client";
  * `session_replication_role = replica` ile bu oturumda devre dışı bırakılır.
  */
 export async function resetDatabase(prisma: PrismaClient): Promise<void> {
-  const url = process.env.DATABASE_URL_TEST ?? "";
-  if (!/_test\b/.test(url) && process.env.CI !== "true") {
-    throw new Error("resetDatabase yalnızca test veritabanında çalışır (DATABASE_URL_TEST)");
+  const [db] = await prisma.$queryRaw<{ name: string }[]>`SELECT current_database() AS name`;
+  if (!db?.name.endsWith("_test")) {
+    throw new Error(
+      `resetDatabase yalnızca adı _test ile biten veritabanında çalışır (${db?.name})`,
+    );
   }
   const tables = await prisma.$queryRaw<{ tablename: string }[]>`
     SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND tablename <> '_prisma_migrations'`;

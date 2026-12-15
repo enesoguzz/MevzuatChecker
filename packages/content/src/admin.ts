@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { hashPassword } from "better-auth/crypto";
-import type { Db } from "../types";
+import type { Db } from "./types";
 
 /**
  * Platform yöneticisini oluşturur ya da günceller (idempotent). Faz 1'de kayıt (sign-up) kapalı;
