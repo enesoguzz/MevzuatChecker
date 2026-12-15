@@ -12,20 +12,15 @@
     "migrate:dev": "prisma migrate dev",
     "migrate:deploy": "prisma migrate deploy",
     "studio": "prisma studio",
-    "typecheck": "tsc --noEmit",
-    "seed": "tsx src/seed/index.ts"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
-    "@uyumkontrol/shared": "workspace:*",
-    "better-auth": "1.7.30",
-    "pg": "8.23.1",
-    "zod": "4.6.7"
+    "pg": "8.23.1"
   },
   "devDependencies": {
     "dotenv": "18.0.10",
-    "prisma": "7.10.1",
-    "tsx": "4.23.16"
+    "prisma": "7.10.1"
   }
 }
