@@ -1,5 +1,5 @@
 // UyumKontrol veri modeli.
-// Faz 0: yalnızca bağlantı ve pgvector eklentisi. Domain modelleri Faz 1'de eklenecek.
+// Kararlar ve gerekçeler: docs/DECISIONS.md. Mevzuat içeriği UYDURULMAZ: bilinmeyen içerik PLACEHOLDER + draft.
 
 generator client {
   provider = "prisma-client"
@@ -8,4 +8,466 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+}
+
+// ───────────────────────────── Ortak enum'lar ─────────────────────────────
+
+/// İçerik yaşam döngüsü: draft → reviewed → published → archived. Yalnızca published son kullanıcıya görünür.
+enum ContentStatus {
+  draft
+  reviewed
+  published
+  archived
+}
+
+/// Kural sonucu (en iyiden en kötüye).
+enum Outcome {
+  compliant
+  conditional
+  risky
+  non_compliant
+}
+
+/// Kontrolün genel durumu. not_evaluated = hiçbir kural eşleşmedi ("Değerlendirilemedi / kapsam dışı").
+enum OverallStatus {
+  compliant
+  conditional
+  risky
+  non_compliant
+  not_evaluated
+}
+
+enum ParameterType {
+  enum
+  multi_enum
+  bool
+  number
+  text
+}
+
+// ───────────────────────────── Mevzuat katmanı ─────────────────────────────
+
+model Regulation {
+  id            String        @id @default(cuid())
+  /// Kısa kod: BIG, KVKK, 5651…
+  code          String        @unique
+  name          String
+  issuer        String
+  version       String?
+  effectiveDate DateTime?     @db.Date
+  sourceUrl     String?
+  license       String?
+  /// Atıf metni (ör. BİG Rehberi CC BY 4.0 atfı).
+  attribution   String?
+  status        ContentStatus @default(draft)
+  createdById   String?
+  reviewedById  String?
+  reviewedAt    DateTime?
+  publishedById String?
+  publishedAt   DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  articles RegulationArticle[]
+
+  @@map("regulation")
+}
+
+model RegulationArticle {
+  id            String        @id @default(cuid())
+  regulationId  String
+  /// Madde/bölüm numarası, kaynaktaki yazımıyla (serbest metin).
+  number        String
+  title         String
+  /// Tam metin (KVKK ve BİG için tam metin saklanabilir — ürün kararı 2026-12-15).
+  body          String
+  summary       String?
+  sourceUrl     String?
+  status        ContentStatus @default(draft)
+  createdById   String?
+  reviewedById  String?
+  reviewedAt    DateTime?
+  publishedById String?
+  publishedAt   DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  regulation Regulation          @relation(fields: [regulationId], references: [id], onDelete: Restrict)
+  controls   ControlArticleMap[]
+
+  @@unique([regulationId, number])
+  @@map("regulation_article")
+}
+
+/// Normalize edilmiş kontrol (ör. "Cihaz yönetim erişimi yalnızca şifreli protokollerle yapılmalı").
+model Control {
+  id            String        @id @default(cuid())
+  code          String        @unique
+  title         String
+  description   String
+  category      String
+  status        ContentStatus @default(draft)
+  createdById   String?
+  reviewedById  String?
+  reviewedAt    DateTime?
+  publishedById String?
+  publishedAt   DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  articles ControlArticleMap[]
+  rules    Rule[]
+
+  @@map("control")
+}
+
+/// Control ↔ RegulationArticle (çoka-çok). Eşleme değişikliği kontrolün içerik değişikliği sayılır.
+model ControlArticleMap {
+  controlId String
+  articleId String
+  createdAt DateTime @default(now())
+
+  control Control           @relation(fields: [controlId], references: [id], onDelete: Cascade)
+  article RegulationArticle @relation(fields: [articleId], references: [id], onDelete: Restrict)
+
+  @@id([controlId, articleId])
+  @@index([articleId])
+  @@map("control_article_map")
+}
+
+// ───────────────────────────── Operasyon katmanı ─────────────────────────────
+
+model DeviceType {
+  id            String        @id @default(cuid())
+  code          String        @unique
+  name          String
+  status        ContentStatus @default(draft)
+  createdById   String?
+  reviewedById  String?
+  reviewedAt    DateTime?
+  publishedById String?
+  publishedAt   DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  operations Operation[]
+
+  @@map("device_type")
+}
+
+/// Opsiyonel üretici (ilk etapta Fortinet odaklı). Referans verisi; inceleme akışı yok.
+model Vendor {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  operations Operation[]
+
+  @@map("vendor")
+}
+
+model Operation {
+  id            String        @id @default(cuid())
+  deviceTypeId  String
+  vendorId      String?
+  code          String        @unique
+  name          String
+  description   String?
+  status        ContentStatus @default(draft)
+  createdById   String?
+  reviewedById  String?
+  reviewedAt    DateTime?
+  publishedById String?
+  publishedAt   DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  deviceType DeviceType           @relation(fields: [deviceTypeId], references: [id], onDelete: Restrict)
+  vendor     Vendor?              @relation(fields: [vendorId], references: [id], onDelete: SetNull)
+  parameters OperationParameter[]
+  rules      Rule[]
+  checks     ComplianceCheck[]
+
+  @@index([deviceTypeId])
+  @@map("operation")
+}
+
+/// İşlem parametresi. Durumu işlemin durumunu izler (parametre değişikliği işlemin içerik değişikliğidir).
+model OperationParameter {
+  id          String        @id @default(cuid())
+  operationId String
+  key         String
+  label       String
+  type        ParameterType
+  /// [{ value, label }] — yalnızca enum / multi_enum için.
+  options     Json          @default("[]")
+  required    Boolean       @default(true)
+  order       Int           @default(0)
+  helpText    String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  operation Operation @relation(fields: [operationId], references: [id], onDelete: Cascade)
+
+  @@unique([operationId, key])
+  @@map("operation_parameter")
+}
+
+// ───────────────────────────── Kural katmanı ─────────────────────────────
+
+/// Kurallar sürümlenir: her sürüm değişmez bir satırdır (ruleKey + version).
+/// Bir ruleKey için en fazla bir published ve en fazla bir açık (draft/reviewed) sürüm olabilir
+/// (kısmi unique index'ler migration'da). Geçmiş kontroller kural sürüm id'lerine referans verir.
+model Rule {
+  id               String        @id @default(cuid())
+  ruleKey          String
+  version          Int
+  operationId      String
+  controlId        String
+  /// Koşul dili: packages/shared/src/conditions.ts
+  conditions       Json
+  outcome          Outcome
+  mustDo           String[]
+  mustNotDo        String[]
+  evidenceRequired String[]
+  /// Yalnızca bulguların gösterim sırası (ürün kararı 2026-12-15); sonucu etkilemez.
+  priority         Int           @default(0)
+  rationale        String?
+  status           ContentStatus @default(draft)
+  createdById      String?
+  reviewedById     String?
+  reviewedAt       DateTime?
+  publishedById    String?
+  publishedAt      DateTime?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  operation Operation @relation(fields: [operationId], references: [id], onDelete: Restrict)
+  control   Control   @relation(fields: [controlId], references: [id], onDelete: Restrict)
+
+  @@unique([ruleKey, version])
+  @@index([operationId, status])
+  @@map("rule")
+}
+
+// ───────────────────────────── Kurum katmanı ─────────────────────────────
+
+enum MembershipRole {
+  owner
+  admin
+  engineer
+  auditor
+}
+
+/// Tenant.
+model Organization {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  plan        String   @default("free")
+  /// MSP ise bağlı müşteri kurumlar bu alanla MSP'ye bağlanır.
+  parentOrgId String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  parent      Organization?     @relation("OrgHierarchy", fields: [parentOrgId], references: [id], onDelete: Restrict)
+  children    Organization[]    @relation("OrgHierarchy")
+  profile     OrgProfile?
+  memberships Membership[]
+  checks      ComplianceCheck[]
+  evidence    Evidence[]
+  auditLogs   AuditLog[]
+
+  @@map("organization")
+}
+
+model OrgProfile {
+  orgId                        String   @id
+  sector                       String?
+  isCriticalInfrastructure     Boolean  @default(false)
+  criticalInfrastructureSector String?
+  processesPersonalData        Boolean  @default(false)
+  /// Tabi olunan mevzuat kodları (Regulation.code).
+  regulations                  String[]
+  /// Varlık kritiklik varsayılanları (yapı Faz 5'te netleşecek).
+  assetDefaults                Json     @default("{}")
+  createdAt                    DateTime @default(now())
+  updatedAt                    DateTime @updatedAt
+
+  org Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@map("org_profile")
+}
+
+model Membership {
+  id        String         @id @default(cuid())
+  orgId     String
+  userId    String
+  role      MembershipRole
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  org  Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  user User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([orgId, userId])
+  @@index([userId])
+  @@map("membership")
+}
+
+// ───────────────────────────── Kayıt katmanı ─────────────────────────────
+
+enum CheckStatus {
+  planned
+  applied
+  cancelled
+}
+
+model ComplianceCheck {
+  id             String        @id @default(cuid())
+  orgId          String
+  userId         String
+  operationId    String
+  params         Json
+  freeText       String?
+  /// Motor çıktısının değişmez anlık görüntüsü.
+  result         Json
+  overallStatus  OverallStatus
+  /// Değerlendirmede kullanılan kural sürüm id'leri (Rule.id).
+  ruleVersionIds String[]
+  status         CheckStatus   @default(planned)
+  appliedAt      DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  org       Organization @relation(fields: [orgId], references: [id], onDelete: Restrict)
+  user      User         @relation(fields: [userId], references: [id], onDelete: Restrict)
+  operation Operation    @relation(fields: [operationId], references: [id], onDelete: Restrict)
+  evidence  Evidence[]
+
+  @@index([orgId, createdAt])
+  @@map("compliance_check")
+}
+
+enum EvidenceType {
+  file
+  text
+  link
+}
+
+model Evidence {
+  id          String       @id @default(cuid())
+  orgId       String
+  checkId     String
+  type        EvidenceType
+  text        String?
+  url         String?
+  fileKey     String?
+  fileName    String?
+  createdById String
+  createdAt   DateTime     @default(now())
+
+  org   Organization    @relation(fields: [orgId], references: [id], onDelete: Restrict)
+  check ComplianceCheck @relation(fields: [checkId], references: [id], onDelete: Restrict)
+
+  @@index([orgId, checkId])
+  @@map("evidence")
+}
+
+/// Tüm kritik aksiyonlar. Append-only: UPDATE/DELETE veritabanı trigger'ı ile engellenir.
+/// orgId boş ise platform seviyesi (ör. içerik yönetimi) kaydıdır.
+model AuditLog {
+  id          BigInt   @id @default(autoincrement())
+  orgId       String?
+  actorUserId String?
+  /// ör. content.create, content.update, content.status, content.import, auth.sign_in
+  action      String
+  entityType  String
+  entityId    String
+  before      Json?
+  after       Json?
+  meta        Json?
+  createdAt   DateTime @default(now())
+
+  org Organization? @relation(fields: [orgId], references: [id], onDelete: Restrict)
+
+  @@index([entityType, entityId])
+  @@index([orgId, createdAt])
+  @@map("audit_log")
+}
+
+// ───────────────────────────── Auth (Better Auth) ─────────────────────────────
+
+enum PlatformRole {
+  admin
+}
+
+model User {
+  id            String        @id
+  name          String
+  email         String        @unique
+  emailVerified Boolean       @default(false)
+  image         String?
+  /// Platform (içerik) yöneticisi. Kurum rolleri Membership'te.
+  platformRole  PlatformRole?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  sessions    Session[]
+  accounts    Account[]
+  memberships Membership[]
+  checks      ComplianceCheck[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
 }

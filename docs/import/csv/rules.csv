@@ -1,0 +1,2 @@
+ruleKey,operationCode,controlCode,conditions,outcome,mustDo,mustNotDo,evidenceRequired,priority,rationale
+R-FW-MGMT-INSECURE,FW_MGMT_ACCESS,CTL-MGMT-ENCRYPTED,"{""field"":""params.mgmt_protocols"",""op"":""contains_any"",""value"":[""http"",""telnet""]}",non_compliant,PLACEHOLDER,PLACEHOLDER,PLACEHOLDER,10,PLACEHOLDER

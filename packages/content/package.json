@@ -1,0 +1,23 @@
+{
+  "name": "@uyumkontrol/content",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "seed": "tsx src/seed/run.ts"
+  },
+  "dependencies": {
+    "@uyumkontrol/db": "workspace:*",
+    "@uyumkontrol/shared": "workspace:*",
+    "better-auth": "1.7.30",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "dotenv": "18.0.10",
+    "tsx": "4.23.16"
+  }
+}

@@ -14,7 +14,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "pnpm -r --if-present typecheck",
-    "test": "vitest run",
+    "test": "vitest run --no-file-parallelism",
     "test:watch": "vitest",
     "test:e2e": "pnpm --filter @uyumkontrol/web test:e2e",
     "db:up": "docker compose -f docker/docker-compose.yml up -d --wait",
@@ -22,7 +22,8 @@
     "db:generate": "pnpm --filter @uyumkontrol/db generate",
     "db:migrate": "pnpm --filter @uyumkontrol/db migrate:dev",
     "db:deploy": "pnpm --filter @uyumkontrol/db migrate:deploy",
-    "postinstall": "pnpm --filter @uyumkontrol/db generate"
+    "postinstall": "pnpm --filter @uyumkontrol/db generate",
+    "db:seed": "pnpm --filter @uyumkontrol/content seed"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",

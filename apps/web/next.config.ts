@@ -16,7 +16,12 @@ const nextConfig: NextConfig = {
   // Docker imajı için standalone çıktı (Vercel ya da Türkiye'de kendi sunucumuz seçeneği açık kalır).
   // `next start` standalone ile çalışmadığından yalnızca imaj derlerken açılır.
   output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
-  transpilePackages: ["@uyumkontrol/shared", "@uyumkontrol/rules-engine", "@uyumkontrol/db"],
+  transpilePackages: [
+    "@uyumkontrol/shared",
+    "@uyumkontrol/rules-engine",
+    "@uyumkontrol/db",
+    "@uyumkontrol/content",
+  ],
   poweredByHeader: false,
 };
 
