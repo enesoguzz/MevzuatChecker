@@ -82,7 +82,7 @@ Kabul kriterleri:
 - [x] Aynı girdi → aynı çıktı testi (100 tekrar + karıştırılmış girdi sırası + girdiyi değiştirmeme)
 - [x] Yükleyici entegrasyon testleri (5) ve e2e: `rule-trial.spec.ts`
 - [x] `pnpm lint`, `pnpm typecheck`, `pnpm test` (121 test), `pnpm build`, `pnpm test:e2e` (6 test) lokalde yeşil
-- [ ] CI yeşil
+- [x] CI yeşil (PR #3)
 
 Sonraki faz için notlar:
 
