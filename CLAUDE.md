@@ -31,6 +31,7 @@ Uygun Değil), yapılacak/yapılmayacakları ve saklanacak kanıtları verir, ko
 apps/web/               Next.js 16 (App Router) — UI + route handlers
   src/app/[locale]/     sayfalar (tr varsayılan, en /en altında)
     admin/              içerik yönetim paneli (yalnızca platform admini) + actions.ts (server actions)
+      kural-deneme/     motoru örnek girdiyle çalıştırma (taslaklar dahil edilebilir)
     giris/              giriş (Better Auth, e-posta + parola)
     islemler/           yayımlanmış içerik kataloğu (son kullanıcı)
   src/app/api/          route handler'lar (/api/health, /api/auth/*)
@@ -42,7 +43,7 @@ apps/web/               Next.js 16 (App Router) — UI + route handlers
 packages/shared/        domain tipleri + zod şemaları (framework bağımsız)
 packages/rules-engine/  kural motoru (saf TS, framework/DB bağımsız)
 packages/db/            Prisma şeması, migration'lar, istemci, tenant kapsamlı katman (tenantDb)
-packages/content/       içerik servisleri: inceleme akışı, kural sürümleme, katalog, içe aktarma, seed
+packages/content/       içerik servisleri: inceleme akışı, kural sürümleme, katalog, motor girdisi, içe aktarma, seed
 docker/                 docker-compose (Postgres 17 + pgvector)
 docs/                   PROGRESS.md, DECISIONS.md, import/ (CSV/JSON şablonları)
 evals/                  LLM eşleştirme eval setleri (Faz 4)
@@ -78,6 +79,16 @@ Sonraki fazlarda: `packages/llm`, `packages/fortios-parser`, `packages/billing`.
 - Her içerik değişikliği `audit_log`'a yazılır (append-only; UPDATE/DELETE/TRUNCATE trigger ile yasak).
 - `Rule.priority` yalnızca gösterim sırasıdır; sonucu en kötü bulgu belirler. Hiç kural eşleşmezse genel
   durum `not_evaluated` ("Değerlendirilemedi").
+
+## Kural motoru (Faz 2)
+
+- `evaluate()` (`packages/rules-engine`) saf fonksiyondur: DB/saat/rastgelelik yok. Girdiyi
+  `loadEngineSnapshot(db, operationId, { includeDrafts })` (`packages/content`) üretir; kısayol
+  `evaluateOperation`. Son kullanıcı akışında `includeDrafts` kullanılmaz (yalnızca admin denemesi).
+- Parametre hatasında değerlendirme yapılmaz (`invalid_params`). Girilmemiş değer, `exists/not_exists`
+  dışındaki tüm karşılaştırmalarda yanlış döner; tip dönüşümü yok.
+- Sonucu değiştiren her motor değişikliğinde `ENGINE_VERSION` artırılır ve determinizm testleri korunur.
+- Admin denemesi: `/admin/kural-deneme` (GET formu, kayıt oluşturmaz).
 
 ## Kod kuralları
 

@@ -84,3 +84,28 @@ not_contains, contains_any, contains_all, contains_none, gt, gte, lt, lte, exist
 - **Bilinen borç:** zod/koşul/içe aktarma doğrulama mesajları (alan bazlı ayrıntılar) şimdilik
   `shared` içinde Türkçe metin; UI üst düzey hata mesajları i18n'de. İngilizce arayüz gelince taşınacak.
 - **Test DB izolasyonu:** entegrasyon testleri sırayla çalışır; CI'da ayrı `uyumkontrol_test` DB'si.
+
+## 2026-12-15 — Faz 2
+
+- **Motor sözleşmesi:** `evaluate({ orgProfile, operation, params, rules, contentUpdatedAt })` saf
+  fonksiyon; DB okumaz, saat okumaz, rastgelelik yok. Girdi kural görüntüleri (`RuleSnapshot`) dışarıda
+  (`packages/content` → `loadEngineSnapshot`) üretilir. Sonuçta `engineVersion` (şimdilik `1.0.0`) ve
+  değerlendirilen tüm kural sürümleri (`ruleVersions`, eşleşen ya da eşleşmeyen) bulunur: aynı girdi +
+  aynı sürümler → aynı çıktı ve kontrol kaydında izlenebilirlik.
+- **Eksik değer semantiği:** girilmemiş isteğe bağlı parametre koşulda "yok" sayılır; `exists/not_exists`
+  dışındaki her karşılaştırma yanlış döner (`neq`, `nin`, `not_contains`, `contains_none` dahil). Böylece
+  eksik bilgi hiçbir kuralı kendiliğinden tetiklemez; uzman açıkça `not_exists` yazabilir. Tip dönüşümü yok
+  (`"1"` ≠ `1`).
+- **Parametre doğrulaması motorda:** tanımsız anahtar, zorunlu eksik, yanlış tip, geçersiz seçenek →
+  değerlendirme yapılmaz, `invalid_params` + hata listesi döner (sessizce yanlış sonuç üretmemek için).
+  Normalizasyon: boş isteğe bağlı değerler atılır, çoklu seçimler tekil + sıralı, metin kırpılır.
+- **Mevzuat filtresi:** bulgu yalnızca kurumun mevzuatlarına ait maddeleri gösterir; hiç madde kalmazsa
+  bulgu düşer ve `excluded` listesinde (`no_applicable_articles`) görünür, genel durumu etkilemez.
+- **Sıralama:** bulgular `priority` azalan → ciddiyet azalan → `ruleKey` → sürüm; maddeler mevzuat kodu +
+  madde numarası. Girdi sırası sonucu etkilemez (karıştırma testi).
+- **Aynı anahtardan iki sürüm** girdide olursa `invalid_snapshot` (yükleyici bunu engeller).
+- **Kural deneme ekranı** (`/admin/kural-deneme`) GET formu: istemci JS'i yok, URL paylaşılabilir, kayıt
+  oluşturmaz. "Taslakları dahil et" modunda arşivlenmemiş tüm içerik ve her anahtarın en yeni sürümü
+  kullanılır; varsayılan yalnızca yayımlanmış içerik (son kullanıcı akışıyla aynı yükleyici).
+- **`contentUpdatedAt`:** yayın modunda zincirdeki içeriklerin en son `publishedAt`'i, taslak modunda
+  en son `updatedAt`'i.
