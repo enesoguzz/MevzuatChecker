@@ -60,6 +60,7 @@
       "deviceTypes": "Device types",
       "operations": "Operations",
       "rules": "Rules",
+      "trial": "Rule trial",
       "import": "Import",
       "history": "Change history",
       "catalog": "Catalog"
@@ -245,6 +246,47 @@
       "validation": "Please fix the highlighted fields.",
       "invalid_json": "Invalid JSON.",
       "unknown": "An unexpected error occurred."
+    },
+    "trial": {
+      "title": "Rule trial",
+      "intro": "Choose an operation, enter its parameters and a sample organisation profile, and see the rules engine result. Nothing is saved. Include draft rules to try them before publishing.",
+      "operation": "Operation",
+      "chooseOperation": "Choose operation",
+      "operationNotFound": "Operation not found.",
+      "operationNotPublished": "This operation (or its device type) is not published. Include drafts to try it.",
+      "params": "Operation parameters",
+      "noParams": "This operation has no parameters.",
+      "empty": "(empty)",
+      "org": "Sample organisation profile",
+      "sector": "Sector",
+      "sectorHint": "Free text; compared with org.sector in rule conditions.",
+      "critical": "Critical infrastructure",
+      "personal": "Processes personal data",
+      "regulations": "Applicable regulations",
+      "includeDrafts": "Include draft content (newest version of each rule)",
+      "run": "Evaluate",
+      "errorTitle": "Could not evaluate",
+      "invalidSnapshot": "Rule content is inconsistent (multiple versions of the same key).",
+      "paramErrors": {
+        "unknown_parameter": "unknown parameter",
+        "required": "required",
+        "invalid_type": "invalid value type",
+        "invalid_option": "invalid option"
+      },
+      "resultTitle": "Result",
+      "overall": "Overall status:",
+      "draftsIncluded": "Drafts included",
+      "meta": "Engine version {engine} · Content updated {updated}",
+      "noFindings": "No rule matched; overall status is Not evaluated.",
+      "findings": "Findings",
+      "excluded": "Rules out of scope",
+      "excludedHint": "Condition matched but the control has no article in the organisation's regulations.",
+      "ruleVersions": "Evaluated rule versions",
+      "noRules": "No rules for this operation.",
+      "articles": "Related articles",
+      "mustDo": "Must do",
+      "mustNotDo": "Must not do",
+      "evidence": "Evidence to keep"
     }
   }
 }

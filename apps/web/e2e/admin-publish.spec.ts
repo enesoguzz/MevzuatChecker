@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { E2E_ADMIN } from "./global-setup";
+import { signIn } from "./helpers";
 
 /**
  * Faz 1 kabul kriteri: Admin panelden yeni bir işlem ve kural tanımlanıp yayımlanabiliyor;
@@ -8,15 +8,6 @@ import { E2E_ADMIN } from "./global-setup";
 
 const run = Date.now().toString(36).toUpperCase();
 const code = (s: string) => `E2E-${run}-${s}`;
-
-async function signIn(page: Page) {
-  await page.goto("/admin");
-  await expect(page).toHaveURL(/\/giris/);
-  await page.getByLabel("E-posta").fill(E2E_ADMIN.email);
-  await page.getByLabel("Parola").fill(E2E_ADMIN.password);
-  await page.getByRole("button", { name: "Giriş yap" }).click();
-  await expect(page.getByRole("heading", { name: "Özet" })).toBeVisible();
-}
 
 /** draft → reviewed → published */
 async function publish(page: Page) {

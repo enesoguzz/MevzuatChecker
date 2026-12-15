@@ -11,6 +11,7 @@ const NAV = [
   ["/admin/cihaz-tipleri", "deviceTypes"],
   ["/admin/islemler", "operations"],
   ["/admin/kurallar", "rules"],
+  ["/admin/kural-deneme", "trial"],
   ["/admin/ice-aktar", "import"],
   ["/admin/gecmis", "history"],
   ["/islemler", "catalog"],
