@@ -1,5 +1,6 @@
 export * from "./audit";
 export * from "./catalog";
+export * from "./engine-snapshot";
 export * from "./entities";
 export * from "./errors";
 export * from "./import";
