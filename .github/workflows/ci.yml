@@ -34,8 +34,10 @@ jobs:
 
     env:
       DATABASE_URL: postgresql://uyumkontrol:uyumkontrol@localhost:5432/uyumkontrol
-      DATABASE_URL_TEST: postgresql://uyumkontrol:uyumkontrol@localhost:5432/uyumkontrol
+      DATABASE_URL_TEST: postgresql://uyumkontrol:uyumkontrol@localhost:5432/uyumkontrol_test
       LLM_MODEL: claude-sonnet-5-5
+      BETTER_AUTH_SECRET: ci-only-secret-not-for-production-0123456789
+      BETTER_AUTH_URL: http://localhost:3000
 
     steps:
       - uses: actions/checkout@v7
@@ -56,8 +58,13 @@ jobs:
       - name: Lint
         run: pnpm lint
 
-      - name: Migrate database
-        run: pnpm db:deploy
+      - name: Create test database
+        run: PGPASSWORD=uyumkontrol psql -h localhost -U uyumkontrol -d uyumkontrol -c "CREATE DATABASE uyumkontrol_test"
+
+      - name: Migrate databases
+        run: |
+          pnpm db:deploy
+          DATABASE_URL=$DATABASE_URL_TEST pnpm db:deploy
 
       - name: Typecheck
         run: pnpm typecheck
