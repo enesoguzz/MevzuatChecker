@@ -59,3 +59,33 @@ Sonraki faz için notlar:
 
 - Faz 2 motoru `getPublishedRulesForOperation` çıktısını ve `conditions` dilini kullanacak.
 - Seed içeriğinin gerçek mevzuat içeriğiyle doldurulması ve doğrulanması alan uzmanında.
+
+## Faz 2 — Kural motoru ✅ (2026-12-15)
+
+Yapılanlar:
+
+- `packages/rules-engine`: saf, deterministik `evaluate()` — koşul değerlendirici (tüm operatörler),
+  parametre doğrulama/normalizasyon, kurumun mevzuatına göre madde filtresi, en kötü sonuç kazanır,
+  eşleşme yoksa `not_evaluated`, izlenebilir kural sürümleri ve motor sürümü
+- `packages/content`: `loadEngineSnapshot` / `evaluateOperation` (varsayılan yalnızca yayımlanmış içerik;
+  admin denemesi için taslak modu)
+- Admin "Kural deneme" ekranı (`/admin/kural-deneme`): işlem + parametreler + örnek kurum profili, taslak
+  kuralları dahil etme seçeneği; genel durum, bulgular (madde, yapılacak/yapılmayacak, kanıt), kapsam dışı
+  kalan kurallar, değerlendirilen sürümler
+
+Kabul kriterleri:
+
+- [x] Motor girdisi `{ orgProfile, operation, params }`, çıktısı `{ overallStatus, findings[], ruleVersions }`
+- [x] En kötü sonuç kazanır (Uygun Değil > Riskli > Koşullu Uygun > Uygun); eşleşme yoksa Değerlendirilemedi
+- [x] Yalnızca kurumun mevzuatlarının maddeleri; maddesiz kalan bulgu düşer
+- [x] ≥30 birim testi: koşul kombinasyonları dahil 52 test (`packages/rules-engine`)
+- [x] Aynı girdi → aynı çıktı testi (100 tekrar + karıştırılmış girdi sırası + girdiyi değiştirmeme)
+- [x] Yükleyici entegrasyon testleri (5) ve e2e: `rule-trial.spec.ts`
+- [x] `pnpm lint`, `pnpm typecheck`, `pnpm test` (121 test), `pnpm build`, `pnpm test:e2e` (6 test) lokalde yeşil
+- [x] CI yeşil (PR #3)
+
+Sonraki faz için notlar:
+
+- Faz 3 kontrol akışı `evaluateOperation` (yayın modu) kullanacak; sonuç anlık görüntüsü + `ruleVersions`
+  - `engineVersion` kontrol kaydına yazılacak.
+- Bulguların UI'da kontrol bazında gruplanması Faz 3 son kullanıcı ekranında.

@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@uyumkontrol/db": "workspace:*",
+    "@uyumkontrol/rules-engine": "workspace:*",
     "@uyumkontrol/shared": "workspace:*",
     "better-auth": "1.7.30",
     "zod": "4.6.7"

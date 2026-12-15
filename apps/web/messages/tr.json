@@ -60,6 +60,7 @@
       "deviceTypes": "Cihaz tipleri",
       "operations": "İşlemler",
       "rules": "Kurallar",
+      "trial": "Kural deneme",
       "import": "İçe aktar",
       "history": "Değişiklik geçmişi",
       "catalog": "Katalog"
@@ -245,6 +246,47 @@
       "validation": "Lütfen işaretli alanları düzeltin.",
       "invalid_json": "Geçersiz JSON.",
       "unknown": "Beklenmeyen bir hata oluştu."
+    },
+    "trial": {
+      "title": "Kural deneme",
+      "intro": "Bir işlem seçin, parametreleri ve örnek bir kurum profilini girin; kural motorunun sonucunu görün. Bu ekran kayıt oluşturmaz. Taslak kuralları dahil ederek yayımlamadan önce deneyebilirsiniz.",
+      "operation": "İşlem",
+      "chooseOperation": "İşlemi seç",
+      "operationNotFound": "İşlem bulunamadı.",
+      "operationNotPublished": "Bu işlem (ya da cihaz tipi) yayımlanmamış. Denemek için taslakları dahil edin.",
+      "params": "İşlem parametreleri",
+      "noParams": "Bu işlemin parametresi yok.",
+      "empty": "(boş)",
+      "org": "Örnek kurum profili",
+      "sector": "Sektör",
+      "sectorHint": "Serbest metin; kural koşullarındaki org.sector ile karşılaştırılır.",
+      "critical": "Kritik altyapı",
+      "personal": "Kişisel veri işliyor",
+      "regulations": "Tabi olunan mevzuat",
+      "includeDrafts": "Taslak içeriği dahil et (her kuralın en yeni sürümü)",
+      "run": "Değerlendir",
+      "errorTitle": "Değerlendirilemedi",
+      "invalidSnapshot": "Kural içeriği tutarsız (aynı anahtardan birden fazla sürüm).",
+      "paramErrors": {
+        "unknown_parameter": "tanımsız parametre",
+        "required": "zorunlu",
+        "invalid_type": "geçersiz değer tipi",
+        "invalid_option": "geçersiz seçenek"
+      },
+      "resultTitle": "Sonuç",
+      "overall": "Genel durum:",
+      "draftsIncluded": "Taslaklar dahil",
+      "meta": "Motor sürümü {engine} · İçerik güncellenme {updated}",
+      "noFindings": "Eşleşen kural yok; genel durum Değerlendirilemedi.",
+      "findings": "Bulgular",
+      "excluded": "Kapsam dışı kalan kurallar",
+      "excludedHint": "Koşulu sağlandı ancak kontrolün kurumun tabi olduğu mevzuatta maddesi yok.",
+      "ruleVersions": "Değerlendirilen kural sürümleri",
+      "noRules": "Bu işlem için kural yok.",
+      "articles": "İlgili maddeler",
+      "mustDo": "Yapılacaklar",
+      "mustNotDo": "Yapılmayacaklar",
+      "evidence": "Saklanacak kanıtlar"
     }
   }
 }
