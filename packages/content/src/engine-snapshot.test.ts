@@ -37,32 +37,32 @@ describe.skipIf(!testUrl)("engine snapshot (integration)", () => {
     await resetWithAdmin(db);
     const big = await createRegulation(db, actor, {
       code: "BIG",
-      name: "PLACEHOLDER BIG",
-      issuer: "PLACEHOLDER",
+      name: "TEST BIG",
+      issuer: "TEST",
     });
     const kvkk = await createRegulation(db, actor, {
       code: "KVKK",
-      name: "PLACEHOLDER KVKK",
-      issuer: "PLACEHOLDER",
+      name: "TEST KVKK",
+      issuer: "TEST",
     });
     bigArticleId = (
       await createArticle(db, actor, {
         regulationId: big.id,
-        number: "PLACEHOLDER-1",
-        title: "PLACEHOLDER",
-        body: "PLACEHOLDER",
+        number: "TEST-1",
+        title: "TEST",
+        body: "TEST",
       })
     ).id;
     const kvkkArticle = await createArticle(db, actor, {
       regulationId: kvkk.id,
-      number: "PLACEHOLDER-2",
-      title: "PLACEHOLDER",
-      body: "PLACEHOLDER",
+      number: "TEST-2",
+      title: "TEST",
+      body: "TEST",
     });
     controlId = (
       await createControl(db, actor, {
         code: "CTL-1",
-        title: "PLACEHOLDER kontrol",
+        title: "TEST kontrol",
         description: "d",
         category: "erişim",
       })
@@ -104,7 +104,7 @@ describe.skipIf(!testUrl)("engine snapshot (integration)", () => {
     controlId,
     conditions: { field: "params.source", op: "eq", value },
     outcome,
-    mustDo: ["PLACEHOLDER"],
+    mustDo: ["TEST"],
   });
 
   it("returns null for an unknown or unpublished operation", async () => {
@@ -159,7 +159,7 @@ describe.skipIf(!testUrl)("engine snapshot (integration)", () => {
       controlId,
       conditions: { field: "params.source", op: "eq", value: "wan" },
       outcome: "non_compliant",
-      mustDo: ["PLACEHOLDER"],
+      mustDo: ["TEST"],
     });
 
     const published = await evaluateOperation(db, {

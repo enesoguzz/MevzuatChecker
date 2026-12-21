@@ -32,12 +32,28 @@ test("admin defines and publishes an operation and rule; only published content 
   await expect(page.getByRole("heading", { name: `E2E Cihaz ${run}` })).toBeVisible();
   await publish(page);
 
+  // PLACEHOLDER içeren içerik incelenebilir ama yayımlanamaz.
+  await page.goto("/admin/kontroller/yeni");
+  await page.getByLabel("Kod").fill(code("PH"));
+  await page.getByLabel("Kategori").fill("Erişim");
+  await page.getByLabel("Başlık").fill("E2E taslak kontrol");
+  await page.getByLabel("Açıklama").fill("PLACEHOLDER");
+  await page.getByRole("button", { name: "Oluştur" }).click();
+  await expect(page.getByRole("heading", { name: new RegExp(code("PH")) })).toBeVisible();
+  const phWf = page.getByTestId("workflow");
+  await phWf.getByRole("button", { name: "İncelendi olarak işaretle" }).click();
+  await expect(phWf.locator("[data-status=reviewed]")).toBeVisible();
+  await phWf.getByRole("button", { name: "Yayımla" }).click();
+  await expect(phWf.getByRole("alert")).toContainText("PLACEHOLDER içeren içerik yayımlanamaz");
+  await expect(phWf.getByRole("alert")).toContainText("Açıklama");
+  await expect(phWf.locator("[data-status=reviewed]")).toBeVisible();
+
   // Kontrol
   await page.goto("/admin/kontroller/yeni");
   await page.getByLabel("Kod").fill(code("CTL"));
   await page.getByLabel("Kategori").fill("Erişim");
-  await page.getByLabel("Başlık").fill("PLACEHOLDER kontrol");
-  await page.getByLabel("Açıklama").fill("PLACEHOLDER");
+  await page.getByLabel("Başlık").fill("E2E test kontrolü");
+  await page.getByLabel("Açıklama").fill("E2E test");
   await page.getByRole("button", { name: "Oluştur" }).click();
   await expect(page.getByRole("heading", { name: new RegExp(code("CTL")) })).toBeVisible();
   await publish(page);
@@ -63,12 +79,12 @@ test("admin defines and publishes an operation and rule; only published content 
   // Kural
   await page.getByRole("link", { name: "Yeni kural" }).click();
   await page.getByLabel("Kural anahtarı").fill(code("R"));
-  await page.getByLabel("Kontrol").selectOption({ label: `${code("CTL")} — PLACEHOLDER kontrol` });
+  await page.getByLabel("Kontrol").selectOption({ label: `${code("CTL")} — E2E test kontrolü` });
   await page.getByLabel("Sonuç").selectOption("risky");
   await page
     .getByLabel("Koşullar (JSON)")
     .fill('{"field": "params.source", "op": "eq", "value": "wan"}');
-  await page.getByLabel("Yapılması gerekenler").fill("PLACEHOLDER");
+  await page.getByLabel("Yapılması gerekenler").fill("E2E test");
   await page.getByRole("button", { name: "Oluştur" }).click();
   await expect(page.getByRole("heading", { name: `${code("R")} · v1` })).toBeVisible();
   await publish(page);

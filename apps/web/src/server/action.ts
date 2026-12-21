@@ -25,6 +25,10 @@ export async function runAction(fn: () => Promise<void>): Promise<ActionState> {
   } catch (e) {
     unstable_rethrow(e);
     if (e instanceof ContentError) {
+      // PLACEHOLDER hatasında yalnızca alan adları döner; form bunları etikete çevirir.
+      if (e.code === "placeholder_content" && Array.isArray(e.details)) {
+        return { error: e.code, details: (e.details as { path: string }[]).map((d) => d.path) };
+      }
       const details = Array.isArray(e.details)
         ? (e.details as { path?: string; message?: string }[]).map((d) =>
             d.path ? `${d.path}: ${d.message}` : String(d.message),

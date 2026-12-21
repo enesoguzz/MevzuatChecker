@@ -86,16 +86,17 @@
       "yes": "Evet",
       "no": "Hayır",
       "select": "Seçin…",
-      "placeholderHint": "Gerçek içeriği bilmiyorsanız PLACEHOLDER yazın."
+      "placeholderHint": "Gerçek içeriği bilmiyorsanız PLACEHOLDER yazın; PLACEHOLDER içeren kayıt yayımlanamaz.",
+      "confirmDelete": "Bu taslak kalıcı olarak silinecek. Emin misiniz?"
     },
     "workflow": {
       "toReviewed": "İncelendi olarak işaretle",
       "toPublished": "Yayımla",
       "toDraft": "Taslağa geri al",
       "toArchived": "Arşivle",
-      "reviewedBy": "İnceleyen: {who}, {when}",
-      "publishedBy": "Yayımlayan: {who}, {when}",
-      "editResetsReview": "Not: İncelenmiş ya da yayımlanmış içeriği değiştirmek onu tekrar taslağa alır; yeniden inceleme ve yayın gerekir."
+      "editResetsReview": "Not: İncelenmiş ya da yayımlanmış içeriği değiştirmek onu tekrar taslağa alır; yeniden inceleme ve yayın gerekir.",
+      "reviewedAt": "İncelendi: {when}",
+      "publishedAt": "Yayımlandı: {when}"
     },
     "dashboard": {
       "intro": "İçeriğin inceleme durumuna göre dağılımı.",
@@ -140,10 +141,11 @@
       "bulkTitle": "Toplu işlem",
       "bulkReview": "{count} taslak maddeyi incelendi yap",
       "bulkPublish": "{count} incelenmiş maddeyi yayımla",
-      "bulkHint": "Toplu işlem yalnızca bu mevzuatın maddelerini etkiler. Başlığı veya metni PLACEHOLDER ile başlayan maddeler yayımlanmaz. Her madde için denetim kaydı yazılır.",
+      "bulkHint": "Toplu işlem yalnızca bu mevzuatın maddelerini etkiler. Herhangi bir alanında PLACEHOLDER geçen maddeler yayımlanmaz. Her madde için denetim kaydı yazılır.",
       "bulkCounts": "Taslak: {draft} · İncelendi: {reviewed} · Yayımlandı: {published}",
       "level": "Seviye",
-      "repealed": "Mülga"
+      "repealed": "Mülga",
+      "bulkConfirm": "{count} madde yayımlanacak ve son kullanıcıya görünür olacak. Devam edilsin mi?"
     },
     "articles": {
       "number": "Madde / bölüm no",
@@ -160,8 +162,9 @@
       "new": "Yeni kontrol",
       "category": "Kategori",
       "mappedArticles": "Eşlenen maddeler",
-      "mappingHelp": "Bu kontrolün bağlı olduğu mevzuat maddelerini seçin.",
-      "saveMapping": "Eşlemeyi kaydet"
+      "mappingHelp": "Bu kontrolün bağlı olduğu mevzuat maddelerini seçin. Mevzuat başlığına tıklayarak maddeleri açın.",
+      "saveMapping": "Eşlemeyi kaydet",
+      "selectedCount": "({selected}/{total} seçili)"
     },
     "deviceTypes": {
       "title": "Cihaz tipleri",
@@ -264,13 +267,14 @@
       "not_found": "Kayıt bulunamadı.",
       "invalid_transition": "Bu durum değişikliği yapılamaz.",
       "immutable": "Yayımlanmış kural sürümü değiştirilemez; yeni sürüm açın.",
-      "dependency_not_published": "Önce bağlı işlem ve kontrol yayımlanmalı.",
+      "dependency_not_published": "Önce bağlı kayıtlar (cihaz tipi, işlem, kontrol) yayımlanmalı.",
       "invalid_conditions": "Koşullar işlemin parametreleriyle uyumsuz.",
       "has_dependents": "Bu kayda bağlı başka kayıtlar var.",
       "conflict": "Bu kod zaten kullanılıyor.",
       "validation": "Lütfen işaretli alanları düzeltin.",
       "invalid_json": "Geçersiz JSON.",
-      "unknown": "Beklenmeyen bir hata oluştu."
+      "unknown": "Beklenmeyen bir hata oluştu.",
+      "placeholder_content": "PLACEHOLDER içeren içerik yayımlanamaz. Aşağıdaki alanları gerçek içerikle doldurun:"
     },
     "trial": {
       "title": "Kural deneme",
@@ -312,6 +316,22 @@
       "mustDo": "Yapılacaklar",
       "mustNotDo": "Yapılmayacaklar",
       "evidence": "Saklanacak kanıtlar"
+    },
+    "fields": {
+      "name": "Ad",
+      "issuer": "Yayımlayan kurum",
+      "attribution": "Atıf metni",
+      "number": "Madde / bölüm no",
+      "title": "Başlık",
+      "body": "Metin",
+      "summary": "Özet",
+      "description": "Açıklama",
+      "category": "Kategori",
+      "mustDo": "Yapılması gerekenler",
+      "mustNotDo": "Yapılmaması gerekenler",
+      "evidenceRequired": "Saklanması gereken kanıtlar",
+      "rationale": "Gerekçe / not",
+      "parameter": "Parametre: {key}"
     }
   }
 }

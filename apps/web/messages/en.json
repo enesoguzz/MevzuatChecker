@@ -86,16 +86,17 @@
       "yes": "Yes",
       "no": "No",
       "select": "Select…",
-      "placeholderHint": "Write PLACEHOLDER if you do not know the real content."
+      "placeholderHint": "If you do not know the real content, write PLACEHOLDER; records containing PLACEHOLDER cannot be published.",
+      "confirmDelete": "This draft will be permanently deleted. Are you sure?"
     },
     "workflow": {
       "toReviewed": "Mark as reviewed",
       "toPublished": "Publish",
       "toDraft": "Back to draft",
       "toArchived": "Archive",
-      "reviewedBy": "Reviewed by {who}, {when}",
-      "publishedBy": "Published by {who}, {when}",
-      "editResetsReview": "Note: editing reviewed or published content moves it back to draft; it must be reviewed and published again."
+      "editResetsReview": "Note: editing reviewed or published content moves it back to draft; it must be reviewed and published again.",
+      "reviewedAt": "Reviewed: {when}",
+      "publishedAt": "Published: {when}"
     },
     "dashboard": {
       "intro": "Content by review status.",
@@ -140,10 +141,11 @@
       "bulkTitle": "Bulk actions",
       "bulkReview": "Mark {count} draft articles as reviewed",
       "bulkPublish": "Publish {count} reviewed articles",
-      "bulkHint": "Bulk actions only affect this regulation's articles. Articles whose title or text starts with PLACEHOLDER are not published. An audit entry is written for each article.",
+      "bulkHint": "Bulk actions only affect this regulation's articles. Articles with PLACEHOLDER in any field are not published. An audit entry is written for each article.",
       "bulkCounts": "Draft: {draft} · Reviewed: {reviewed} · Published: {published}",
       "level": "Level",
-      "repealed": "Repealed"
+      "repealed": "Repealed",
+      "bulkConfirm": "{count} articles will be published and become visible to end users. Continue?"
     },
     "articles": {
       "number": "Article / section no",
@@ -160,8 +162,9 @@
       "new": "New control",
       "category": "Category",
       "mappedArticles": "Mapped articles",
-      "mappingHelp": "Select the regulation articles this control maps to.",
-      "saveMapping": "Save mapping"
+      "mappingHelp": "Select the regulation articles this control is based on. Click a regulation to expand its articles.",
+      "saveMapping": "Save mapping",
+      "selectedCount": "({selected}/{total} selected)"
     },
     "deviceTypes": {
       "title": "Device types",
@@ -264,13 +267,14 @@
       "not_found": "Record not found.",
       "invalid_transition": "This status change is not allowed.",
       "immutable": "A published rule version cannot be changed; open a new version.",
-      "dependency_not_published": "The related operation and control must be published first.",
+      "dependency_not_published": "Linked records (device type, operation, control) must be published first.",
       "invalid_conditions": "Conditions do not match the operation's parameters.",
       "has_dependents": "Other records depend on this record.",
       "conflict": "This code is already in use.",
       "validation": "Please fix the highlighted fields.",
       "invalid_json": "Invalid JSON.",
-      "unknown": "An unexpected error occurred."
+      "unknown": "An unexpected error occurred.",
+      "placeholder_content": "Content containing PLACEHOLDER cannot be published. Fill in these fields with real content:"
     },
     "trial": {
       "title": "Rule trial",
@@ -312,6 +316,22 @@
       "mustDo": "Must do",
       "mustNotDo": "Must not do",
       "evidence": "Evidence to keep"
+    },
+    "fields": {
+      "name": "Name",
+      "issuer": "Issuer",
+      "attribution": "Attribution",
+      "number": "Article / section no",
+      "title": "Title",
+      "body": "Text",
+      "summary": "Summary",
+      "description": "Description",
+      "category": "Category",
+      "mustDo": "Must do",
+      "mustNotDo": "Must not do",
+      "evidenceRequired": "Evidence to keep",
+      "rationale": "Rationale / note",
+      "parameter": "Parameter: {key}"
     }
   }
 }

@@ -32,15 +32,15 @@ describe.skipIf(!testUrl)("content workflow (integration)", () => {
     await resetWithAdmin(db);
     const reg = await createRegulation(db, actor, {
       code: "BIG",
-      name: "PLACEHOLDER",
-      issuer: "PLACEHOLDER",
+      name: "TEST",
+      issuer: "TEST",
     });
     articleId = (
       await createArticle(db, actor, {
         regulationId: reg.id,
-        number: "PLACEHOLDER-1",
-        title: "PLACEHOLDER",
-        body: "PLACEHOLDER",
+        number: "TEST-1",
+        title: "TEST",
+        body: "TEST",
       })
     ).id;
     controlId = (
@@ -88,7 +88,7 @@ describe.skipIf(!testUrl)("content workflow (integration)", () => {
     controlId,
     conditions: { field: "params.source", op: "eq", value },
     outcome: "risky" as const,
-    mustDo: ["PLACEHOLDER"],
+    mustDo: ["TEST"],
   });
 
   it("new content starts as draft and draft content is not in the catalog", async () => {
@@ -213,6 +213,51 @@ describe.skipIf(!testUrl)("content workflow (integration)", () => {
     expect(logs[0]?.orgId).toBeNull();
   });
 
+  it("refuses to publish content whose visible text contains PLACEHOLDER", async () => {
+    const c = await createControl(db, actor, {
+      code: "CTL-PH",
+      title: "Başlık",
+      description: "Açıklama — PLACEHOLDER: doğrulanacak",
+      category: "erişim",
+    });
+    await transitionStatus(db, actor, "control", c.id, "reviewed");
+    await expect(transitionStatus(db, actor, "control", c.id, "published")).rejects.toMatchObject({
+      code: "placeholder_content",
+      details: [{ path: "description" }],
+    });
+
+    const rule = await createRule(db, actor, {
+      ruleKey: "R-PH",
+      ...ruleInput(),
+      evidenceRequired: ["Kayıt", "PLACEHOLDER kanıt"],
+    });
+    await pub("operation", opId);
+    await transitionStatus(db, actor, "rule", rule.id, "reviewed");
+    await expect(transitionStatus(db, actor, "rule", rule.id, "published")).rejects.toMatchObject({
+      code: "placeholder_content",
+      details: [{ path: "evidenceRequired" }],
+    });
+  });
+
+  it("checks operation parameters for PLACEHOLDER and requires a published device type", async () => {
+    await upsertParameter(db, actor, opId, {
+      key: "zone",
+      label: "PLACEHOLDER etiket",
+      type: "text",
+    });
+    await transitionStatus(db, actor, "operation", opId, "reviewed");
+    await expect(transitionStatus(db, actor, "operation", opId, "published")).rejects.toMatchObject(
+      { code: "placeholder_content", details: [{ path: "parameters.zone" }] },
+    );
+
+    const dt = await createDeviceType(db, actor, { code: "SWITCH", name: "Switch" });
+    const op2 = await createOperation(db, actor, { code: "SW_X", name: "X", deviceTypeId: dt.id });
+    await transitionStatus(db, actor, "operation", op2.id, "reviewed");
+    await expect(
+      transitionStatus(db, actor, "operation", op2.id, "published"),
+    ).rejects.toMatchObject({ code: "dependency_not_published" });
+  });
+
   it("bulk-reviews and publishes a regulation's articles, skipping PLACEHOLDER ones", async () => {
     const reg = await db.regulation.findFirstOrThrow({ where: { code: "BIG" } });
     const real = await createArticle(db, actor, {
@@ -225,7 +270,7 @@ describe.skipIf(!testUrl)("content workflow (integration)", () => {
       regulationId: reg.id,
       number: "3",
       title: "Başlık",
-      body: "PLACEHOLDER: metin yok",
+      body: "Metin kaynakta yok (PLACEHOLDER)",
     });
 
     expect(await bulkTransitionArticles(db, actor, reg.id, "published")).toEqual({

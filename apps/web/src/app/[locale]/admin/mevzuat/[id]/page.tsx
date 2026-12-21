@@ -69,6 +69,7 @@ export default async function RegulationPage({
             <ActionForm
               action={bulkArticlesAction.bind(null, r.id, "published")}
               submitLabel={t("regulations.bulkPublish", { count: counts.reviewed })}
+              confirmMessage={t("regulations.bulkConfirm", { count: counts.reviewed })}
               className="flex items-center gap-2"
             />
           )}

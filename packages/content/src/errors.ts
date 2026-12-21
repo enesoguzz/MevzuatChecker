@@ -5,7 +5,8 @@ export type ContentErrorCode =
   | "dependency_not_published"
   | "invalid_conditions"
   | "has_dependents"
-  | "conflict";
+  | "conflict"
+  | "placeholder_content";
 
 /** İçerik servislerinin beklenen (kullanıcıya gösterilebilir) hataları. */
 export class ContentError extends Error {
