@@ -47,34 +47,11 @@ const rule = (
   rationale: RATIONALE,
 });
 
+/**
+ * Örnek işlem/kontrol/kural içeriği (hepsi draft, metinler PLACEHOLDER). Mevzuat ve maddeler
+ * `content/mevzuat/*.json` resmî paketlerinden gelir; kontrol–madde eşlemesini alan uzmanı yapar.
+ */
 export const seedBundle = {
-  regulations: [
-    {
-      code: "BIG",
-      name: "Bilgi ve İletişim Güvenliği Rehberi",
-      issuer: "Siber Güvenlik Başkanlığı",
-      version: P,
-      sourceUrl: P,
-      license: "CC BY 4.0",
-      attribution: `${P}: CC BY 4.0 atıf metni`,
-    },
-    {
-      code: "KVKK",
-      name: "KVKK – Kişisel veri güvenliğine ilişkin teknik tedbirler",
-      issuer: P,
-      version: P,
-      sourceUrl: P,
-    },
-    { code: "5651", name: "5651 sayılı Kanun", issuer: P, version: P, sourceUrl: P },
-  ],
-  articles: ["BIG", "KVKK", "5651"].flatMap((regulationCode) =>
-    [1, 2].map((n) => ({
-      regulationCode,
-      number: `${P}-${n}`,
-      title: P,
-      body: `${P}: madde metni alan uzmanı tarafından girilecek.`,
-    })),
-  ),
   controls: [
     [
       "CTL-MGMT-ENCRYPTED",
@@ -93,22 +70,6 @@ export const seedBundle = {
     title: title!,
     category: category!,
     description: `${P}: kontrol açıklaması alan uzmanı tarafından doğrulanacak.`,
-  })),
-  controlArticleMaps: [
-    ["CTL-MGMT-ENCRYPTED", "BIG"],
-    ["CTL-MGMT-ENCRYPTED", "KVKK"],
-    ["CTL-MGMT-SOURCE", "BIG"],
-    ["CTL-LOG-CENTRAL", "BIG"],
-    ["CTL-LOG-CENTRAL", "5651"],
-    ["CTL-LOG-RETENTION", "5651"],
-    ["CTL-CHANGE-BACKUP", "BIG"],
-    ["CTL-NET-AUTH", "BIG"],
-    ["CTL-WIFI-ENCRYPTION", "BIG"],
-    ["CTL-SEGMENTATION", "BIG"],
-  ].map(([controlCode, regulationCode]) => ({
-    controlCode: controlCode!,
-    regulationCode: regulationCode!,
-    articleNumber: `${P}-1`,
   })),
   deviceTypes: [
     { code: "FIREWALL", name: "Firewall" },
