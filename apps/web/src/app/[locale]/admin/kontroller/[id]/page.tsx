@@ -21,7 +21,12 @@ export default async function ControlPage({
   if (!c) notFound();
   const regulations = await db.regulation.findMany({
     orderBy: { code: "asc" },
-    include: { articles: { orderBy: [{ sortOrder: "asc" }, { number: "asc" }], where: { status: { not: "archived" } } } },
+    include: {
+      articles: {
+        orderBy: [{ sortOrder: "asc" }, { number: "asc" }],
+        where: { status: { not: "archived" } },
+      },
+    },
   });
   const mapped = new Set(c.articles.map((a) => a.articleId));
 

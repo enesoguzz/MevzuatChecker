@@ -89,3 +89,21 @@ Sonraki faz için notlar:
 - Faz 3 kontrol akışı `evaluateOperation` (yayın modu) kullanacak; sonuç anlık görüntüsü + `ruleVersions`
   - `engineVersion` kontrol kaydına yazılacak.
 - Bulguların UI'da kontrol bazında gruplanması Faz 3 son kullanıcı ekranında.
+
+## Ara iş — Resmî mevzuatın içe aktarılması (2026-12-21)
+
+Yapılanlar:
+
+- Şema: `Regulation.kind/gazetteDate/sourceSha256/notes`, `RegulationArticle.sortOrder/level/repealed`
+- `scripts/mevzuat/`: 21 resmî PDF'ten çıkarım (madde, BİG tedbiri, rehber bölümü, OCR'lı genelge) →
+  `content/mevzuat/*.json` (24 mevzuat, 1242 madde/tedbir/bölüm) + `RAPOR.md` (uzman kontrolü için uyarılar)
+- `pnpm db:seed` resmî paketleri yükler, örnek PLACEHOLDER maddeleri siler; hepsi `draft`
+- Admin mevzuat sayfası: toplu inceleme/yayımlama, seviye ve mülga gösterimi; form alanları
+- Motor: maddeler kaynak sırasına göre (`ENGINE_VERSION` 1.1.0)
+
+Bekleyen (alan uzmanı):
+
+- [ ] Önerilen kontrol–madde eşlemelerinin onayı → onaylananların içe aktarımı
+- [ ] `RAPOR.md` uyarılarının gözden geçirilmesi, maddelerin incelenip yayımlanması
+- [ ] KVKK Kişisel Veri Güvenliği Rehberi tam metni için izin; SOME Tebliği yürürlük durumu;
+      `PLACEHOLDER` yayımlayan kurumlar

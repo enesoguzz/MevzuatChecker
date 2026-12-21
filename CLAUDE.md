@@ -44,6 +44,8 @@ packages/shared/        domain tipleri + zod şemaları (framework bağımsız)
 packages/rules-engine/  kural motoru (saf TS, framework/DB bağımsız)
 packages/db/            Prisma şeması, migration'lar, istemci, tenant kapsamlı katman (tenantDb)
 packages/content/       içerik servisleri: inceleme akışı, kural sürümleme, katalog, motor girdisi, içe aktarma, seed
+content/mevzuat/        resmî mevzuat paketleri (JSON, üretilmiş; elle düzenlenmez) + RAPOR.md
+scripts/mevzuat/        PDF → paket çıkarım hattı (Python, CI dışında; README.md)
 docker/                 docker-compose (Postgres 17 + pgvector)
 docs/                   PROGRESS.md, DECISIONS.md, import/ (CSV/JSON şablonları)
 evals/                  LLM eşleştirme eval setleri (Faz 4)
@@ -60,7 +62,7 @@ Sonraki fazlarda: `packages/llm`, `packages/fortios-parser`, `packages/billing`.
 | `pnpm db:up` / `pnpm db:down` | Lokal Postgres (pgvector)                                                             |
 | `pnpm db:deploy`              | Migration'ları uygula (test DB için `DATABASE_URL=$DATABASE_URL_TEST pnpm db:deploy`) |
 | `pnpm db:migrate`             | Yeni migration oluştur (geliştirme); sonra `pnpm db:generate`                         |
-| `pnpm db:seed`                | Platform admini (`SEED_ADMIN_*`) + PLACEHOLDER örnek içerik (hepsi draft)             |
+| `pnpm db:seed`                | Admin + resmî mevzuat paketleri + örnek işlem/kural içeriği (hepsi draft)             |
 | `pnpm dev`                    | Web uygulaması (http://localhost:3000)                                                |
 | `pnpm lint` / `pnpm format`   | ESLint / Prettier                                                                     |
 | `pnpm typecheck`              | Tüm paketlerde tip kontrolü                                                           |
@@ -79,6 +81,15 @@ Sonraki fazlarda: `packages/llm`, `packages/fortios-parser`, `packages/billing`.
 - Her içerik değişikliği `audit_log`'a yazılır (append-only; UPDATE/DELETE/TRUNCATE trigger ile yasak).
 - `Rule.priority` yalnızca gösterim sırasıdır; sonucu en kötü bulgu belirler. Hiç kural eşleşmezse genel
   durum `not_evaluated` ("Değerlendirilemedi").
+
+## Resmî mevzuat içeriği
+
+- Kaynak PDF'ler repo dışında; `python3 scripts/mevzuat/extract.py <pdf-klasörü>` paketleri yeniden üretir.
+  Metin birebir kalır; OCR düzeltmeleri yalnızca görüntüyle doğrulanmış olarak `ocr-corrections.json`'da.
+- Maddeler kaynak sırasıyla (`sortOrder`); BİG tedbirlerinde `level` (1–3); mülga maddeler `repealed`.
+- Telif nedeniyle KVKK Güvenlik Rehberi yalnızca başlık; ISO/PCI yalnızca bağlantı (bkz. DECISIONS).
+- Kontrol–madde eşlemesi otomatik yapılmaz; alan uzmanı onaylı liste içe aktarılır.
+- Toplu inceleme/yayın: admin mevzuat sayfası (`bulkTransitionArticles`), PLACEHOLDER maddeler yayımlanmaz.
 
 ## Kural motoru (Faz 2)
 

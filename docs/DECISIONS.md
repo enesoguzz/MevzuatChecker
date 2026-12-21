@@ -89,7 +89,7 @@ not_contains, contains_any, contains_all, contains_none, gt, gte, lt, lte, exist
 
 - **Motor sözleşmesi:** `evaluate({ orgProfile, operation, params, rules, contentUpdatedAt })` saf
   fonksiyon; DB okumaz, saat okumaz, rastgelelik yok. Girdi kural görüntüleri (`RuleSnapshot`) dışarıda
-  (`packages/content` → `loadEngineSnapshot`) üretilir. Sonuçta `engineVersion` (şimdilik `1.0.0`) ve
+  (`packages/content` → `loadEngineSnapshot`) üretilir. Sonuçta `engineVersion` (şimdilik `1.1.0`) ve
   değerlendirilen tüm kural sürümleri (`ruleVersions`, eşleşen ya da eşleşmeyen) bulunur: aynı girdi +
   aynı sürümler → aynı çıktı ve kontrol kaydında izlenebilirlik.
 - **Eksik değer semantiği:** girilmemiş isteğe bağlı parametre koşulda "yok" sayılır; `exists/not_exists`
@@ -109,3 +109,25 @@ not_contains, contains_any, contains_all, contains_none, gt, gte, lt, lte, exist
   kullanılır; varsayılan yalnızca yayımlanmış içerik (son kullanıcı akışıyla aynı yükleyici).
 - **`contentUpdatedAt`:** yayın modunda zincirdeki içeriklerin en son `publishedAt`'i, taslak modunda
   en son `updatedAt`'i.
+
+## 2026-12-21 — Resmî mevzuatın içe aktarılması
+
+- **Çıkarım hattı CI dışında:** `scripts/mevzuat/extract.py` (pdftotext + pdfplumber + tesseract) resmî
+  PDF'lerden `content/mevzuat/<KOD>.json` paketlerini üretir; paketler repoya girer, `pnpm db:seed` bunları
+  içe aktarır. Uygulamanın Python/OCR bağımlılığı yoktur. Kaynak PDF'lerin SHA-256'sı kayda yazılır.
+- **Metin birebir:** madde metni değiştirilmez; yalnızca tekrarlayan üst/alt bilgi, sayfa numarası ve dipnotlar
+  (yazı boyutu gövdeden küçük karakterler) atılır, satır kırılımları paragrafa birleştirilir. Taranmış
+  genelgelerde OCR düzeltmeleri yalnızca sayfa görüntüsüyle doğrulanıp `ocr-corrections.json`'a yazılanlardır.
+- **Kayıt birimi:** kanun/yönetmelik/tebliğde madde (Ek/Geçici dahil, mülga maddeler `repealed`); BİG
+  Rehberi'nde her tedbir (seviye `level`); genelge ve rehberlerde bölüm/başlık. Kaynak sırası `sortOrder`;
+  motor maddeleri metinsel numaraya göre değil `sortOrder`'a göre sıralar (`ENGINE_VERSION` 1.1.0).
+- **Telif:** resmî metinler (kanun, yönetmelik, tebliğ, genelge) tam metin; BİG Rehberi CC BY 4.0 (atıf
+  kayıtta); KVKK Kişisel Veri Güvenliği Rehberi "tüm hakları saklıdır" ibaresi taşıdığı için yalnızca
+  başlıklar, gövde `PLACEHOLDER` (izin teyidi alan uzmanında). ISO 27001/27002 ve PCI DSS yalnızca bağlantı.
+- **Belirsiz bilgi:** yayımlayan kurumu metinden kesin okunamayanlar `PLACEHOLDER (… doğrulanmalı)`;
+  2013 SOME Tebliği "yürürlük durumu doğrulanmalı" notuyla.
+- **Durum:** tüm içerik `draft` girer. Admin mevzuat sayfasında mevzuat başına toplu "incelendi" ve
+  "yayımla" vardır (`bulkTransitionArticles`); başlığı/metni `PLACEHOLDER` ile başlayan maddeler yayımlanmaz,
+  her madde için ayrı denetim kaydı yazılır.
+- **Eşleme:** kontrol–madde eşlemesi otomatik yapılmaz; öneri listesi alan uzmanının onayından sonra içe
+  aktarılır. Örnek seed'deki PLACEHOLDER maddeler (hiç yayımlanmamışsa) seed sırasında silinir.
