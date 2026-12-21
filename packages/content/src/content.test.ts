@@ -15,7 +15,7 @@ import { ContentError } from "./errors";
 import { createRule, createRuleVersion, updateRuleDraft } from "./rules";
 import { actor, resetWithAdmin, testDb, testUrl } from "./test-helpers";
 import type { ContentEntity } from "./types";
-import { transitionStatus } from "./workflow";
+import { bulkTransitionArticles, transitionStatus } from "./workflow";
 
 describe.skipIf(!testUrl)("content workflow (integration)", () => {
   const db = testDb();
@@ -211,5 +211,40 @@ describe.skipIf(!testUrl)("content workflow (integration)", () => {
     expect(logs.map((l) => l.action)).toEqual(["content.create"]);
     expect(logs[0]?.actorUserId).toBe(actor.userId);
     expect(logs[0]?.orgId).toBeNull();
+  });
+
+  it("bulk-reviews and publishes a regulation's articles, skipping PLACEHOLDER ones", async () => {
+    const reg = await db.regulation.findFirstOrThrow({ where: { code: "BIG" } });
+    const real = await createArticle(db, actor, {
+      regulationId: reg.id,
+      number: "2",
+      title: "Gerçek başlık",
+      body: "Kaynaktan alınmış metin",
+    });
+    await createArticle(db, actor, {
+      regulationId: reg.id,
+      number: "3",
+      title: "Başlık",
+      body: "PLACEHOLDER: metin yok",
+    });
+
+    expect(await bulkTransitionArticles(db, actor, reg.id, "published")).toEqual({
+      updated: 0,
+      skippedPlaceholder: 0,
+    });
+    expect(await bulkTransitionArticles(db, actor, reg.id, "reviewed")).toEqual({
+      updated: 2,
+      skippedPlaceholder: 0,
+    });
+    expect(await bulkTransitionArticles(db, actor, reg.id, "published")).toEqual({
+      updated: 1,
+      skippedPlaceholder: 1,
+    });
+    const row = await db.regulationArticle.findUniqueOrThrow({ where: { id: real.id } });
+    expect(row).toMatchObject({ status: "published", publishedById: actor.userId });
+    const logs = await db.auditLog.findMany({
+      where: { entityId: real.id, action: "content.status" },
+    });
+    expect(logs).toHaveLength(2);
   });
 });

@@ -2,6 +2,7 @@
 
 import {
   applyImport,
+  bulkTransitionArticles,
   createArticle,
   createControl,
   createDeviceType,
@@ -86,6 +87,20 @@ export async function deleteDraftAction(
 }
 
 // ─── Mevzuat ve maddeler ───
+
+/** Bir mevzuatın tüm taslak maddelerini incelendi / incelenmiş maddelerini yayımlandı yapar. */
+export async function bulkArticlesAction(
+  regulationId: string,
+  to: "reviewed" | "published",
+  _prev: ActionState,
+): Promise<ActionState> {
+  const a = await actor();
+  const r = await runAction(async () => {
+    await bulkTransitionArticles(db(), a, regulationId, to);
+  });
+  done();
+  return r;
+}
 
 const regulationInput = (fd: FormData) => ({
   code: str(fd, "code"),

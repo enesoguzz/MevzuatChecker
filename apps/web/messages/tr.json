@@ -136,7 +136,14 @@
         "guide": "Rehber",
         "standard": "Standart",
         "other": "Diğer"
-      }
+      },
+      "bulkTitle": "Toplu işlem",
+      "bulkReview": "{count} taslak maddeyi incelendi yap",
+      "bulkPublish": "{count} incelenmiş maddeyi yayımla",
+      "bulkHint": "Toplu işlem yalnızca bu mevzuatın maddelerini etkiler. Başlığı veya metni PLACEHOLDER ile başlayan maddeler yayımlanmaz. Her madde için denetim kaydı yazılır.",
+      "bulkCounts": "Taslak: {draft} · İncelendi: {reviewed} · Yayımlandı: {published}",
+      "level": "Seviye",
+      "repealed": "Mülga"
     },
     "articles": {
       "number": "Madde / bölüm no",

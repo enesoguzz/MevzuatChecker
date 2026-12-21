@@ -124,3 +124,53 @@ async function guardOperationPublish(tx: Tx, operationId: string) {
     );
   }
 }
+
+export const PLACEHOLDER_PREFIX = "PLACEHOLDER";
+
+/**
+ * Bir mevzuatın maddelerini toplu olarak bir sonraki duruma taşır: draft → reviewed ya da
+ * reviewed → published. Her madde için ayrı denetim kaydı yazılır. Metni veya başlığı PLACEHOLDER
+ * olan maddeler yayımlanmaz (atlanır) — bilinmeyen içerik taslakta kalır.
+ */
+export async function bulkTransitionArticles(
+  db: Db,
+  actor: Actor,
+  regulationId: string,
+  to: "reviewed" | "published",
+): Promise<{ updated: number; skippedPlaceholder: number }> {
+  const from: ContentStatus = to === "reviewed" ? "draft" : "reviewed";
+  return db.$transaction(
+    async (tx) => {
+      const reg = await tx.regulation.findUnique({ where: { id: regulationId } });
+      if (!reg) throw new ContentError("not_found", "Mevzuat bulunamadı");
+      const rows = await tx.regulationArticle.findMany({
+        where: { regulationId, status: from },
+        select: { id: true, title: true, body: true },
+      });
+      const isPlaceholder = (r: { title: string; body: string }) =>
+        r.title.startsWith(PLACEHOLDER_PREFIX) || r.body.startsWith(PLACEHOLDER_PREFIX);
+      const eligible = to === "published" ? rows.filter((r) => !isPlaceholder(r)) : rows;
+      const now = new Date();
+      const data =
+        to === "reviewed"
+          ? { status: to, reviewedById: actor.userId, reviewedAt: now }
+          : { status: to, publishedById: actor.userId, publishedAt: now };
+      const ids = eligible.map((r) => r.id);
+      await tx.regulationArticle.updateMany({ where: { id: { in: ids } }, data });
+      for (const id of ids) {
+        await auditContent(
+          tx,
+          actor,
+          "content.status",
+          "article",
+          id,
+          { status: from },
+          { status: to },
+          { bulk: true, regulationId },
+        );
+      }
+      return { updated: ids.length, skippedPlaceholder: rows.length - eligible.length };
+    },
+    { timeout: 120_000, maxWait: 10_000 },
+  );
+}

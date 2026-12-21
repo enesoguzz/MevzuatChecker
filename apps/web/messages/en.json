@@ -136,7 +136,14 @@
         "guide": "Guide",
         "standard": "Standard",
         "other": "Other"
-      }
+      },
+      "bulkTitle": "Bulk actions",
+      "bulkReview": "Mark {count} draft articles as reviewed",
+      "bulkPublish": "Publish {count} reviewed articles",
+      "bulkHint": "Bulk actions only affect this regulation's articles. Articles whose title or text starts with PLACEHOLDER are not published. An audit entry is written for each article.",
+      "bulkCounts": "Draft: {draft} · Reviewed: {reviewed} · Published: {published}",
+      "level": "Level",
+      "repealed": "Repealed"
     },
     "articles": {
       "number": "Article / section no",
