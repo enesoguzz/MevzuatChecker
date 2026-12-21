@@ -45,6 +45,7 @@ export const article = (regulationCode: string, n = 1): ArticleRef => ({
   regulationCode,
   regulationName: `${regulationCode} PLACEHOLDER`,
   number: `PLACEHOLDER-${n}`,
+  sortOrder: n,
   title: "PLACEHOLDER",
   sourceUrl: null,
 });

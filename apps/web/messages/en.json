@@ -122,13 +122,31 @@
       "license": "License",
       "attribution": "Attribution",
       "articles": "Articles",
-      "newArticle": "New article"
+      "newArticle": "New article",
+      "kind": "Type",
+      "gazetteDate": "Official Gazette date",
+      "notes": "Expert note",
+      "sourceSha256": "Source document hash (SHA-256)",
+      "kinds": {
+        "law": "Law",
+        "presidential_decree": "Presidential decree",
+        "bylaw": "Regulation",
+        "communique": "Communiqué",
+        "circular": "Circular",
+        "guide": "Guide",
+        "standard": "Standard",
+        "other": "Other"
+      }
     },
     "articles": {
       "number": "Article / section no",
       "body": "Text",
       "summary": "Summary",
-      "regulation": "Regulation"
+      "regulation": "Regulation",
+      "sortOrder": "Order",
+      "level": "Level",
+      "levelHint": "For guide measures (e.g. BİG 1/2/3).",
+      "repealed": "Repealed"
     },
     "controls": {
       "title": "Controls",

@@ -27,6 +27,8 @@ export interface ArticleRef {
   regulationCode: string;
   regulationName: string;
   number: string;
+  /** Kaynaktaki sıra; madde numaraları metin olduğu için sıralama önce buna göre yapılır. */
+  sortOrder: number;
   title: string;
   sourceUrl: string | null;
 }

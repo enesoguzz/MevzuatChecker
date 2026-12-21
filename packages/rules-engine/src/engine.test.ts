@@ -139,6 +139,22 @@ describe("evaluate — regulation filter", () => {
     expect(r.findings).toEqual([]);
   });
 
+  it("sorts articles by source order, not by the textual number", () => {
+    const r = ok(
+      input({
+        rules: [
+          rule("R-X", { all: [] }, "risky", {
+            articles: [
+              { ...article("BIG", 1), id: "m10", number: "10", sortOrder: 10 },
+              { ...article("BIG", 1), id: "m2", number: "2", sortOrder: 2 },
+            ],
+          }),
+        ],
+      }),
+    );
+    expect(r.findings[0]?.articles.map((a) => a.id)).toEqual(["m2", "m10"]);
+  });
+
   it("sorts articles by regulation code and number", () => {
     const r = ok(
       input({

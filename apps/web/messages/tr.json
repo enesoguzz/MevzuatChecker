@@ -122,13 +122,31 @@
       "license": "Lisans",
       "attribution": "Atıf metni",
       "articles": "Maddeler",
-      "newArticle": "Yeni madde"
+      "newArticle": "Yeni madde",
+      "kind": "Tür",
+      "gazetteDate": "Resmî Gazete tarihi",
+      "notes": "Uzman notu",
+      "sourceSha256": "Kaynak belge özeti (SHA-256)",
+      "kinds": {
+        "law": "Kanun",
+        "presidential_decree": "Cumhurbaşkanlığı kararnamesi",
+        "bylaw": "Yönetmelik",
+        "communique": "Tebliğ",
+        "circular": "Genelge",
+        "guide": "Rehber",
+        "standard": "Standart",
+        "other": "Diğer"
+      }
     },
     "articles": {
       "number": "Madde / bölüm no",
       "body": "Metin",
       "summary": "Özet",
-      "regulation": "Mevzuat"
+      "regulation": "Mevzuat",
+      "sortOrder": "Sıra",
+      "level": "Seviye",
+      "levelHint": "Rehber tedbirleri için (ör. BİG 1/2/3).",
+      "repealed": "Mülga"
     },
     "controls": {
       "title": "Kontroller",

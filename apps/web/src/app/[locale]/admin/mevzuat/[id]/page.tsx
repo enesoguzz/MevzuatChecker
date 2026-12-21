@@ -23,7 +23,7 @@ export default async function RegulationPage({
   const t = await getTranslations("Admin");
   const r = await getPrisma().regulation.findUnique({
     where: { id },
-    include: { articles: { orderBy: { number: "asc" } } },
+    include: { articles: { orderBy: [{ sortOrder: "asc" }, { number: "asc" }] } },
   });
   if (!r) notFound();
 

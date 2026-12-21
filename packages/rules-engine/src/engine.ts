@@ -5,7 +5,7 @@ import { validateParams } from "./validate-params";
 import { worstOutcome } from "./worst-outcome";
 
 /** Çıktı biçimi ya da değerlendirme anlamı değişince artırılır; kontrol kayıtlarında saklanır. */
-export const ENGINE_VERSION = "1.0.0";
+export const ENGINE_VERSION = "1.1.0";
 
 const byString = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
@@ -58,7 +58,12 @@ export function evaluate(input: EngineInput): EngineOutput {
     if (!evaluateCondition(rule.conditions, ctx)) continue;
     const articles = rule.articles
       .filter((a) => applicable.has(a.regulationCode))
-      .sort((a, b) => byString(a.regulationCode, b.regulationCode) || byString(a.number, b.number));
+      .sort(
+        (a, b) =>
+          byString(a.regulationCode, b.regulationCode) ||
+          a.sortOrder - b.sortOrder ||
+          byString(a.number, b.number),
+      );
     if (articles.length === 0) {
       excluded.push({
         ruleKey: rule.ruleKey,

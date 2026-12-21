@@ -96,6 +96,7 @@ export async function loadEngineSnapshot(
         regulationCode: article.regulation.code,
         regulationName: article.regulation.name,
         number: article.number,
+        sortOrder: article.sortOrder,
         title: article.title,
         sourceUrl: article.sourceUrl ?? article.regulation.sourceUrl,
       };

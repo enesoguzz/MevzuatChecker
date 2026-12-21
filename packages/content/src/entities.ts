@@ -65,7 +65,12 @@ export function createRegulation(db: Db, actor: Actor, input: RegulationInput) {
   const d = regulationInputSchema.parse(input);
   return run(db, async (tx) => {
     const row = await tx.regulation.create({
-      data: { ...d, effectiveDate: toDate(d.effectiveDate), createdById: actor.userId },
+      data: {
+        ...d,
+        gazetteDate: toDate(d.gazetteDate),
+        effectiveDate: toDate(d.effectiveDate),
+        createdById: actor.userId,
+      },
     });
     await auditContent(tx, actor, "content.create", "regulation", row.id, null, row);
     return row;
@@ -79,7 +84,12 @@ export function updateRegulation(db: Db, actor: Actor, id: string, input: Regula
     if (!before) throw new ContentError("not_found", "Mevzuat bulunamadı");
     const row = await tx.regulation.update({
       where: { id },
-      data: { ...d, effectiveDate: toDate(d.effectiveDate), ...resetReview(before.status) },
+      data: {
+        ...d,
+        gazetteDate: toDate(d.gazetteDate),
+        effectiveDate: toDate(d.effectiveDate),
+        ...resetReview(before.status),
+      },
     });
     await auditContent(tx, actor, "content.update", "regulation", id, before, row);
     return row;
