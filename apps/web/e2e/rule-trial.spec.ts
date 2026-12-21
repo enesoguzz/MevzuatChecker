@@ -1,4 +1,3 @@
-import path from "node:path";
 import { expect, test } from "@playwright/test";
 import {
   createArticle,
@@ -16,16 +15,14 @@ import {
   type ContentEntity,
 } from "@uyumkontrol/content";
 import { createPrismaClient } from "@uyumkontrol/db";
-import { config } from "dotenv";
 import { E2E_ADMIN } from "./global-setup";
+import { e2eDatabaseUrl } from "./env";
 import { signIn } from "./helpers";
 
 /**
  * Faz 2: Admin "Kural deneme" ekranı motor sonucunu gösterir; taslak kurallar yalnızca
  * istenirse dahil edilir; kurumun mevzuatı dışındaki bulgular düşer.
  */
-
-config({ path: path.resolve(import.meta.dirname, "../../../.env"), quiet: true });
 
 const run = Date.now().toString(36).toUpperCase();
 const code = (s: string) => `E2E-${run}-${s}`;
@@ -34,7 +31,7 @@ const regA = code("REGA");
 const regB = code("REGB");
 
 test.beforeAll(async () => {
-  const db = createPrismaClient(process.env.DATABASE_URL);
+  const db = createPrismaClient(e2eDatabaseUrl);
   try {
     const user = await ensurePlatformAdmin(db, { ...E2E_ADMIN, name: "E2E Admin" });
     const actor = { userId: user.id };
@@ -44,20 +41,20 @@ test.beforeAll(async () => {
     };
     const reg = await createRegulation(db, actor, {
       code: regA,
-      name: "PLACEHOLDER",
-      issuer: "PLACEHOLDER",
+      name: "E2E test mevzuatı",
+      issuer: "E2E",
     });
-    await createRegulation(db, actor, { code: regB, name: "PLACEHOLDER", issuer: "PLACEHOLDER" });
+    await createRegulation(db, actor, { code: regB, name: "E2E test mevzuatı", issuer: "E2E" });
     const art = await createArticle(db, actor, {
       regulationId: reg.id,
-      number: "PLACEHOLDER-1",
-      title: "PLACEHOLDER madde",
-      body: "PLACEHOLDER",
+      number: "E2E-1",
+      title: "E2E test maddesi",
+      body: "E2E test metni",
     });
     const ctl = await createControl(db, actor, {
       code: code("CTL"),
-      title: "PLACEHOLDER kontrol",
-      description: "PLACEHOLDER",
+      title: "E2E test kontrolü",
+      description: "E2E test açıklaması",
       category: "Erişim",
     });
     await setControlArticles(db, actor, ctl.id, [art.id]);
@@ -90,7 +87,7 @@ test.beforeAll(async () => {
       operationId: op.id,
       controlId: ctl.id,
       conditions: { field: "params.source", op: "eq", value: "wan" },
-      mustDo: ["PLACEHOLDER yapılacak"],
+      mustDo: ["E2E yapılacak"],
     };
     const v1 = await createRule(db, actor, { ruleKey: code("R"), ...body, outcome: "risky" });
     await pub("rule", v1.id);
@@ -126,7 +123,7 @@ test("admin evaluates an operation with published and draft rules", async ({ pag
     .check();
   await page.getByTestId("trial-form").getByRole("button", { name: "Değerlendir" }).click();
   await expect(overall).toHaveText("Riskli");
-  await expect(page.getByTestId("finding")).toContainText(`${regA} PLACEHOLDER-1`);
+  await expect(page.getByTestId("finding")).toContainText(`${regA} E2E-1`);
   await expect(page.getByTestId("rule-versions")).toHaveText(`${code("R")} v1`);
 
   // Taslak v2 dahil: Uygun Değil.
