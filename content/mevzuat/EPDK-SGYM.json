@@ -1,0 +1,186 @@
+{
+  "regulations": [
+    {
+      "code": "EPDK-SGYM",
+      "name": "Enerji Sektöründe Siber Güvenlik Yetkinlik Modeli Yönetmeliği",
+      "kind": "bylaw",
+      "issuer": "Enerji Piyasası Düzenleme Kurumu",
+      "gazetteDate": "2023-06-06",
+      "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=40224&MevzuatTur=7&MevzuatTertip=5",
+      "sourceSha256": "f35884c821c79fc5b21ba513c4db8dc2137075b72b66dcd0e716ce2850cfbae9"
+    }
+  ],
+  "articles": [
+    {
+      "regulationCode": "EPDK-SGYM",
+      "number": "1",
+      "sortOrder": 1,
+      "level": null,
+      "repealed": false,
+      "title": "Amaç",
+      "body": "(1) Bu Yönetmeliğin amacı; enerji sektöründe kullanılan endüstriyel kontrol sistemlerinin siber güvenliğini sürekli olarak gelişen ihtiyaç ve tehditlere göre iyileştirmeye, asgari kabul edilebilir güvenlik seviyesini tanımlamaya ve bu kontrol sistemlerinin siber dayanıklılığına, yeterliliğine ve olgunluğuna ilişkin usul ve esasları düzenlemektir."
+    },
+    {
+      "regulationCode": "EPDK-SGYM",
+      "number": "2",
+      "sortOrder": 2,
+      "level": null,
+      "repealed": false,
+      "title": "Kapsam",
+      "body": "(Değişik:RG-28/1/2024-32443)\n(1) Bu Yönetmelik; elektrik iletim lisansı sahibi, elektrik dağıtım lisansı sahibi, kabulü yapılmış ve işletmedeki kurulu gücü 100 MWe ve üzeri lisansa sahip her bir elektrik üretim tesisi sahibi, boru hattı ile iletim yapan doğal gaz iletim lisansı sahibi, sevkiyat kontrol merkezi kurmakla yükümlü doğal gaz dağıtım lisansı sahibi, doğal gaz depolama lisansı sahibi (LNG, yer altı), ham petrol iletim lisansı sahibi ile rafinerici lisansı sahibi tüzel kişilerin endüstriyel kontrol sistemlerinin güvenliğinin ve güvenilirliğinin sağlanmasına ilişkin uygulanacak hükümleri kapsar.\n(2) Kabulü yapılmış, Black-Start özelliğine sahip olup ulusal şebekeye katkı verebilecek olan elektrik üretim tesisi sahibi tüzel kişiler, bu Yönetmelik kapsamındadır.\n(3) Kabulü yapılmış, TEİAŞ SCADA/EMS Sistemi ile seri tabanlı iletişim yöntemlerini kullanmadan haberleşmekte olan elektrik üretim tesisi sahibi tüzel kişiler, bu Yönetmelik kapsamındadır.\n(4) OSB dağıtım lisansı sahipleri ile OSB üretim lisansı sahipleri kapsam dışındadır."
+    },
+    {
+      "regulationCode": "EPDK-SGYM",
+      "number": "3",
+      "sortOrder": 3,
+      "level": null,
+      "repealed": false,
+      "title": "Dayanak",
+      "body": "(1) Bu Yönetmelik; 20/2/2001 tarihli ve 4628 sayılı Enerji Piyasası Düzenleme Kurumunun Teşkilat ve Görevleri Hakkında Kanunun 5 inci, 5/A ve 5/B maddelerine dayanılarak hazırlanmıştır."
+    },
+    {
+      "regulationCode": "EPDK-SGYM",
+      "number": "4",
+      "sortOrder": 4,
+      "level": null,
+      "repealed": false,
+      "title": "Tanımlar",
+      "body": "(1) Bu Yönetmelikte geçen;\na) Başkan: Enerji Piyasası Düzenleme Kurumu Başkanını,\nb) Bilgi ve İletişim Güvenliği Rehberi: Cumhurbaşkanlığı Dijital Dönüşüm Ofisitarafından yayımlanan ve bünyesinde bilgi işlem birimi barındıran veya bilgi işlem hizmetlerini sözleşmeler çerçevesinde üçüncü taraflardan alan, Devlet teşkilatı içerisinde yer alan kurum ve kuruluşlar ile kritik altyapı hizmeti veren işletmeler tarafından uyulması gereken bilgi ve iletişim güvenliği tedbirlerini içeren rehberi,\nc) Bilgi ve İletişim Güvenliği Denetim Rehberi: Cumhurbaşkanlığı Dijital Dönüşüm Ofisi tarafından hazırlanan ve Bilgi ve İletişim Güvenliği Rehberi çalışmalarınındenetim usul ve esaslarını tanımlayan rehberi,\nç) Endüstriyel kontrol sistemi (EKS): Enerjinin üretilmesi, enerji sağlayan ham petrol,taş kömürü ve benzeri hammaddelerin işlenip tüketime hazır hale getirilmesi, enerjinin iletim veya dağıtım katmanları aracılığı ile aktarılması gibi süreçlerin bir veya birden fazla merkezden izlenmesini, bazen de yönetilmesini sağlayan, kendisi ve/veya bileşenleri bilinen işletim sistemleri üzerinde çalışan ya da bilinen zafiyetleri bulunan özel işletim sistemine sahip yönetim ve kontrol sistemlerini (Veri Tabanlı Kontrol ve Gözetleme Sistemi “SCADA”, Dağıtılmış Kontrol Sistemi “DKS”,Gelişmiş Süreç Kontrol Sistemi “APC”, Programlanabilir Mantık Kontrolcüsü“PLC”, Uzak Terminal Ünitesi “RTU” ve benzeri),\nd) İlgili mevzuat: Enerji piyasasına ilişkin kanun, yönetmelik, tebliğ, genelge, lisans ve Kurul kararlarını,\ne) Kanun: 20/2/2001 tarihli ve 4628 sayılı Enerji Piyasası Düzenleme KurumununTeşkilat ve Görevleri Hakkında Kanunu,\nf) Kritik Altyapılar Ulusal Test Yatağı Merkezi: Sakarya Üniversitesi bünyesinde kurulan kritik enerji altyapılarının modellenmesi ve güvenliği ile ilgili koruyucu ve önleyici çözümlerin araştırılması ve geliştirilmesi amacıyla kurulan merkezi,\ng) Kurul: Enerji Piyasası Düzenleme Kurulunu,\nğ) Kurum: Enerji Piyasası Düzenleme Kurumunu,\nh) Yükümlü kuruluş: 2 nci maddede tanımlanan sorumlu tüzel kişileri, ı ) (Ek:RG-28/1/2024-32443) Black-Start: Bir elektrik santralinin veya bir elektrik şebekesinin bir bölümünün, tamamen veya kısmen kapandığında, harici elektrik güç iletim şebekesinin desteği olmadan yeniden başlatılmasını,\ni) (Ek:RG-28/1/2024-32443)EMS: Enerji yönetim sistemini,\nj) (Ek:RG-28/1/2024-32443) Seri tabanlı iletişim: Veri aktarımında bir iletişim kanalı veya bilgisayar veriyolu üzerinden sırayla, her seferinde bir bit veri gönderme işlemini,\nk) (Ek:RG-25/11/2025-33088) CISA: Sertifikalı Bilgi Sistemleri Denetçisini,\nl) (Ek:RG-25/11/2025-33088) IAF: Uluslararası Akreditasyon Forumunu, ifade eder.\n(2) Bu Yönetmelikte geçen ve birinci fıkrada yer almayan tanım ve kısaltmalar için ilgili mevzuatta yer alan tanım ve kısaltmalar geçerlidir. İKİNCİ BÖLÜM İlişkili Düzenlemeler, Yetkinlik Modeli Ana Kontrolleri, Yetkinlik Seviyeleri, Sektörel Kritiklik Derecesi Belirleme İlişkili düzenlemeler"
+    },
+    {
+      "regulationCode": "EPDK-SGYM",
+      "number": "5",
+      "sortOrder": 5,
+      "level": null,
+      "repealed": false,
+      "title": "Madde 5",
+      "body": "( 1 ) Yetkinlik modeli, aşağıda listelenen düzenleme ve uyumluluk gereksinimlerini adresler:\na) Bilgi ve İletişim Güvenliği Rehberi: Yükümlü kuruluşlar, bilgi sistemleri altyapı uyumluluğu için Cumhurbaşkanlığı Dijital Dönüşüm Ofisi tarafından hazırlanan bu rehberi referans alır.\nb) Enerji Sektöründe Kullanılan Endüstriyel Kontrol Sistemleri İçin Güvenlik Analizve Test Usul ve Esasları: Yetkinlik modeli, bu Kurul kararına uyumluluk usul ve esaslarını kapsar.\nc) TS ISO/IEC27001: Yetkinlik modeli kapsamında TS ISO/IEC 27001 uyumluluğunun devamı sağlanır. Modele kapsayıcı ve EKS odaklı yeni kontroller eklenmiştir.\nç) TS EN ISO/IEC27019: Yetkinlik modeli kapsamına EKS odaklı yeni kontroller eklenmiştir.\nd) Enerji sektöründe EKS güvenlik kontrolleri: Yetkinlik modeli kapsamında bu dokümanda yer alan kontroller kapsamlı olarak ele alınır."
+    },
+    {
+      "regulationCode": "EPDK-SGYM",
+      "number": "6",
+      "sortOrder": 6,
+      "level": null,
+      "repealed": false,
+      "title": "Yetkinlik modeli ana kontrol başlıkları",
+      "body": "(1) Yetkinlik modeli, enerji alt sektörleri özelinde farklılık göstermekle birlikte aşağıda listelenen başlıklardan oluşur:\na) Endüstriyel ağ güvenliği; endüstriyel altyapılar için yerel ağ güvenliği, geniş alan ağı güvenliği, iletişim güvenliği, protokol güvenliği, kablosuz ağ güvenliği, entegrasyon güvenliği kontrollerini içerir.\nb) Endüstriyel istemci ve sunucu güvenliği; endüstriyel altyapıda yer alan tüm istemci ve sunuculara ilişkin mantıksal ve fiziksel güvenlik kontrollerini içerir.\nc) Endüstriyel tehdit ve zafiyet yönetimi; endüstriyel altyapılarda uygulanan tehdit ve zafiyet yönetimi kontrollerini içerir.\nç) Endüstriyel siber güvenlik risk yönetimi; endüstriyel altyapının dinamiklerine uygun endüstriyel siber güvenlik risk yönetimi kontrollerini içerir.\nd) Endüstriyel varlık, değişim ve konfigürasyon yönetimi; endüstriyel altyapılarda bulunan varlıkların yönetimi, bileşenlerin değişim ve konfigürasyon yönetimi kontrollerini içerir.\ne) Endüstriyel kimlik ve erişim yönetimi; endüstriyel altyapıda bulunan bileşenler için kimlik ve erişim yönetimi kontrollerini içerir.\nf) Endüstriyel olay yönetimi ve süreklilik; endüstriyel siber güvenlik olay yönetimi, süreklilik, yedekleme ve yedeklilik kontrollerini içerir.\ng) Akıllı cihaz güvenliği; sayaç ve nesnelerin interneti teknolojisinin kullanıldığı endüstriyel altyapılar için güvenlik kontrollerini içerir.\nğ) Endüstriyel operasyon güvenliği; endüstriyel operasyon güvenliğine yönelik kontrolleri içerir.\nh) İnsan kaynakları güvenliği; kritik enerji altyapılarında çalışan tüm personel için istihdam öncesi, sırası ve sonrasında uygulanması gereken kontrolleri içerir.\nı) Fiziksel güvenlik; endüstriyel altyapıların sektörlerine uygun, dağıtık veya tekil yapıdaki fiziksel ortamların güvenlik kontrollerini içerir.\ni) Tedarikçi yönetimi; endüstriyel altyapılar için teknoloji, insan ve altyapı tedarikçilerine ilişkin siber güvenlik kontrollerini içerir.\nj) PLC güvenliği; PLC güvenliğine ilişkin güvenlik kontrollerini içerir.\n(2) Her bir ana kontrol başlığı kendi içerisinde alt kontrol başlıklarına bölünerek ele alınır."
+    },
+    {
+      "regulationCode": "EPDK-SGYM",
+      "number": "7",
+      "sortOrder": 7,
+      "level": null,
+      "repealed": false,
+      "title": "Yetkinlik seviyeleri",
+      "body": "(1) Yetkinlik modeli kapsamında üç temel yetkinlik seviyesi bulunmakta olup yükümlü kuruluşların sahip olmaları gereken yetkinlik seviyesi, Kurum tarafından belirlenen sektörel kritiklik dereceleri ile tespit edilir. Her bir seviye için açıklamalar aşağıdaki şekildedir:\na) Seviye 1: Giriş seviyesi kontroller, bu seviyede yer alır. İlgili kontrollerin hali hazırda uygulandığı ya da kolayca uygulanabileceği değerlendirilen maddeler bu seviyede toplanır. Bu seviyede yer alan maddeleri, hedeflenen tamamlama süresinde uygulamak zorunludur.\nb) Seviye 2: İkinci aşama kontroller, bu seviyede yer alır. İlgili kontrollerin uygulanabilmesi için yükümlü kuruluş sistemlerinde veya süreçlerinde değişiklik yapılmasını gerektiren maddeler bu seviyede toplanır. Bu seviyede yer alan maddeleri, hedeflenen tamamlama süresinde uygulamak zorunludur.\nc) Seviye 3: Üçüncü seviye kontroller, bu seviyede yer alır. Bu seviyede yer alan kontroller yeni bir projelendirme ya da uzun soluklu değişim gerektirir. Bu seviyede yer alan maddeleri, hedeflenen tamamlama süresinde uygulamak zorunludur.\nç) Ek kontrol: Zorluk derecesi yüksek ya da uygulanması faydalı olabileceği değerlendirilen kontroller, bu seviyede toplanmış olup uygulanması zorunlu değildir.\n(2) Her bir seviyede yer alan kontrollerin uygulanması için hedeflenen tamamlama süresi;\nenerji alt sektörlerine göre farklılık göstermekte olup bu Yönetmelik eklerinde yer alan sektörel yetkinlik modeli dokümanlarında açıklanır.\n(3) Üç yıllık periyotlarda, Kurum tarafından yapılacak güncellemeler ile kontrol maddeleri ve kontrol maddeleri için tespit edilen yetkinlik seviyeleri değiştirilebilir."
+    },
+    {
+      "regulationCode": "EPDK-SGYM",
+      "number": "8",
+      "sortOrder": 8,
+      "level": null,
+      "repealed": false,
+      "title": "Sektörel kritiklik derecesi belirleme",
+      "body": "(1) Yükümlü kuruluşların zorunlu olarak gerçekleştirmeleri gereken kontrol maddeleri belirlenirken aşağıdaki tablolarda yer alan sınıflandırma kullanılır:\nSektör Asgari Seviye Kritiklik Derecesi Seviye 2 Yükümlü kuruluşa özel Elektrik Dağıtım Seviye 1 Yükümlü kuruluşa özel Doğal Gaz Dağıtım (Ek satır:RG28/1/2024-32443) Seviye 1 Yükümlü kuruluşa özel Elektrik Üretim (Ek satır:RG28/1/2024-32443) Rafineri (Ek satır:RG8/9/2024-32656) Doğal Gaz Depolama Seviye 3 Yükümlü kuruluşa özel Seviye 1 Yükümlü kuruluşa özel (Ek satır:RG8/9/2024-32656) Doğal Gaz ve Ham Petrol İletim Seviye 3 Yükümlü kuruluşa özel (Ek satır:RG8/9/2024-32656) Elektrik İletim Seviye 3 Yükümlü kuruluşa özel Kritiklik Derecesi Açıklama Asgari Seviye İlgili sektörde kritiklik derecesi en yüksek Seviye 3 A Sınıfı olan yükümlü kuruluşların sınıfını ifade eder. İlgili sektörde kritiklik derecesi orta olan Seviye 2 B Sınıfı yükümlü kuruluşların sınıfını ifade eder. İlgili sektörde kritiklik derecesi beklenen seviyede olan yükümlü kuruluşların sınıfını Seviye 1 C Sınıfı ifade eder.\n(2) Birinci fıkrada yer alan tablolardaki sınıflandırma, sektörün asgari yetkinlik seviyesi ve sektörde yer alan yükümlü kuruluşların kritiklik derecesinden oluşur. Asgari seviye parametresi, sektörel olarak belirlenmekte olup yükümlü kuruluşlar bu seviyeye uyumlu hareket eder. Kritiklik derecesi ise Kurumca çeşitli parametreler kullanılarak belirlenmekte olup belirlenen kritiklik derecelerine göre uygulanan asgari kontrol maddelerine yeni kontroller eklenebilir.\n(3) Sektörlerin kritiklik derecelendirmesinde kullanılan parametreler, Kurum tarafından üç yıllık periyotlarda güncellenebilir, bu periyotların sonunda yapılan değerlendirmelerde yükümlü kuruluşların kritiklik dereceleri değişebilir."
+    },
+    {
+      "regulationCode": "EPDK-SGYM",
+      "number": "9",
+      "sortOrder": 9,
+      "level": null,
+      "repealed": false,
+      "title": "Uygulama",
+      "body": "( 1 ) Yetkinlik modeli uygulama yükümlülüğü, Kurum tarafından kritiklik dereceleri belirlenip yükümlü kuruluşlara tebliğ edildiğinde başlar.\n(2) Yükümlü kuruluşlar, kritiklik dereceleri ve sektörleri özelinde hazırlanmış olan yetkinlik modeli asgari seviye kontrolleri kapsamında yükümlülüklerini gerçekleştirir.\n(3) Yükümlü kuruluşlar, hedeflenen tamamlama süresinde uygulamakla yükümlü oldukları kontrolleri değerlendirirken aşağıda yer alan uyum sınıflandırmasını kullanır.\na) Tam uyum: Yetkinlik modeli kapsamında yer alan ana kontrol başlıklarında bulunan her bir kontrol maddesine ilişkin gereksinimin modelde yazıldığı şekilde karşılanması durumudur.\nb) Kısmen uyum: Yetkinlik modeli kapsamında yer alan ana kontrol başlıklarında bulunan her bir kontrol maddesine ilişkin gereksinimin tam olarak karşılanamadığı, geçici ya da iyileştirici önlemlerin uygulandığı durumdur.\nc) Uyumsuz: Yetkinlik modeli kapsamında yer alan ana kontrol başlıklarında bulunan her bir kontrol maddesine ilişkin gereksinimin hiçbir şekilde karşılanamadığı durumdur.\nç) Kapsam dışı: Yetkinlik modeli kapsamında yer alan alt kontrol başlıklarında birbirine alternatif olabilecek teknoloji veya yöntem bulunması durumunda yükümlü kuruluşta mevcut bulunan teknoloji ve yönteme uygun kontrollerin uygulanması, diğer alternatif teknoloji ve yöntemlere ilişkin kontrol maddelerinin kapsam dışı bırakılması durumudur.\n(4) Yükümlü kuruluşlar, yükümlü oldukları kontrol maddelerine hedeflenen tamamlama süresi sonunda tam uyumlu olmak zorundadır.\n(5) Kontrollerin uygulanmasında hedeflenen tamamlama süresi, aşağıda adları belirtilen sektörler özelinde hazırlanan ve (Değişik ibare:RG-8/9/2024-32656) Ek-1, Ek-1a, Ek-2, Ek2a, Ek-3, Ek-3a Ek-4, Ek-5, Ek-6 ile Ek-7’de yer alan yetkinlik modeli dokümanlarında açıklanır:\na) Elektrik Dağıtım Sektörü Siber Güvenlik Yetkinlik Modeli Teknik Kontrol Maddeleri.\nb) Doğal Gaz Dağıtım Sektörü Siber Güvenlik Yetkinlik Modeli Teknik Kontrol Maddeleri. c ) (Ek:RG-28/1/2024-32443) Elektrik Üretim Sektörü Siber Güvenlik Yetkinlik Modeli Teknik Kontrol Maddeleri.\nç) (Ek:RG-28/1/2024-32443) Rafineri Sektörü Siber Güvenlik Yetkinlik Modeli Teknik Kontrol Maddeleri. d ) (Ek:RG-8/9/2024-32656) Doğal Gaz Depolama Sektörü Siber Güvenlik Yetkinlik Modeli Teknik Kontrol Maddeleri. e ) (Ek:RG-8/9/2024-32656) Doğal Gaz ve Ham Petrol İletim Sektörü Siber Güvenlik Yetkinlik Modeli Teknik Kontrol Maddeleri. f ) (Ek:RG-8/9/2024-32656) Elektrik İletim Sektörü Siber Güvenlik Yetkinlik Modeli Teknik Kontrol Maddeleri."
+    },
+    {
+      "regulationCode": "EPDK-SGYM",
+      "number": "10",
+      "sortOrder": 10,
+      "level": null,
+      "repealed": false,
+      "title": "Uyumluluk ve denetim",
+      "body": "(1) Yükümlü kuruluşların yetkinlik modeline uyumluluğu üç aşamada gerçekleştirilir. Bu aşamalar şunlardır:\na) Öz denetim/fark analizi: Öz denetimler, yükümlü kuruluşların ilgili kontrol maddelerini kendi iç kaynakları ile denetlemesi sürecidir. Bu aşama, bir fark analizi olarak değerlendirilir. Bu sürecin, yükümlülüklerin başlamasından itibaren üç ay içerisinde tamamlanması gerekir.\nb) Sektörel denetim: Sektörel denetimler, Kurumun bu Yönetmelik kapsamında belirlediği şartlara uyan firma ve personeli tarafından gerçekleştirilen çalışmalardır. Bu çalışmalar, bağımsız denetim olarak değerlendirilir.\nc) Kurum denetimleri: Kurumun; öz kaynakları ile denetçi firmaları ve yükümlü kuruluşları denetlediği çalışmalardır. Bu çalışmalar çapraz denetim ya da kontrol denetimi olarak değerlendirilir. Kurum, bu denetimleri süreç içerisinde her zaman yapabilir.\n(2) Yükümlü kuruluşlar, öz denetim/fark analizini tamamladıktan sonra en geç bir ay içerisinde Kuruma raporlarını Enerji Piyasası Bildirim Sistemi aracılığı ile iletir.\n(3) Yükümlü kuruluşlar, her bir yetkinlik seviyesinde yer alan kontroller için; tanımlanan uygulama süreleri sonunda (Ek ibare:RG-28/1/2024-32443) en geç bir ay içerisinde Kuruma ilerleme raporlarını enerji piyasası bildirim sistemi aracılığı ile iletir. ( 4) (Değişik:RG-8/9/2024-32656) Yükümlü kuruluşlar, sektörel denetimleri, yetkinlik modeline uygun seviye süreçlerini tamamlamalarından itibaren on iki ay içerisinde yetkilendirilmiş denetim firmalarına yaptırarak, denetim raporlarını en geç bir ay içerisinde Kuruma Enerji Piyasası Bildirim Sistemi aracılığı ile iletir.\n(5) Yükümlü kuruluşlar, belirlenen asgari yetkinlik seviyesine ulaşmalarının ardından bu Yönetmelik eklerinde sektörler özelinde hazırlanan yetkinlik modeli dokümanlarında yer alan hedeflenen tamamlama süresi periyotlarında, sektörel denetimlerini tekrarlamak zorundadır.\n(6) (Değişik:RG-8/9/2024-32656) Yükümlü kuruluşlar, yetkinlik seviyelerinde yer alan kontroller için danışmanlık hizmeti almaları durumunda yapılacak ilk sektörel denetimi, danışmanlık hizmeti aldıkları firma ile gerçekleştiremez. Öz denetim/fark analizi çalışmaları danışmanlık hizmeti kapsamında değerlendirilmez. Danışmanlık ve sektörel denetim hizmetleri, alt yüklenici kullanmak suretiyle de gerçekleştirilemez.\n(7) Sektörel denetim, aynı firma ile üst üste en fazla üç kez gerçekleştirilebilir."
+    },
+    {
+      "regulationCode": "EPDK-SGYM",
+      "number": "11",
+      "sortOrder": 11,
+      "level": null,
+      "repealed": false,
+      "title": "Denetçi firma ve personelinde aranacak nitelikler",
+      "body": "(Başlığı ile Birlikte Değişik:RG-25/11/2025-33088)\n(1) Denetim ekibinde en az biri başdenetçi olmak üzere iki kişi bulunur. Ekipte birden fazla başdenetçi olması durumunda başdenetçilerden biri koordinatör olarak görevlendirilir. Denetimin kapsamı ve denetlenen sistemlerin karmaşıklığına bağlı olarak denetim ekibindeki denetçi sayısı artırılabilir.\n(2) Denetçi firmanın başdenetçi ve denetçi ünvanlı personelinde aranacak nitelikler aşağıda belirtilmiştir:\na ) Üniversitelerin veya denkliği Yükseköğretim Kurulu tarafından kabul edilen yurt dışındaki yüksek öğretim kurumlarının en az dört yıllık lisans programlarını tamamlamış olmak. b) ISO/IEC 27001standardının güncel versiyonu doğrultusunda geçerli bir başdenetçi sertifikasına veya geçerliliğini koruyan bir CISA sertifikasına sahip olmak.\nc) Bilgi sistemleri denetimi, yönetimi, geliştirilmesi veya güvenliği konularından herhangi birinde ya da birkaçında başdenetçi için en az yedi yıllık, denetçi için en az beş yıllık tam zamanlı mesleki tecrübeye sahip olduğunu resmî hizmet dökümleri, iş deneyim belgeleri veya kurum onaylı referans yazıları ile belgelendirmek.\nç) Kritik Altyapılar Ulusal Test Yatağı Merkezi tarafından verilen EKS eğitimlerisonrası denetim alanında başarı sertifikasına sahip olmak ve bu belgenin geçerliliğini sağlamak.\nd) Türkiye Cumhuriyeti vatandaşı olmak ve kamu haklarından mahrum bulunmamak.\ne) Adli sicil kaydı ve adli sicil arşiv kaydının bulunmadığını belgelemek.\nf) Herhangi bir suçtan dolayı adli soruşturma veya kovuşturma altında olmadığına dair yazılı beyanda bulunmak.\n(3) İkinci fıkranın (ç) bendinde aranan yetkinliğin, denetim ekibinde görev alan başdenetçi veya denetçi personelden en az birinde bulunması yeterlidir.\n(4) Denetçi firmada aranacak nitelikler aşağıda belirtilmiştir:\na) Firmanın hizmet verdiği ana faaliyet alanı ile denetim faaliyetlerine ilişkin bilgi varlıklarını kapsam dâhiline alan ISO/IEC 27001 Bilgi Güvenliği YönetimSistemi (BGYS) standardını uygun bir şekilde işletmek, ISO/IEC 27001 BGYSstandardına uygun faaliyet gösterdiğini IAF üyesi bir akreditasyon kuruluşu tarafından akredite edilmiş bir belgelendirme kurumuna ispat ederek sistemlerini belgelendirmek ve söz konusu belgenin geçerliliğini sağlamak.\nb) Son beş yıl içerisinde, ISO/IEC 27001 veya benzeri ulusal ya da uluslararası bilgi güvenliği standartları ve düzenlemeleri kapsamında en az beş adet bilgi güvenliği denetimi yapmış olmak. c) Firma bünyesinde ikinci fıkrada nitelikleri belirtilen başdenetçi ve denetçi ünvanlı personelin tam zamanlı çalıştığını belgelemek.\nç) Firmada çalışan başdenetçi ve denetçi ünvanlı personelin başka bir firmada kısmi zamanlı denetçi olarak istihdam edilmediğini belgelemek.\n(5) Denetçi firma ve yükümlü kuruluşun aynı holding çatısı altında yer alan grup şirketleri olması ve/veya aralarında 13/1/2011 tarihli ve 6102 sayılı Türk Ticaret Kanununun 195 inci maddesinde tanımlanan hakim-bağlı şirket ilişkisi bulunması durumunda, denetçi firma yükümlü kuruluşu denetleyemez.\n(6) Bir yatırımcının hissedarı olduğu denetim firması, aynı yatırımcının yatırım yaptığı yükümlü kuruluşu denetleyemez."
+    },
+    {
+      "regulationCode": "EPDK-SGYM",
+      "number": "12",
+      "sortOrder": 12,
+      "level": null,
+      "repealed": false,
+      "title": "De ne tçi firmanın yetki başvurusu sırasında Kuruma sunması gereken bilgi ve belgeler",
+      "body": "(1) Yetkinlik modeli denetimi faaliyetinde bulunmak isteyen firmaların, taleplerini başvuru dilekçesi ile Kuruma iletmeleri gerekir. Kuruma verilecek başvuru dilekçesine 11 inci maddede belirtilen bilgi ve belgeler eklenir."
+    },
+    {
+      "regulationCode": "EPDK-SGYM",
+      "number": "13",
+      "sortOrder": 13,
+      "level": null,
+      "repealed": false,
+      "title": "Denetim yapma yetkisinin verilmesi",
+      "body": "(1) Yetkinlik modeli denetimi yapmak üzere Kuruma başvuruda bulunan firmalar, 12 nci maddede belirtilen bilgi ve belgeler çerçevesinde Kurum tarafından değerlendirilir. Mesleki ve teknik açıdan yeterliliklerinin tespitine yönelik olarak Kurum tarafından yapılacak değerlendirme sonucunda denetim faaliyetlerini yürütebilecek yeterliliğe sahip olduklarının tespit edilmesi halinde firmaya, denetim yapma yetki sertifikası verilir ve bu firma yetkinlik modeli denetim kuruluşları listesine eklenir.\n(2) Yetki başvurularının değerlendirilmesi sürecinde, Kurum tarafından gerekli görülmesi halinde ilave bilgi ve belgeler talep edilebilir. Talep edilen bilgi ve belgeler yetkinin verilmesine ilişkin değerlendirmelerde dikkate alınır.\n(3) Bu Yönetmelik kapsamında denetim yapma yetkisinin alınmasını sağlayan unsurların devamlılığı esastır. Kurum gerekli gördüğü durumlarda bu unsurların varlığını her zaman kontrol edebilir.\n(4) Bu Yönetmelik kapsamında denetim yapma yetkisi verilen firmaların (Değişik ibare:RG-25/11/2025-33088) ünvanları, Kurumun internet sitesinde yayımlanır."
+    },
+    {
+      "regulationCode": "EPDK-SGYM",
+      "number": "14",
+      "sortOrder": 14,
+      "level": null,
+      "repealed": false,
+      "title": "Denetim yapma yetkisinin kaldırılması",
+      "body": "(1) Denetçi firma, (Değişik ibare:RG-28/1/2024-32443) 12 nci madde kapsamında sahip olması gereken nitelikleri gösterir bilgi ve belgeleri altı aylık periyotlarda Kuruma resmî olarak iletmekle yükümlüdür.\n(2) Denetçi firma, 12 nci madde kapsamında sahip olması gereken niteliklerin bir veya birkaçını kaybetmesi durumunda en geç bir hafta içerisinde Kurumu resmî olarak bilgilendirir. Söz konusu bilgilendirmenin süresi içinde yapılmadığının tespiti durumunda ilgili firmanın denetim yapma yetkisi sona erdirilir ve tespitin yapıldığı tarihten itibaren ilgili firma üç yıl süre ile denetçi firma yetkisi alamaz.\n(3) Denetçi firmanın Kurum tarafından istenilen bilgi ve belgeleri, Kuruma vermemesi halinde denetim yapma yetkisi sona erdirilir.\n(4) Firma, denetim yetkisinin sona erdirilmesinin ardından yeniden yetki talebinde bulunursa 12 nci ve 13 üncü madde hükümleri uygulanır.\n(5) Bu Yönetmelik kapsamında denetim yapma yetkisi sona erdirilen firmaların (Değişik ibare:RG-25/11/2025-33088) ünvanları Kurumun internet sitesinde yayımlanır."
+    },
+    {
+      "regulationCode": "EPDK-SGYM",
+      "number": "15",
+      "sortOrder": 15,
+      "level": null,
+      "repealed": false,
+      "title": "Düzenlemeler",
+      "body": "(1) Yükümlü kuruluşların EKS’lere yönelik risklerinin tespitiiçin yaptırdıkları güvenlik analizi ve testlerinin usul ve esaslarını belirlemeye Kurul yetkilidir.\n(2) Enerji sektöründe EKS güvenlik kontrolleri, Kurul tarafından belirlenip Kuruminternet sitesinde yayımlanır."
+    },
+    {
+      "regulationCode": "EPDK-SGYM",
+      "number": "16",
+      "sortOrder": 16,
+      "level": null,
+      "repealed": false,
+      "title": "Yürürlükten kaldırılan yönetmelik ve atıflar",
+      "body": "(1) 13/7/2017 tarihli ve 30123 sayılı Resmî Gazete’de yayımlanan Enerji Sektöründe Kullanılan Endüstriyel Kontrol SistemlerindeBilişim Güvenliği Yönetmeliği yürürlükten kaldırılmıştır.\n(2) Mevzuatta, birinci fıkra ile yürürlükten kaldırılan Enerji Sektöründe Kullanılan Endüstriyel Kontrol Sistemlerinde Bilişim Güvenliği Yönetmeliğine yapılanatıflar bu Yönetmeliğe yapılmış sayılır."
+    },
+    {
+      "regulationCode": "EPDK-SGYM",
+      "number": "Geçici 1",
+      "sortOrder": 17,
+      "level": null,
+      "repealed": false,
+      "title": "Geçiş süreci",
+      "body": "(Ek:RG-25/11/2025-33088)\n(1) 1/3/2026 tarihine kadar, yetkinlik modeli denetimleri kapsamında firma yetkilendirmelerinde aşağıdaki şartlardan birine sahip olunması yeterlidir:\na) Bilgi ve İletişim Güvenliği Denetim Rehberinde hizmet alımı ile oluşturulan denetimekibi için belirlenen kriterlere ek olarak, yetkinlik modeli denetimlerini yapacak firma personelinde Kritik Altyapılar Ulusal Test Yatağı Merkezi tarafından verilen EKS eğitimleri sonrası başarı sertifikası olması.\nb) Firmaların 11 inci maddedeki nitelikleri sağlaması."
+    },
+    {
+      "regulationCode": "EPDK-SGYM",
+      "number": "17",
+      "sortOrder": 18,
+      "level": null,
+      "repealed": false,
+      "title": "Yürürlük",
+      "body": "(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer."
+    },
+    {
+      "regulationCode": "EPDK-SGYM",
+      "number": "18",
+      "sortOrder": 19,
+      "level": null,
+      "repealed": false,
+      "title": "Yürütme",
+      "body": "(1) Bu Yönetmelik hükümlerini Enerji Piyasası Düzenleme KurumuBaşkanı yürütür."
+    }
+  ]
+}

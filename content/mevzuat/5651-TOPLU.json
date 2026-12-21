@@ -1,0 +1,159 @@
+{
+  "regulations": [
+    {
+      "code": "5651-TOPLU",
+      "name": "İnternet Toplu Kullanım Sağlayıcıları Hakkında Yönetmelik",
+      "kind": "bylaw",
+      "issuer": "PLACEHOLDER (yayımlayan kurum doğrulanmalı)",
+      "gazetteDate": "2017-04-11",
+      "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23501&MevzuatTur=7&MevzuatTertip=5",
+      "sourceSha256": "866c80e34d7c206d90fbf22338de97fc5323175995eb1eacebc924a90075428c"
+    }
+  ],
+  "articles": [
+    {
+      "regulationCode": "5651-TOPLU",
+      "number": "1",
+      "sortOrder": 1,
+      "level": null,
+      "repealed": false,
+      "title": "Amaç ve kapsam",
+      "body": "(1) Bu Yönetmeliğin amacı, internet toplu kullanım sağlayıcıları ve ticari amaçla internet toplu kullanım sağlayıcılarının yükümlülükleri ve sorumlulukları ile denetimlerine ilişkin esas ve usulleri düzenlemektir."
+    },
+    {
+      "regulationCode": "5651-TOPLU",
+      "number": "2",
+      "sortOrder": 2,
+      "level": null,
+      "repealed": false,
+      "title": "Dayanak",
+      "body": "(1) Bu Yönetmelik, 4/5/2007 tarihli ve 5651 sayılı İnternet Ortamında Yapılan Yayınların Düzenlenmesi ve Bu Yayınlar Yoluyla İşlenen Suçlarla Mücadele Edilmesi Hakkında Kanuna dayanılarak hazırlanmıştır."
+    },
+    {
+      "regulationCode": "5651-TOPLU",
+      "number": "3",
+      "sortOrder": 3,
+      "level": null,
+      "repealed": false,
+      "title": "Tanımlar",
+      "body": "(1) Bu Yönetmeliğin uygulamasında;\na) Kurum: Bilgi Teknolojileri ve İletişim Kurumunu,\nb) Bilgi: Verilerin anlam kazanmış biçimini,\nc) Erişim: Herhangi bir vasıtayla internet ortamına bağlanarak kullanım olanağı kazanılmasını,\nç) Erişim sağlayıcı: İnternet toplu kullanım sağlayıcılarına ve abone olan kullanıcılarına internet ortamına erişim olanağı sağlayan işletmeciler ile gerçek veya tüzel kişileri,\nd) Filtreleme sistemi: İnternet ortamında web adresi, alan adı, IP adresi, kelime ve benzeri kriterlere göre erişimi engelleyen yazılımları ve donanımları,\ne) Erişim kayıtları: Kendi iç ağlarında dağıtılan IP adres bilgilerini, kullanıma başlama ve bitiş zamanını ve bu IP adreslerini kullanan bilgisayarların tekil ağ cihaz numarasını (MAC adresi) gösteren bilgileri, hedef IP adresi, bir veya birden fazla IP adresinin portlar aracılığı ile kullanıcılara paylaştırılması yöntemi ile sunulan internet erişim hizmetinde kullanıcıya tahsis edilen gerçek IP ve port bilgilerini,\nf) İnternet ortamı: Haberleşme ile kişisel veya kurumsal bilgisayar sistemleri dışında kalan ve kamuya açık olan internet üzerinde oluşturulan ortamı,\ng) İnternet toplu kullanım sağlayıcı: Kişilere belli bir yerde ve belli bir süre internet ortamı kullanım olanağı sağlayan gerçek ve tüzel kişileri,\nğ) İşyeri: Ticari amaçla internet toplu kullanım sağlayıcı olarak faaliyet gösteren gerçek veya tüzel kişiler tarafından açılan ve işletilen umuma açık yeri,\nh) İzin belgesi: Mülki idare amiri tarafından bu Yönetmelik kapsamındaki işyerlerinin açılıp faaliyet göstermesi için verilen izni,\nı) Kanun: 5651 sayılı Kanunu,\ni) Mülki idare amiri: İllerde valiyi, büyükşehir belediyesi hudutları içinde kalanlar dahil ilçelerde kaymakamı,\nj) Sabit IP adresi: Belirli bir ağa bağlı cihazların ağ üzerinden birbirlerine veri yollamak için kullandıkları, zamana, oturuma göre değişmeyen ve sistem yöneticisi tarafından belirlenip tanımlanan ve değiştirilebilen IP adresini,\nk) Sorumlu müdür: İzin belgesi sahibinin işinin başında bulunmadığı zamanlarda onun yerine yetkili olan kişiyi,\nl) Ticari amaçla internet toplu kullanım sağlayıcı: İnternet salonu ve benzeri umuma açık yerlerde belirli bir ücret karşılığı internet toplu kullanım sağlayıcılığı hizmeti veren veya bununla beraber bilgisayarlarda bilgi ve beceri artırıcı veya zeka geliştirici nitelikteki oyunların oynatılmasına imkân sağlayan gerçek ve tüzel kişileri,\nm) Veri: Bilgisayar tarafından üzerinde işlem yapılabilen her türlü değeri,\nn) Denetim komisyonu: Mülki idare amirinin onayı ile valilik veya kaymakamlıklarda bilgi işlem şube müdürlüğü, şefliği veya bu birimlerin bulunmadığı ilçelerde yazı işleri müdürlüğü başkanlığında sorumluluk bölgelerine göre emniyet veya jandarma, belediye başkanlığı veya il özel idaresi, milli eğitim müdürlüğü, sağlık müdürlüğü temsilcilerinden oluşan beş üyeli komisyonu, ifade eder."
+    },
+    {
+      "regulationCode": "5651-TOPLU",
+      "number": "4",
+      "sortOrder": 4,
+      "level": null,
+      "repealed": false,
+      "title": "İnternet toplu kullanım sağlayıcılarının yükümlülükleri",
+      "body": "(1) İnternet toplu kullanım sağlayıcılarının yükümlülükleri şunlardır:\na) Konusu suç oluşturan içeriklere erişimi önleyici tedbirleri almak amacıyla içerik filtreleme sistemini kullanmak.\nb) Erişim kayıtlarını elektronik ortamda kendi sistemlerine kaydetmek ve iki yıl süre ile saklamak.\nc) Kamuya açık alanlarda internet erişimi sağlayan toplu kullanım sağlayıcılar, kısa mesaj servisi (sms) ve benzeri yöntemlerle kullanıcıları tanımlayacak sistemleri kurmak.\n(2) İnternet toplu kullanım sağlayıcılar, konusu suç oluşturan içeriklere erişimi önleyici tedbirleri almak amacıyla içerik filtreleme sisteminin yanı sıra, ilave tedbir olarak güvenli internet hizmeti de alabilirler."
+    },
+    {
+      "regulationCode": "5651-TOPLU",
+      "number": "5",
+      "sortOrder": 5,
+      "level": null,
+      "repealed": false,
+      "title": "Ticari amaçla internet toplu kullanım sağlayıcılarının yükümlülükleri",
+      "body": "(1) Ticarî amaçla internet toplu kullanım sağlayıcılarının yükümlülükleri şunlardır:\na) Mülki idare amirinden izin belgesi almak,\nb) Ailenin ve çocukların korunması ile konusu suç oluşturan içeriklere erişimi önleyici tedbirleri almak amacıyla içerik filtreleme sistemini ve güvenli internet hizmetini kullanmak,\nc) Kullanılan içerik filtreleme sistemini aktif ve güncel halde bulundurarak, herhangi bir müdahale ile devre dışı kalmasını önlemek,\nç) Erişim sağlayıcılardan sabit IP almak, sabit IP kullanmak ve sabit IP değişikliklerini on beş gün içerisinde mülki idare amirliklerine bildirmek,\nd) Erişim kayıtlarını elektronik ortamda kendi sistemlerine kaydetmek ve iki yıl süre ile saklamak,\ne) (d) bendi gereğince kaydedilen bilgileri ve bu bilgilerin doğruluğunu, bütünlüğünü ve gizliliğini teyit eden değeri kendi sistemlerine günlük olarak kaydetmek ve bu verileri iki yıl süre ile saklamak,\nf) 14/7/2005 tarihli ve 2005/9207 sayılı Bakanlar Kurulu Kararıyla yürürlüğe konulan İşyeri Açma ve Çalışma Ruhsatlarına İlişkin Yönetmeliğe göreişyerinin kapatılmasının veya devrinin on beş gün içinde yetkili mülki idare amirliğine bildirmek ve izin belgesini teslim etmek."
+    },
+    {
+      "regulationCode": "5651-TOPLU",
+      "number": "6",
+      "sortOrder": 6,
+      "level": null,
+      "repealed": false,
+      "title": "İşyerlerinin açılması",
+      "body": "(1) Ticari amaçla internet toplu kullanım sağlayıcı olarak faaliyet göstermek isteyen gerçek ve tüzel kişiler, İşyeri Açma ve Çalışma Ruhsatlarına İlişkin Yönetmelikte belirtilen usule uygun olarak işyeri açma ve çalışma ruhsatı aldıktan sonra mülki idare amirliklerine bir dilekçe ile başvurur.\n(2) İşyerlerinin faaliyette bulunması için mülki idare amirleri tarafından Ek-1’de yer alan izin belgesi verilir.\n(3) İşyerlerinin açılması hususundaki başvurular mülki idare amirlikleri tarafından on beş gün içinde sonuçlandırılır."
+    },
+    {
+      "regulationCode": "5651-TOPLU",
+      "number": "7",
+      "sortOrder": 7,
+      "level": null,
+      "repealed": false,
+      "title": "İzin alınmadan açılan işyerleri",
+      "body": "(1) Mülki idare amirlerinden izin alınmadan açıldığı tespit edilen işyerleri, mülki idare amirlikleri tarafından sebebi bir tutanakla belirlenmek ve mühürlenmek suretiyle resen kapatılır."
+    },
+    {
+      "regulationCode": "5651-TOPLU",
+      "number": "8",
+      "sortOrder": 8,
+      "level": null,
+      "repealed": false,
+      "title": "İzin belgesi sahibi ve sorumlu müdür",
+      "body": "(1) İzin belgesi sahibinin tüzel kişi olması durumunda, işyerini idare etmek üzere bir sorumlu müdür görevlendirilir. Gerçek kişiler de işyerinde sorumlu müdür görevlendirebilir. Sorumlu müdür mülki idare amirliklerine bildirilerek izin belgesinde belirtilir.\n(2) İzin belgesi sahibi veya sorumlu müdürlere, mülki idare amirliklerince yılda en az bir kez bilgilendirme eğitimi verilir. Eğitimin içeriği, Milli Eğitim Bakanlığıtarafından, İçişleri Bakanlığı, Aile ve Sosyal Politikalar Bakanlığı ve Kurumun görüşü alınarak belirlenir.\n(3) Bilgilendirme eğitimi valilik ve kaymakamlıkların bilgi işlem şube müdürlükleri, şeflikleri veya olmayan yerlerde yazı işleri müdürlüğü bünyesinde yürütülür."
+    },
+    {
+      "regulationCode": "5651-TOPLU",
+      "number": "9",
+      "sortOrder": 9,
+      "level": null,
+      "repealed": false,
+      "title": "İşyerlerinde uyulması gereken kurallar",
+      "body": "(1) İşyerlerinde uyulması gereken kurallar şunlardır:\na) 12 yaşından küçükler, ancak yanlarında veli veya vasileriyle işyerlerine girebilirler.\nb) 15 yaşından küçükler yanlarında veli veya vasileri olmadan saat 20.00’den sonra işyerlerine alınmazlar.\nc) İşyerlerinde tütün ve tütün mamulleri içilemez, içilmesine müsaade edilmez. Hükme aykırılığın tespiti halinde ilgililer hakkında 7/11/1996 tarihli ve 4207 sayılı Tütün Ürünlerinin Zararlarının Önlenmesi ve Kontrolü Hakkında Kanun uygulanır.\nç) İşyerlerinde 21/6/1927 tarihli ve 1117 sayılı Küçükleri Muzır Neşriyattan Koruma Kanununa aykırı hareket edilemez.\nd) İşyerlerinde 8/6/1942 tarihli ve 4250 sayılı İspirto ve İspirtolu İçkiler İnhisarıKanununun 19 uncu maddesi gereğince alkollü içecek satılması, bulundurulması veya sunulması yasaktır.\ne) İşyerlerinde 5/12/1951 tarihli ve 5846 sayılı Fikir ve Sanat Eserleri Kanunu kapsamında korunan hakların ihlal edilmesinin önlenmesi için gerekli tedbirler alınır.\nf) İşyerlerinde elektronik ve mekanik oyun alet ve makineleri bulunamaz.\ng) İşyerlerindeki bilgisayarlarda uyuşturucu veya uyarıcı madde alışkanlığı, intihara yönlendirme, cinsel istismar, müstehcenlik, fuhuş, şiddet, kumar ve benzeri kötü alışkanlıkları teşvik eden ve 18 yaşından küçüklerin psikolojik ve fizyolojik gelişimine olumsuz etkisi olabilecek çevrimiçi ve çevrimdışı (online-offline) oyunlar oynatılamaz.\nğ) Güvenlik amacıyla işyerlerinin giriş ve çıkışlarını görecek şekilde yüksek çözünürlüklü (en az 3 mega piksel) ve “IR” (gece görüşlü) kamera kayıt sistemi kurulur. Bu sistem aracılığıyla elde edilen kayıtlar doksan gün süreyle saklanır ve bu kayıtlar yetkili makamlar haricindeki kişi ve kuruluşlara verilemez."
+    },
+    {
+      "regulationCode": "5651-TOPLU",
+      "number": "10",
+      "sortOrder": 10,
+      "level": null,
+      "repealed": false,
+      "title": "Denetleme usul ve esasları",
+      "body": "(1) Ticari amaçla internet toplu kullanım sağlayıcılar;\na) Mülki idare amirlikleri bünyesinde oluşturulan denetleme komisyonu tarafından, 5 ve 9 uncu maddelerde yer alan yükümlülükler ve şartlar açısından denetlenir. Denetim yapılırken komisyonda bulunan görevlilerden en az üç üye hazır bulunur. Denetim sonucunda tutanak düzenlenerek hazır bulunanlar tarafından yerinde imza altına alınır. Tutanağın bir sureti denetlenen işyerinin sahibi veya sorumlu müdürüne imza karşılığında verilir.\nb) Kolluk tarafından genel güvenlik ve asayiş yönünden denetlenir ve tespit edilen hususlar gereği yapılmak üzere mülki idare amirliklerine bildirilir."
+    },
+    {
+      "regulationCode": "5651-TOPLU",
+      "number": "11",
+      "sortOrder": 11,
+      "level": null,
+      "repealed": false,
+      "title": "İdari yaptırımlar",
+      "body": "(1) 5 inci maddenin birinci fıkrasındaki yükümlülüklere aykırı hareket ettiği belirlenen ticari amaçla internet toplu kullanım sağlayıcılara, mülki idare amiri tarafından ilk ihlalde yazılı olarak uyarma; ihlalin devamı halinde üç güne kadar kapatma; ihlalin tekrarı halinde ise bin Türk Lirasından on beş bin Türk Lirasına kadar idarî para cezası vermeye mahallimülki amir yetkilidir.\n(2) 9 uncu maddeye aykırılık halinde mülki idare amiri tarafından, 4/7/1934 tarihli ve 2559 sayılı Polis Vazife ve Salâhiyet Kanununun 6 ncı maddesinin birinci fıkrasının (d) bendi uyarınca idari para cezası verilir.\n(3) İdari para cezaları 30/3/2005 tarihli ve 5326 sayılı Kabahatler Kanununda belirtilen usul ve esaslara göre uygulanır."
+    },
+    {
+      "regulationCode": "5651-TOPLU",
+      "number": "12",
+      "sortOrder": 12,
+      "level": null,
+      "repealed": false,
+      "title": "İdari para cezasının tespitinde göz önünde bulundurulacak ölçütler ve cezanın hesaplanması",
+      "body": "(1) İdari para cezasının miktarı aşağıda sayılan ağırlaştırıcı ve hafifletici nedenlerin varlığı ve etkisi göz önünde bulundurularak tespit edilir.\n(2) Ağırlaştırıcı nedenler şunlardır:\na) İhlal sonucunda elde edilen ekonomik kazancın büyüklüğü,\nb) İhlalin devam etmesi,\nc) Tekerrürün varlığı.\n(3) Hafifletici nedenler şunlardır:\na) İhlal sonucunda herhangi bir ekonomik kazanç elde edilmemiş olması veya elde edilmişse önem derecesinin düşüklüğü,\nb) İşyerinin kurallarına uymada geçmiş dönemde gösterdiği olumlu tutum."
+    },
+    {
+      "regulationCode": "5651-TOPLU",
+      "number": "13",
+      "sortOrder": 13,
+      "level": null,
+      "repealed": false,
+      "title": "Uygulamaya ilişkin işlemler",
+      "body": "(1) Ticari amaçla internet toplu kullanım sağlayıcılara verilen izin belgelerine ilişkin işlemler; valiliklerde bilgi işlem şube müdürlükleri, kaymakamlıklarda bilgi işlem şeflikleri, bilgi işlem şefliği bulunmayan ilçelerde yazı işleri müdürlükleri bünyesinde yürütülür.\n(2) İzne ilişkin bilgiler otuz gün içinde mülki idare amiri tarafından Kuruma elektronik ortamda veya yazılı olarak bildirilir.\n(3) Ticari amaçla internet toplu kullanım sağlayıcıların faaliyetlerinin herhangi bir şekilde sona ermesi halinde durum üç gün içinde mülki idare amiri tarafından Kuruma elektronik ortamda veya yazılı olarak bildirilir."
+    },
+    {
+      "regulationCode": "5651-TOPLU",
+      "number": "14",
+      "sortOrder": 14,
+      "level": null,
+      "repealed": false,
+      "title": "Yürürlükten kaldırılan yönetmelik",
+      "body": "(1) 1/11/2007 tarihli ve 26687 sayılı Resmî Gazete’de yayımlanan İnternet Toplu Kullanım Sağlayıcıları Hakkında Yönetmelik yürürlükten kaldırılmıştır."
+    },
+    {
+      "regulationCode": "5651-TOPLU",
+      "number": "15",
+      "sortOrder": 15,
+      "level": null,
+      "repealed": false,
+      "title": "Yürürlük",
+      "body": "(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer."
+    },
+    {
+      "regulationCode": "5651-TOPLU",
+      "number": "16",
+      "sortOrder": 16,
+      "level": null,
+      "repealed": false,
+      "title": "Yürütme",
+      "body": "(1) Bu Yönetmelik hükümlerini Bilgi Teknolojileri ve İletişim Kurumu Başkanı yürütür."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "regulations": [
+    {
+      "code": "PCI-DSS",
+      "name": "PCI DSS",
+      "kind": "standard",
+      "issuer": "PCI Security Standards Council",
+      "sourceUrl": "https://www.pcisecuritystandards.org/document_library/",
+      "license": "Lisanslı standart; metin kopyalanmaz"
+    }
+  ],
+  "articles": []
+}

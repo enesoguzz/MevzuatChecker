@@ -1,0 +1,222 @@
+{
+  "regulations": [
+    {
+      "code": "CBG-2019-12",
+      "name": "Cumhurbaşkanlığı Genelgesi 2019/12 — Bilgi ve İletişim Güvenliği Tedbirleri",
+      "kind": "circular",
+      "issuer": "Cumhurbaşkanlığı",
+      "gazetteDate": "2019-07-06",
+      "sourceUrl": "https://www.mevzuat.gov.tr/MevzuatMetin/CumhurbaskanligiGenelgeleri/20190706-12.pdf",
+      "sourceSha256": "cdf79c9a3a461d3719e7e44208ca6076936b47c6d34e83246efbbbd4e655ff67"
+    }
+  ],
+  "articles": [
+    {
+      "regulationCode": "CBG-2019-12",
+      "number": "Giriş",
+      "sortOrder": 1,
+      "level": null,
+      "repealed": false,
+      "title": "Giriş",
+      "body": "Bilginin dijital ortamlara taşınması, bilgiye erişimin kolaylaşması, altyapıların dijital hale gelmesi ve bilgi yönetim sistemlerinin yaygın olarak kullanılması, ciddi güvenlik risklerini beraberinde getirmektedir. Karşılaşılan güvenlik risklerinin azaltılması, etkisiz kılınması ve özellikle gizliliği, bütünlüğü veya erişilebilirliği bozulduğunda milli güvenliği tehdit edebilecek veya kamu düzeninin bozulmasına yol açabilecek kritik türdeki verilerin güvenliğinin sağlanması amacıyla aşağıdaki tedbirlerin alınması uygun görülmüştür."
+    },
+    {
+      "regulationCode": "CBG-2019-12",
+      "number": "1",
+      "sortOrder": 2,
+      "level": null,
+      "repealed": false,
+      "title": "Bent 1",
+      "body": "Nüfus, sağlık ve iletişim kayıt bilgileri ile genetik ve biyometrik veriler gibi kritik bilgi ve veriler yurtiçinde güvenli bir şekilde depolanacaktır."
+    },
+    {
+      "regulationCode": "CBG-2019-12",
+      "number": "2",
+      "sortOrder": 3,
+      "level": null,
+      "repealed": false,
+      "title": "Bent 2",
+      "body": "Kamu kurum ve kuruluşlarında yer alan kritik veriler, internete kapalı ve fiziksel güvenliği sağlanmış bir ortamda bulunan güvenli bir ağda tutulacak, bu ağda kullanılacak cihazlara erişim kontrollü olarak sağlanacak ve log kayıtları değiştirilmeye karşı önlem alınarak saklanacaktır."
+    },
+    {
+      "regulationCode": "CBG-2019-12",
+      "number": "3",
+      "sortOrder": 4,
+      "level": null,
+      "repealed": false,
+      "title": "Bent 3",
+      "body": "Kamu kurum ve kuruluşlarına ait veriler, kurumların kendi özel sistemleri veya kurum kontrolündeki yerli hizmet sağlayıcılar hariç bulut depolama hizmetlerinde saklanmayacaktır."
+    },
+    {
+      "regulationCode": "CBG-2019-12",
+      "number": "4",
+      "sortOrder": 5,
+      "level": null,
+      "repealed": false,
+      "title": "Bent 4",
+      "body": "Mevzuatta kodlu veya kriptolu haberleşmeye yetkilendirilmiş kurumlar tarafından geliştirilen yerli mobil uygulamalar hariç olmak üzere, mobil uygulamalar üzerinden, gizlilik dereceli veri paylaşımı ve haberleşme yapılmayacaktır."
+    },
+    {
+      "regulationCode": "CBG-2019-12",
+      "number": "5",
+      "sortOrder": 6,
+      "level": null,
+      "repealed": false,
+      "title": "Bent 5",
+      "body": "Sosyal medya üzerinden gizlilik dereceli veri paylaşımı ve haberleşme yapılmayacaktır."
+    },
+    {
+      "regulationCode": "CBG-2019-12",
+      "number": "6",
+      "sortOrder": 7,
+      "level": null,
+      "repealed": false,
+      "title": "Bent 6",
+      "body": "Sosyal medya ve haberleşme uygulamalarına ait yerli uygulamaların kullanımı tercih edilecektir."
+    },
+    {
+      "regulationCode": "CBG-2019-12",
+      "number": "7",
+      "sortOrder": 8,
+      "level": null,
+      "repealed": false,
+      "title": "Bent 7",
+      "body": "Kamu kurum ve kuruluşlarınca gizlilik dereceli bilgilerin işlendiği yerlerde yayma güvenliği (TEMPEST) veya benzeri güvenlik önlemleri alınacaktır."
+    },
+    {
+      "regulationCode": "CBG-2019-12",
+      "number": "8",
+      "sortOrder": 9,
+      "level": null,
+      "repealed": false,
+      "title": "Bent 8",
+      "body": "Kritik veri, doküman ve belgelerin bulunduğu ve/veya görüşmelerin gerçekleştirildiği çalışma odalarında/ortamlarında mobil cihazlar ve veri transferi özelliğine sahip cihazlar bulundurulmayacaktır."
+    },
+    {
+      "regulationCode": "CBG-2019-12",
+      "number": "9",
+      "sortOrder": 10,
+      "level": null,
+      "repealed": false,
+      "title": "Bent 9",
+      "body": "Gizlilik dereceli veya kurumsal mahremiyet içeren veri, doküman ve belgeler kurumsal olarak yetkilendirilmemiş veya kişisel olarak kullanılan cihazlarda (dizüstü bilgisayar, mobil cihaz, harici bellek vb.) bulundurulmayacaktır."
+    },
+    {
+      "regulationCode": "CBG-2019-12",
+      "number": "10",
+      "sortOrder": 11,
+      "level": null,
+      "repealed": false,
+      "title": "Bent 10",
+      "body": "Kişisel olarak kullanılanlar da dâhil olmak üzere kaynağından emin olunmayan taşınabilir cihazlar (dizüstü bilgisayar, mobil cihazlar, harici bellek/disk, CD/DVD vb.) kurum sistemlerine bağlanmayacaktır. Gizlilik dereceli verilerin saklandığı cihazlar, ancak içerisinde yer alan veriler donanımsal ve/veya yazılımsal olarak kriptolanmak suretiyle kurum dışına çıkarılabilecek; bu amaçla kullanılan cihazlar kayıt altına alınacaktır."
+    },
+    {
+      "regulationCode": "CBG-2019-12",
+      "number": "11",
+      "sortOrder": 12,
+      "level": null,
+      "repealed": false,
+      "title": "Bent 11",
+      "body": "Yerli ve milli kripto sistemlerinin geliştirilmesi teşvik edilerek, kurumlara ait gizlilik dereceli haberleşmenin bu sistemler üzerinden gerçekleştirilmesi sağlanacaktır."
+    },
+    {
+      "regulationCode": "CBG-2019-12",
+      "number": "12",
+      "sortOrder": 13,
+      "level": null,
+      "repealed": false,
+      "title": "Bent 12",
+      "body": "Kamu kurum ve kuruluşlarınca temin edilecek yazılım veya donanımların kullanım amacına uygun olmayan bir özellik ve arka kapı (kullanıcıların bilgisi/izni olmaksızın sistemlere erişim imkânı sağlayan güvenlik zafiyeti) açıklığı içermediğine dair üretici ve/veya tedarikçilerden imkânlar ölçüsünde taahhütname alınacaktır."
+    },
+    {
+      "regulationCode": "CBG-2019-12",
+      "number": "13",
+      "sortOrder": 14,
+      "level": null,
+      "repealed": false,
+      "title": "Bent 13",
+      "body": "Yazılımların güvenli olarak geliştirilmesi ile ilgili tedbirler alınacaktır. Temin edilen veya geliştirilen yazılımlar kullanılmadan önce güvenlik testlerinden geçirilerek kullanılacaktır."
+    },
+    {
+      "regulationCode": "CBG-2019-12",
+      "number": "14",
+      "sortOrder": 15,
+      "level": null,
+      "repealed": false,
+      "title": "Bent 14",
+      "body": "Kurum ve kuruluşlar, siber tehdit bildirimleri ile ilgili gerekli tedbirleri alacaktır."
+    },
+    {
+      "regulationCode": "CBG-2019-12",
+      "number": "15",
+      "sortOrder": 16,
+      "level": null,
+      "repealed": false,
+      "title": "Bent 15",
+      "body": "Üst düzey yöneticiler de dahil olmak üzere, personelin sistemlere erişim yetkilendirmelerinin, fiilen yürütülen işler ve ihtiyaçlar nazara alınarak yapılması sağlanacaktır."
+    },
+    {
+      "regulationCode": "CBG-2019-12",
+      "number": "16",
+      "sortOrder": 17,
+      "level": null,
+      "repealed": false,
+      "title": "Bent 16",
+      "body": "Endüstriyel kontrol sistemlerinin internete kapalı konumda tutulması sağlanacak, söz konusu sistemlerin internete açık olmasının zorunlu olduğu durumlarda ise gerekli güvenlik önlemleri (güvenlik duvarı, uçtan uca tünelleme yöntemleri, yetkilendirme ve kimliklendirme mekanizmaları vb.) alınacaktır."
+    },
+    {
+      "regulationCode": "CBG-2019-12",
+      "number": "17",
+      "sortOrder": 18,
+      "level": null,
+      "repealed": false,
+      "title": "Bent 17",
+      "body": "Milli güvenliği doğrudan etkileyen stratejik önemi haiz kurum ve kuruluşların üst yöneticileri ile kritik altyapı, tesis ve projelerde görev alacak kritik önemi haiz personel hakkında ilgili mevzuat çerçevesinde güvenlik soruşturması veya arşiv araştırması\nyaptırılacaktır."
+    },
+    {
+      "regulationCode": "CBG-2019-12",
+      "number": "18",
+      "sortOrder": 19,
+      "level": null,
+      "repealed": false,
+      "title": "Bent 18",
+      "body": "Kamu e-posta sistemlerinin ayarları güvenli olacak biçimde yapılandırılacak, e-posta sunucuları, ülkemizde ve kurumun kontrolünde bulundurulacak ve sunucular\narasındaki iletişimin şifreli olarak yapılması sağlanacaktır."
+    },
+    {
+      "regulationCode": "CBG-2019-12",
+      "number": "19",
+      "sortOrder": 20,
+      "level": null,
+      "repealed": false,
+      "title": "Bent 19",
+      "body": "Kurumsal olmayan şahsi e-posta adreslerinden kurumsal iletişim yapılmayacak, kurumsal e-postalar şahsi amaçlarla (özel iletişim, kişisel sosyal medya hesapları vb.) kullanılmayacaktır."
+    },
+    {
+      "regulationCode": "CBG-2019-12",
+      "number": "20",
+      "sortOrder": 21,
+      "level": null,
+      "repealed": false,
+      "title": "Bent 20",
+      "body": "Haberleşme hizmeti sağlamak üzere yetkilendirilmiş işletmeciler Türkiye'de internet değişim noktası kurmakla yükümlüdür. Yurtiçinde değiştirilmesi gereken yurtiçi iletişim trafiğinin yurtdışına çıkarılmamasına yönelik tedbirler alınacaktır."
+    },
+    {
+      "regulationCode": "CBG-2019-12",
+      "number": "21",
+      "sortOrder": 22,
+      "level": null,
+      "repealed": false,
+      "title": "Bent 21",
+      "body": "İşletmeciler tarafından, kritik kurumların bulunduğu bölgelerdeki veriler, radyolink ve benzeri yöntemlerle taşınmayacak, fiber optik kablolar üzerinden taşınacaktır. Kritik veri iletişiminde, radyolink haberleşmesi kullanılmayacak; ancak kullanımın zorunlu olduğu durumlarda veriler milli kripto sistemlerine sahip cihazlar kullanılarak kriptolanacaktır."
+    },
+    {
+      "regulationCode": "CBG-2019-12",
+      "number": "Kapanış",
+      "sortOrder": 23,
+      "level": null,
+      "repealed": false,
+      "title": "Kapanış hükümleri",
+      "body": "Güvenlik risklerinin azaltılması, etkisiz kılınması ve özellikle gizliliği, bütünlüğü veya erişilebilirliği bozulduğunda milli güvenliği tehdit edebilecek veya kamu düzeninin bozulmasına yol açabilecek kritik türdeki verilerin güvenliğinin sağlanması amacıyla ulusal ve uluslararası standartlar ve bilgi güvenliği kriterleri çerçevesinde, kamu kurum ve kuruluşları ile kritik altyapı niteliğinde hizmet veren işletmelerde uygulanmak üzere farklı güvenlik seviyeleri içeren “Bilgi ve İletişim Güvenliği Rehberi” Cumhurbaşkanlığı Dijital Dönüşüm Ofisi Başkanlığı koordinasyonunda, ilgili kamu kurum ve kuruluşları tarafından gereken katkı sağlanarak hazırlanacak ve www.cbddo.gov.tr adresinde yayımlanacaktır. Rehber ihtiyaçlar, gelişen teknoloji, değişen şartlar ile Ulusal Siber Güvenlik Stratejisi ve eylem planlarında yapılacak değişiklikler göz önünde bulundurularak güncellenecektir.\nTüm kamu kurum ve kuruluşları ile kritik altyapı hizmeti veren işletmelerde yeni kurulacak bilgi sistemlerinde, Rehberde yer verilen usul ve esaslara uyulması zorunludur. Mevcut bilgi teknolojisi altyapıları, güvenlik seviyesi öncelikleri dikkate alınarak yayımlanmasını müteakip Rehberde yer alacak plan çerçevesinde kademeli olarak bu esaslara uyumlu hale getirilecektir. Uyum çalışmalarında ve yeni kurulacak bilgi sistemlerinde, belirtilen adreste yayımlanan güncel sürüm dikkate alınacaktır.\nMilli güvenliğin sağlanması ve gizliliğin korunması kapsamında yürütülen görev ve faaliyetler hariç olmak üzere kurum ve kuruluşlar, Rehberin uygulanmasına ilişkin denetim mekanizmalarını oluşturacak ve yılda en az bir defa uygulamayı denetleyecektir. Denetim sonuçları ile yapılan düzeltici ve önleyici faaliyetler, Rehberde belirtilen usul ve esaslara göre bir rapor halinde Dijital Dönüşüm Ofisine iletilecektir.\nBilgilerini ve gereğini rica ederim."
+    }
+  ]
+}
