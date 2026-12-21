@@ -55,20 +55,20 @@ Sonraki fazlarda: `packages/llm`, `packages/fortios-parser`, `packages/billing`.
 
 ## Komutlar
 
-| Komut                         | Açıklama                                                                              |
-| ----------------------------- | ------------------------------------------------------------------------------------- |
-| `cp .env.example .env`        | Ortam değişkenleri (tek `.env`, repo kökünde)                                         |
-| `pnpm install`                | Bağımlılıklar + Prisma client üretimi                                                 |
-| `pnpm db:up` / `pnpm db:down` | Lokal Postgres (pgvector)                                                             |
-| `pnpm db:deploy`              | Migration'ları uygula (test DB için `DATABASE_URL=$DATABASE_URL_TEST pnpm db:deploy`) |
-| `pnpm db:migrate`             | Yeni migration oluştur (geliştirme); sonra `pnpm db:generate`                         |
-| `pnpm db:seed`                | Admin + resmî mevzuat paketleri + örnek işlem/kural içeriği (hepsi draft)             |
-| `pnpm dev`                    | Web uygulaması (http://localhost:3000)                                                |
-| `pnpm lint` / `pnpm format`   | ESLint / Prettier                                                                     |
-| `pnpm typecheck`              | Tüm paketlerde tip kontrolü                                                           |
-| `pnpm test`                   | Vitest (unit + DB entegrasyon; DB yoksa entegrasyon testleri atlanır)                 |
-| `pnpm test:e2e`               | Playwright (lokalde dev sunucusu, CI'da `next start`)                                 |
-| `pnpm build`                  | Üretim derlemesi (`NEXT_OUTPUT=standalone` ile Docker çıktısı)                        |
+| Komut                         | Açıklama                                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------------------------- |
+| `cp .env.example .env`        | Ortam değişkenleri (tek `.env`, repo kökünde)                                                     |
+| `pnpm install`                | Bağımlılıklar + Prisma client üretimi                                                             |
+| `pnpm db:up` / `pnpm db:down` | Lokal Postgres (pgvector)                                                                         |
+| `pnpm db:deploy`              | Migration'ları uygula (test DB için `DATABASE_URL=$DATABASE_URL_TEST pnpm db:deploy`)             |
+| `pnpm db:migrate`             | Yeni migration oluştur (geliştirme); sonra `pnpm db:generate`                                     |
+| `pnpm db:seed`                | Admin + resmî mevzuat paketleri + örnek işlem/kural içeriği (hepsi draft)                         |
+| `pnpm dev`                    | Web uygulaması (http://localhost:3000)                                                            |
+| `pnpm lint` / `pnpm format`   | ESLint / Prettier                                                                                 |
+| `pnpm typecheck`              | Tüm paketlerde tip kontrolü                                                                       |
+| `pnpm test`                   | Vitest (unit + DB entegrasyon; DB yoksa entegrasyon testleri atlanır)                             |
+| `pnpm test:e2e`               | Playwright (lokalde dev sunucusu, CI'da `next start`); `DATABASE_URL_E2E` varsa ayrı DB/port 3100 |
+| `pnpm build`                  | Üretim derlemesi (`NEXT_OUTPUT=standalone` ile Docker çıktısı)                                    |
 
 ## İçerik modeli (Faz 1)
 
@@ -77,7 +77,9 @@ Sonraki fazlarda: `packages/llm`, `packages/fortios-parser`, `packages/billing`.
 - Kural dışı içerik yerinde düzenlenir; reviewed/published içeriği düzenlemek onu tekrar **draft** yapar.
 - Kurallar sürümlüdür (`ruleKey + version`); yayımlanmış/arşivlenmiş sürüm değişmez (DB trigger'ı da
   engeller). Yeni sürüm yayımlanınca önceki arşivlenir. Bir anahtar için en fazla 1 published + 1 açık sürüm.
-- Kural yayımlamak için işlem ve kontrol yayımlanmış, koşul işlem parametreleriyle uyumlu olmalı.
+- Kural yayımlamak için işlem ve kontrol yayımlanmış, koşul işlem parametreleriyle uyumlu olmalı;
+  işlem yayımlamak için cihaz tipi yayımlanmış olmalı.
+- Görünen alanlarında `PLACEHOLDER` geçen içerik yayımlanamaz (`placeholder_content`).
 - Her içerik değişikliği `audit_log`'a yazılır (append-only; UPDATE/DELETE/TRUNCATE trigger ile yasak).
 - `Rule.priority` yalnızca gösterim sırasıdır; sonucu en kötü bulgu belirler. Hiç kural eşleşmezse genel
   durum `not_evaluated` ("Değerlendirilemedi").

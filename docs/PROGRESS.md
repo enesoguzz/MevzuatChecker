@@ -107,3 +107,18 @@ Bekleyen (alan uzmanı):
 - [ ] `RAPOR.md` uyarılarının gözden geçirilmesi, maddelerin incelenip yayımlanması
 - [ ] KVKK Kişisel Veri Güvenliği Rehberi tam metni için izin; SOME Tebliği yürürlük durumu;
       `PLACEHOLDER` yayımlayan kurumlar
+
+### Uçtan uca simülasyon (2026-12-21)
+
+Resmî içerikle admin akışı baştan sona denendi (BİG toplu inceleme/yayın 660 madde ≈1 sn, kontrol eşleme,
+işlem/kural yayını, kural deneme, katalog). Bulunan ve düzeltilenler:
+
+- [x] PLACEHOLDER metinli kontrol/kural/işlem yayımlanabiliyordu → engellendi, hangi alanın doldurulacağı
+      gösteriliyor (unit + e2e test)
+- [x] Cihaz tipi taslakken işlem yayımlanabiliyordu → engellendi
+- [x] Yayın tarihi "Yayımla: …" diye görünüyordu → "İncelendi: … · Yayımlandı: …"
+- [x] Kontrol eşleme sayfası 1242 onay kutusunu açık listeliyordu → mevzuat başına katlanır grup, seçili
+      sayısı ve seçilenlerin özeti
+- [x] Silme ve toplu yayın onaysızdı → onay soruluyor
+- [x] E2E testleri geliştirme veritabanına kalıcı kayıt bırakıyordu → ayrı E2E veritabanı
+- [x] Ek/geçici madde başlıkları "Madde Ek 1" idi → "Ek Madde 1"

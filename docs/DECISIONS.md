@@ -131,3 +131,18 @@ not_contains, contains_any, contains_all, contains_none, gt, gte, lt, lte, exist
   her madde için ayrı denetim kaydı yazılır.
 - **Eşleme:** kontrol–madde eşlemesi otomatik yapılmaz; öneri listesi alan uzmanının onayından sonra içe
   aktarılır. Örnek seed'deki PLACEHOLDER maddeler (hiç yayımlanmamışsa) seed sırasında silinir.
+
+## 2026-12-21 — Uçtan uca simülasyon sonrası düzeltmeler
+
+- **PLACEHOLDER yayımlanamaz:** herhangi bir içerik `published`'a geçerken son kullanıcıya görünen
+  alanlarında (mevzuat adı/kurum/atıf, madde no/başlık/metin/özet, kontrol başlık/açıklama/kategori,
+  cihaz tipi adı, işlem adı/açıklaması ve parametreleri, kural listeleri/gerekçesi) `PLACEHOLDER` geçiyorsa
+  `placeholder_content` hatası verilir. Simülasyonda örnek kontrol ve kuralın PLACEHOLDER metinle
+  yayımlanabildiği görüldü. Toplu madde yayını aynı denetimi kullanır (önceden yalnızca "ile başlayan").
+- **İşlem yayını cihaz tipine bağlı:** cihaz tipi yayımlanmamışsa işlem yayımlanamaz (katalog zaten
+  göstermiyordu; yarım yayın önlenir).
+- **E2E ayrı veritabanında:** `DATABASE_URL_E2E` tanımlıysa Playwright sunucuyu 3100 portunda o
+  veritabanıyla başlatır; test kayıtları (silinemeyen yayımlanmış kurallar, denetim kaydı) geliştirme
+  veritabanına karışmaz. CI'da tanımsız → `DATABASE_URL`.
+- **Silme ve toplu yayın onayı:** taslak silme ve toplu yayın tarayıcı onayı ister.
+- Başlığı olmayan ek/geçici maddeler kaynaktaki adla etiketlenir ("Ek Madde 1", "Geçici Madde 2").
