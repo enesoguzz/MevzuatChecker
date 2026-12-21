@@ -45,6 +45,14 @@ class Result:
 # ─── Yardımcılar ───
 
 
+
+def fallback_title(number: str) -> str:
+    """Kaynakta başlığı olmayan maddeler için kaynaktaki adlandırma: "Ek Madde 1", "Geçici Madde 2"."""
+    for prefix in ("Ek", "Geçici"):
+        if number.startswith(prefix + " "):
+            return f"{prefix} Madde {number[len(prefix) + 1:]}"
+    return f"Madde {number}"
+
 def pdftotext(pdf: Path, layout: bool = False) -> str:
     args = ["pdftotext", "-enc", "UTF-8"]
     if layout:
@@ -277,16 +285,17 @@ def parse_articles(text: str) -> Result:
                 warnings.append(f"Madde {number}: dipnot olabilecek paragraf: \"{para[:90]}…\"")
         if not body:
             warnings.append(f"Madde {number}: boş metin")
+        label = fallback_title(number)
         out.append(
             Article(
                 number=number,
-                title=title or f"Madde {number}",
+                title=title or label,
                 body=body or "(metin çıkarılamadı)",
                 repealed=repealed,
             )
         )
         if not title:
-            warnings.append(f"Madde {number}: başlık bulunamadı (\"Madde {number}\" kullanıldı)")
+            warnings.append(f"Madde {number}: başlık bulunamadı (\"{label}\" kullanıldı)")
     warnings += sequence_gaps([a.number for a in out])
     return Result(out, warnings)
 

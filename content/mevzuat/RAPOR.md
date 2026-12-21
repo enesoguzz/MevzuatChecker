@@ -34,8 +34,8 @@ Tüm kayıtlar taslak (`draft`) olarak içe aktarılır ve alan uzmanınca incel
 
 ### KVKK
 - Dipnotlar (değişiklik geçmişi açıklamaları) ve dipnot işaretleri metne alınmadı; madde metinleri konsolide haliyle alındı.
-- Madde Geçici 2: başlık bulunamadı ("Madde Geçici 2" kullanıldı)
-- Madde Geçici 3: başlık bulunamadı ("Madde Geçici 3" kullanıldı)
+- Madde Geçici 2: başlık bulunamadı ("Geçici Madde 2" kullanıldı)
+- Madde Geçici 3: başlık bulunamadı ("Geçici Madde 3" kullanıldı)
 
 ### KVKK-REHBER
 - Not: Rehberin kapak içi notuna göre içerik izin alınmadan kopyalanamaz/yayınlanamaz. Yalnızca bölüm başlıkları ve kaynak bağlantısı aktarıldı; metin için Kurumdan izin alınmalı.
@@ -50,17 +50,17 @@ Tüm kayıtlar taslak (`draft`) olarak içe aktarılır ve alan uzmanınca incel
 
 ### 5651
 - Dipnotlar (değişiklik geçmişi açıklamaları) ve dipnot işaretleri metne alınmadı; madde metinleri konsolide haliyle alındı.
-- Madde Ek 1: başlık bulunamadı ("Madde Ek 1" kullanıldı)
-- Madde Ek 2: başlık bulunamadı ("Madde Ek 2" kullanıldı)
-- Madde Ek 3: başlık bulunamadı ("Madde Ek 3" kullanıldı)
-- Madde Ek 4: başlık bulunamadı ("Madde Ek 4" kullanıldı)
-- Madde Ek 5: başlık bulunamadı ("Madde Ek 5" kullanıldı)
-- Madde Geçici 1: başlık bulunamadı ("Madde Geçici 1" kullanıldı)
-- Madde Geçici 2: başlık bulunamadı ("Madde Geçici 2" kullanıldı)
-- Madde Geçici 3: başlık bulunamadı ("Madde Geçici 3" kullanıldı)
-- Madde Geçici 4: başlık bulunamadı ("Madde Geçici 4" kullanıldı)
-- Madde Geçici 5: başlık bulunamadı ("Madde Geçici 5" kullanıldı)
-- Madde Geçici 6: başlık bulunamadı ("Madde Geçici 6" kullanıldı)
+- Madde Ek 1: başlık bulunamadı ("Ek Madde 1" kullanıldı)
+- Madde Ek 2: başlık bulunamadı ("Ek Madde 2" kullanıldı)
+- Madde Ek 3: başlık bulunamadı ("Ek Madde 3" kullanıldı)
+- Madde Ek 4: başlık bulunamadı ("Ek Madde 4" kullanıldı)
+- Madde Ek 5: başlık bulunamadı ("Ek Madde 5" kullanıldı)
+- Madde Geçici 1: başlık bulunamadı ("Geçici Madde 1" kullanıldı)
+- Madde Geçici 2: başlık bulunamadı ("Geçici Madde 2" kullanıldı)
+- Madde Geçici 3: başlık bulunamadı ("Geçici Madde 3" kullanıldı)
+- Madde Geçici 4: başlık bulunamadı ("Geçici Madde 4" kullanıldı)
+- Madde Geçici 5: başlık bulunamadı ("Geçici Madde 5" kullanıldı)
+- Madde Geçici 6: başlık bulunamadı ("Geçici Madde 6" kullanıldı)
 
 ### 5651-USUL
 - Yayımlayan kurum doğrulanmalı (PLACEHOLDER).
@@ -133,7 +133,7 @@ Tüm kayıtlar taslak (`draft`) olarak içe aktarılır ve alan uzmanınca incel
 ### 5809
 - Dipnotlar (değişiklik geçmişi açıklamaları) ve dipnot işaretleri metne alınmadı; madde metinleri konsolide haliyle alındı.
 - Madde 50: başlık bulunamadı ("Madde 50" kullanıldı)
-- Madde Ek 2: başlık bulunamadı ("Madde Ek 2" kullanıldı)
+- Madde Ek 2: başlık bulunamadı ("Ek Madde 2" kullanıldı)
 - Son maddeden sonraki ek bilgiler (RG değişiklik tablosu, ek bağlantıları, cetveller) alınmadı.
 
 ### SAGLIK-VERI
