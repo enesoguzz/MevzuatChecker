@@ -47,6 +47,7 @@ packages/content/       içerik servisleri: inceleme akışı, kural sürümleme
 content/mevzuat/        resmî mevzuat paketleri (JSON, üretilmiş; elle düzenlenmez) + RAPOR.md
 scripts/mevzuat/        PDF → paket çıkarım hattı (Python, CI dışında; README.md)
 docker/                 docker-compose (Postgres 17 + pgvector)
+.devcontainer/          GitHub Codespaces: kurulum + seed otomatik (setup.sh)
 docs/                   PROGRESS.md, DECISIONS.md, import/ (CSV/JSON şablonları)
 evals/                  LLM eşleştirme eval setleri (Faz 4)
 ```
@@ -69,6 +70,12 @@ Sonraki fazlarda: `packages/llm`, `packages/fortios-parser`, `packages/billing`.
 | `pnpm test`                   | Vitest (unit + DB entegrasyon; DB yoksa entegrasyon testleri atlanır)                             |
 | `pnpm test:e2e`               | Playwright (lokalde dev sunucusu, CI'da `next start`); `DATABASE_URL_E2E` varsa ayrı DB/port 3100 |
 | `pnpm build`                  | Üretim derlemesi (`NEXT_OUTPUT=standalone` ile Docker çıktısı)                                    |
+
+## Codespaces
+
+- `.devcontainer/` ile repo Codespaces'te kurulumsuz açılır (docker-in-docker Postgres, `setup.sh` migration + seed).
+- Uygulama yönlendirilmiş genel adresin arkasındaysa `BETTER_AUTH_URL` o adres olmalı; `next.config.ts`
+  bu host'u Server Action `allowedOrigins` ve `allowedDevOrigins`'e ekler. Port 3000 private kalmalı.
 
 ## İçerik modeli (Faz 1)
 

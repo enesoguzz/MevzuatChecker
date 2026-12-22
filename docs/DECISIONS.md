@@ -146,3 +146,14 @@ not_contains, contains_any, contains_all, contains_none, gt, gte, lt, lte, exist
   veritabanına karışmaz. CI'da tanımsız → `DATABASE_URL`.
 - **Silme ve toplu yayın onayı:** taslak silme ve toplu yayın tarayıcı onayı ister.
 - Başlığı olmayan ek/geçici maddeler kaynaktaki adla etiketlenir ("Ek Madde 1", "Geçici Madde 2").
+
+## 2026-12-22 — Codespaces ile önizleme
+
+- Alan uzmanının bilgisayarına Docker kurmadan deneyebilmesi için GitHub Codespaces yapılandırması
+  (`.devcontainer/`): Node 24 imajı + docker-in-docker, mevcut `docker-compose` aynen kullanılır.
+  `setup.sh` `.env`'i oluşturur, `BETTER_AUTH_URL`'i Codespace adresine ayarlar, rastgele
+  `BETTER_AUTH_SECRET` üretir, migration + seed çalıştırır.
+- Yönlendirilmiş portta tarayıcının host'u ile sunucunun host'u farklıdır; Next Server Action CSRF
+  denetimi ve geliştirme sunucusu kaynak kısıtı girişi bozuyordu (lokalde host değiştiren vekil ile
+  yeniden üretildi). `BETTER_AUTH_URL` localhost değilse host'u `allowedOrigins`/`allowedDevOrigins`'e eklenir.
+- Seed yöneticisinin parolası repoda olduğundan port private kalır.
