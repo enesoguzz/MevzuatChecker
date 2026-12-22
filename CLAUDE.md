@@ -117,6 +117,8 @@ Sonraki fazlarda: `packages/llm`, `packages/fortios-parser`, `packages/billing`.
 
 - Sihirbaz `/kontrol/[cihaz]/[islem]/sonuc?p_…` GET ile; kayıt `saveCheckAction` sonucu sunucuda yeniden hesaplar.
 - Kontrol servisleri `packages/content/src/checks.ts` (yalnızca `TenantDb`); kayıt değişmez anlık görüntüdür.
+- Kanıt dosyaları `EvidenceStorage` (lokal: `EVIDENCE_DIR`, varsayılan `apps/web/.data/evidence`); indirme
+  `/api/kanit/[id]` (kurum üyeliği). Kurum/kullanıcı açma: `/admin/kurumlar` (`packages/content/src/orgs.ts`).
 - `DEMO_CONTENT=1` → sonuç ekranlarında "Örnek içerik" uyarısı (demo/önizleme ortamı).
 - GitHub Pages önizlemesi: `scripts/onizleme/` (demo veritabanıyla çalışan uygulamadan üretilir).
 

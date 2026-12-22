@@ -139,7 +139,12 @@ ilgilendiğini ve olumlu/olumsuz değerlendirmeyi görsün" isteğiyle başlatı
 - [x] Demo veritabanı (`pnpm db:demo`): örnek banka kurumu, ÖRNEK kurallar ve önerilen (onaysız) eşlemeler;
       GitHub Pages önizlemesi bu veritabanından, tüm seçenek kombinasyonlarının sonuçlarıyla üretilir
 
-Açık ürün soruları (alan uzmanı):
+- [x] Admin "Kurumlar": kurum açma, profil (sektör, kritik altyapı, kişisel veri, tabi mevzuat), kullanıcı
+      ekleme (yeni hesap geçici parolayla / mevcut hesap), rol değiştirme, çıkarma; kurum denetim kaydı
+      (alan uzmanı kararı 2026-12-22: admin ekranı + dosya kanıtı)
+- [x] Dosya kanıtı: en fazla 10 MB, uzantı listesi, SHA-256; yalnızca aynı kurumun üyeleri indirebilir (ek olarak)
+- [x] Testler: 134 birim/entegrasyon, 8 e2e (kurum/kullanıcı açma ve dosya kanıtı dahil)
 
-- [ ] Kullanıcı/kurum açma: admin panelde "Kurum ve kullanıcı" ekranı mı, Faz 5'e kadar seed mi?
-- [ ] Kanıt olarak dosya yükleme (boyut sınırı, depolama) Faz 3'te mi?
+Açık:
+
+- [ ] Canlı ortam için kanıt dosyalarının bulut deposu (Vercel'e yayında; arayüz hazır)

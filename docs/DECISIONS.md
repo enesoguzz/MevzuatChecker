@@ -172,3 +172,15 @@ not_contains, contains_any, contains_all, contains_none, gt, gte, lt, lte, exist
 - Demo içeriği (`packages/content/src/seed/demo.ts`) yalnızca adı `_demo` ile biten veritabanına yüklenir;
   arayüz `DEMO_CONTENT=1` iken her sonuçta "Örnek içerik" uyarısı gösterir. Gerçek seed değişmedi (PLACEHOLDER).
 - `SW_PORT_ENABLE` taksonomisi genişletildi (VLAN amacı, trunk'ta tüm VLAN'lar); teknik içeriktir, hukuki iddia yok.
+
+## 2026-12-22 — Kurum yönetimi ve dosya kanıtı (Faz 3)
+
+- Alan uzmanı kararı: kurum/kullanıcı açma Faz 5'e kadar admin panelden; kanıt olarak dosya Faz 3'te.
+- Kurum servisi `packages/content/src/orgs.ts`: Organization doğrudan, profil/üyelik/denetim kaydı `tenantDb` ile.
+  Kayıtlı e-posta eklenirse mevcut hesap kuruma bağlanır, parolası değişmez; yeni hesap en az 12 karakterlik
+  geçici parolayla açılır (parola sıfırlama/davet e-postası Faz 5).
+- Dosya kanıtı: 10 MB, uzantı allowlist'i (görüntü, pdf, metin/config, csv, json, zip, docx, xlsx); MIME türü
+  uzantıdan belirlenir (tarayıcının bildirdiğine güvenilmez); SHA-256 saklanır. Dosya adı anahtara girmez
+  (`<orgId>/<checkId>/<uuid>`). İndirme `/api/kanit/[id]`: kurum üyeliği, `attachment`, `nosniff`, sandbox CSP.
+- Depo arayüzü `EvidenceStorage`; şimdilik lokal disk (`EVIDENCE_DIR`). Vercel'in dosya sistemi kalıcı olmadığından
+  yayına alırken S3 uyumlu (ya da Vercel Blob) uygulaması eklenecek. Server Action gövde sınırı 11 MB.
