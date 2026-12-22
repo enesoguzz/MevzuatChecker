@@ -8,7 +8,8 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "seed": "tsx src/seed/run.ts"
+    "seed": "tsx src/seed/run.ts",
+    "seed:demo": "tsx src/seed/demo-run.ts"
   },
   "dependencies": {
     "@uyumkontrol/db": "workspace:*",

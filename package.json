@@ -23,7 +23,8 @@
     "db:migrate": "pnpm --filter @uyumkontrol/db migrate:dev",
     "db:deploy": "pnpm --filter @uyumkontrol/db migrate:deploy",
     "postinstall": "pnpm --filter @uyumkontrol/db generate",
-    "db:seed": "pnpm --filter @uyumkontrol/content seed"
+    "db:seed": "pnpm --filter @uyumkontrol/content seed",
+    "db:demo": "pnpm --filter @uyumkontrol/content seed:demo"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",
