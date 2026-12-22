@@ -9,3 +9,4 @@ export * from "./rules";
 export * from "./types";
 export * from "./workflow";
 export * from "./admin";
+export * from "./checks";

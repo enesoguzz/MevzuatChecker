@@ -10,13 +10,24 @@ export async function ensurePlatformAdmin(
   db: Db,
   input: { email: string; password: string; name?: string },
 ): Promise<{ id: string; created: boolean }> {
+  return ensureCredentialUser(db, { ...input, name: input.name ?? "Platform Admin" }, "admin");
+}
+
+/** E-posta + parola ile giriş yapabilen kullanıcıyı oluşturur ya da parolasını günceller. */
+export async function ensureCredentialUser(
+  db: Db,
+  input: { email: string; password: string; name: string },
+  platformRole: "admin" | null = null,
+): Promise<{ id: string; created: boolean }> {
   const email = input.email.trim().toLowerCase();
-  if (input.password.length < 12) throw new Error("Admin parolası en az 12 karakter olmalı");
+  if (input.password.length < 12) throw new Error("Parola en az 12 karakter olmalı");
   const hash = await hashPassword(input.password);
 
   const existing = await db.user.findUnique({ where: { email } });
   if (existing) {
-    await db.user.update({ where: { id: existing.id }, data: { platformRole: "admin" } });
+    if (platformRole) {
+      await db.user.update({ where: { id: existing.id }, data: { platformRole } });
+    }
     await db.account.updateMany({
       where: { userId: existing.id, providerId: "credential" },
       data: { password: hash },
@@ -29,9 +40,9 @@ export async function ensurePlatformAdmin(
     data: {
       id,
       email,
-      name: input.name ?? "Platform Admin",
+      name: input.name,
       emailVerified: true,
-      platformRole: "admin",
+      platformRole,
       accounts: {
         create: { id: randomUUID(), accountId: id, providerId: "credential", password: hash },
       },

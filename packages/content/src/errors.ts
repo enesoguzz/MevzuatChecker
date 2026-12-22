@@ -6,7 +6,8 @@ export type ContentErrorCode =
   | "invalid_conditions"
   | "has_dependents"
   | "conflict"
-  | "placeholder_content";
+  | "placeholder_content"
+  | "validation";
 
 /** İçerik servislerinin beklenen (kullanıcıya gösterilebilir) hataları. */
 export class ContentError extends Error {
