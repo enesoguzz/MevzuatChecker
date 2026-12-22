@@ -357,6 +357,8 @@ model ComplianceCheck {
   operationId    String
   params         Json
   freeText       String?
+  /// Değişiklik kaydı / ticket numarası (kullanıcı girer; denetimde eşleştirme için).
+  reference      String?
   /// Motor çıktısının değişmez anlık görüntüsü.
   result         Json
   overallStatus  OverallStatus
@@ -373,6 +375,7 @@ model ComplianceCheck {
   evidence  Evidence[]
 
   @@index([orgId, createdAt])
+  @@index([orgId, status])
   @@map("compliance_check")
 }
 
