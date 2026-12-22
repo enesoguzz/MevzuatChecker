@@ -10,6 +10,12 @@ if (existsSync(rootEnv)) {
   process.loadEnvFile(rootEnv);
 }
 
+// Uygulama başka bir genel adresin arkasında çalışıyorsa (ör. GitHub Codespaces yönlendirilmiş portu),
+// tarayıcının gördüğü host BETTER_AUTH_URL'dir; sunucuya ise Host: localhost:3000 gelir. Bu host'u
+// Server Action CSRF denetimine ve geliştirme sunucusunun izinli kaynaklarına ekleriz.
+const publicUrl = process.env.BETTER_AUTH_URL ? new URL(process.env.BETTER_AUTH_URL) : null;
+const proxiedPublicUrl = publicUrl && publicUrl.hostname !== "localhost" ? publicUrl : null;
+
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
@@ -23,6 +29,10 @@ const nextConfig: NextConfig = {
     "@uyumkontrol/content",
   ],
   poweredByHeader: false,
+  ...(proxiedPublicUrl && {
+    allowedDevOrigins: [proxiedPublicUrl.hostname],
+    experimental: { serverActions: { allowedOrigins: [proxiedPublicUrl.host] } },
+  }),
 };
 
 export default withNextIntl(nextConfig);
