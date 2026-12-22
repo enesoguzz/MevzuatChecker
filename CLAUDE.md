@@ -34,6 +34,8 @@ apps/web/               Next.js 16 (App Router) — UI + route handlers
       kural-deneme/     motoru örnek girdiyle çalıştırma (taslaklar dahil edilebilir)
     giris/              giriş (Better Auth, e-posta + parola)
     islemler/           yayımlanmış içerik kataloğu (son kullanıcı)
+    (uygulama)/         son kullanıcı uygulaması (oturum + kurum üyeliği): kontrol/ sihirbazı, kontroller/ geçmiş
+                        ve kayıt detayı, actions.ts
   src/app/api/          route handler'lar (/api/health, /api/auth/*)
   src/server/           sunucu yardımcıları: auth, session/yetki, action durum yardımcıları
   src/i18n/             next-intl yönlendirme ve istek yapılandırması
@@ -64,6 +66,7 @@ Sonraki fazlarda: `packages/llm`, `packages/fortios-parser`, `packages/billing`.
 | `pnpm db:deploy`              | Migration'ları uygula (test DB için `DATABASE_URL=$DATABASE_URL_TEST pnpm db:deploy`)             |
 | `pnpm db:migrate`             | Yeni migration oluştur (geliştirme); sonra `pnpm db:generate`                                     |
 | `pnpm db:seed`                | Admin + resmî mevzuat paketleri + örnek işlem/kural içeriği (hepsi draft)                         |
+| `pnpm db:demo`                | Yalnızca `DATABASE_URL_DEMO` (`*_demo`): ÖRNEK içerik yayımlı + demo kurum/kullanıcı/kontroller   |
 | `pnpm dev`                    | Web uygulaması (http://localhost:3000)                                                            |
 | `pnpm lint` / `pnpm format`   | ESLint / Prettier                                                                                 |
 | `pnpm typecheck`              | Tüm paketlerde tip kontrolü                                                                       |
@@ -109,6 +112,13 @@ Sonraki fazlarda: `packages/llm`, `packages/fortios-parser`, `packages/billing`.
   dışındaki tüm karşılaştırmalarda yanlış döner; tip dönüşümü yok.
 - Sonucu değiştiren her motor değişikliğinde `ENGINE_VERSION` artırılır ve determinizm testleri korunur.
 - Admin denemesi: `/admin/kural-deneme` (GET formu, kayıt oluşturmaz).
+
+## Kontrol sihirbazı (Faz 3)
+
+- Sihirbaz `/kontrol/[cihaz]/[islem]/sonuc?p_…` GET ile; kayıt `saveCheckAction` sonucu sunucuda yeniden hesaplar.
+- Kontrol servisleri `packages/content/src/checks.ts` (yalnızca `TenantDb`); kayıt değişmez anlık görüntüdür.
+- `DEMO_CONTENT=1` → sonuç ekranlarında "Örnek içerik" uyarısı (demo/önizleme ortamı).
+- GitHub Pages önizlemesi: `scripts/onizleme/` (demo veritabanıyla çalışan uygulamadan üretilir).
 
 ## Kod kuralları
 

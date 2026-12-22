@@ -122,3 +122,24 @@ işlem/kural yayını, kural deneme, katalog). Bulunan ve düzeltilenler:
 - [x] Silme ve toplu yayın onaysızdı → onay soruluyor
 - [x] E2E testleri geliştirme veritabanına kalıcı kayıt bırakıyordu → ayrı E2E veritabanı
 - [x] Ek/geçici madde başlıkları "Madde Ek 1" idi → "Ek Madde 1"
+
+## Faz 3 — Yönlendirmeli kontrol sihirbazı (2026-12-22, devam ediyor)
+
+Alan uzmanının "bir IT çalışanı gözüyle switch'te port açmayı seçip hangi mevzuatta hangi maddelerin
+ilgilendiğini ve olumlu/olumsuz değerlendirmeyi görsün" isteğiyle başlatıldı.
+
+- [x] Sihirbaz: `/kontrol` cihaz tipi → işlem → parametreler (dinamik form) → sonuç (yalnızca yayımlanmış içerik)
+- [x] Sonuç ekranı: renkli genel durum, kontrol edilen değişiklik özeti, birleştirilmiş Yap / Yapma / Kanıt
+      listeleri, mevzuat bazında madde listesi (kaynak linki, BİG seviyesi, madde metni, madde bazında en kötü
+      sonuç), kontrol bazında bulgu kartları, kural sürümü, son içerik güncellemesi, atıf ve sorumluluk notu
+- [x] Kayıt (`ComplianceCheck`, ticket no alanı): sonuç sunucuda yeniden hesaplanır, değişmez anlık görüntü
+- [x] Uygulandı / iptal işareti (geri alınamaz), metin ve bağlantı kanıtı, kurum denetim kaydı
+- [x] Geçmiş: arama (işlem, ticket, kişi), sonuç/durum/cihaz tipi/tarih filtresi
+- [x] Kabul e2e: giriş → switch işlemi → sonuç → kaydet → kanıt → uygulandı → geçmişte arama
+- [x] Demo veritabanı (`pnpm db:demo`): örnek banka kurumu, ÖRNEK kurallar ve önerilen (onaysız) eşlemeler;
+      GitHub Pages önizlemesi bu veritabanından, tüm seçenek kombinasyonlarının sonuçlarıyla üretilir
+
+Açık ürün soruları (alan uzmanı):
+
+- [ ] Kullanıcı/kurum açma: admin panelde "Kurum ve kullanıcı" ekranı mı, Faz 5'e kadar seed mi?
+- [ ] Kanıt olarak dosya yükleme (boyut sınırı, depolama) Faz 3'te mi?

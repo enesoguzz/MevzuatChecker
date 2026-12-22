@@ -157,3 +157,18 @@ not_contains, contains_any, contains_all, contains_none, gt, gte, lt, lte, exist
   denetimi ve geliştirme sunucusu kaynak kısıtı girişi bozuyordu (lokalde host değiştiren vekil ile
   yeniden üretildi). `BETTER_AUTH_URL` localhost değilse host'u `allowedOrigins`/`allowedDevOrigins`'e eklenir.
 - Seed yöneticisinin parolası repoda olduğundan port private kalır.
+
+## 2026-12-22 — Faz 3 kontrol sihirbazı
+
+- Sihirbaz GET formlarıyla çalışır (paylaşılabilir URL, istemci JS'i gerektirmez); kayıt sunucu aksiyonudur ve
+  sonucu yayımlanmış içerikle **sunucuda yeniden hesaplar** (istemciden sonuç alınmaz).
+- `ComplianceCheck.result` motor çıktısının yanında gösterim bilgilerini (işlem/cihaz adı, parametre etiketleri,
+  atıflar, kurum profili) de saklar (`schemaVersion: 1`); içerik sonradan değişse de kayıt aynı görünür. Madde
+  metni ise gösterimde güncel yayımlanmış halinden okunur.
+- `reference` (ticket/değişiklik no) alanı eklendi. Uygulandı/iptal geri alınamaz; `auditor` rolü yazamaz.
+- Kontrol servisleri `packages/content/src/checks.ts` içinde, yalnızca `TenantDb` alır. Kullanıcının üyeliğini
+  bulmak (kurum kimliği henüz yokken) tenantDb dışındaki tek sorgudur (`apps/web/src/server/org.ts`).
+- Birden çok üyelikte şimdilik en eski kurum kullanılır (kurum seçici Faz 5).
+- Demo içeriği (`packages/content/src/seed/demo.ts`) yalnızca adı `_demo` ile biten veritabanına yüklenir;
+  arayüz `DEMO_CONTENT=1` iken her sonuçta "Örnek içerik" uyarısı gösterir. Gerçek seed değişmedi (PLACEHOLDER).
+- `SW_PORT_ENABLE` taksonomisi genişletildi (VLAN amacı, trunk'ta tüm VLAN'lar); teknik içeriktir, hukuki iddia yok.
