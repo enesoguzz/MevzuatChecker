@@ -1,8 +1,11 @@
+import { createHash, randomUUID } from "node:crypto";
+import path from "node:path";
 import type { CheckStatus, EvidenceType, OverallStatus, Prisma, TenantDb } from "@uyumkontrol/db";
 import type { EngineResult, OrgProfileInput, RawParams } from "@uyumkontrol/rules-engine";
 import type { ParameterDefinition } from "@uyumkontrol/shared";
 import { evaluateOperation } from "./engine-snapshot";
 import { ContentError } from "./errors";
+import type { EvidenceStorage } from "./evidence-storage";
 import type { Db } from "./types";
 
 /**
@@ -249,8 +252,96 @@ export async function addEvidence(
   return { id: ev.id };
 }
 
-function invalid(path: string, message: string) {
-  return new ContentError("validation", "Kanıt geçersiz", [{ path, message }]);
+function invalid(field: string, message: string) {
+  return new ContentError("validation", "Kanıt geçersiz", [{ path: field, message }]);
+}
+
+export const EVIDENCE_FILE_MAX_BYTES = 10 * 1024 * 1024;
+/** İzin verilen uzantılar ve indirmede kullanılacak MIME türleri (tarayıcının bildirdiği türe güvenilmez). */
+export const EVIDENCE_FILE_TYPES: Record<string, string> = {
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  gif: "image/gif",
+  webp: "image/webp",
+  pdf: "application/pdf",
+  txt: "text/plain; charset=utf-8",
+  log: "text/plain; charset=utf-8",
+  conf: "text/plain; charset=utf-8",
+  cfg: "text/plain; charset=utf-8",
+  csv: "text/csv; charset=utf-8",
+  json: "application/json",
+  zip: "application/zip",
+  docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+};
+
+export interface EvidenceFileInput {
+  fileName: string;
+  data: Uint8Array;
+  text?: string | null;
+}
+
+/** Dosya kanıtı: boyut ve uzantı kontrolü, SHA-256, depoya yazma, kayıt + denetim kaydı. */
+export async function addFileEvidence(
+  db: TenantDb,
+  storage: EvidenceStorage,
+  actor: CheckActor,
+  checkId: string,
+  input: EvidenceFileInput,
+): Promise<{ id: string; sha256: string }> {
+  const check = await db.complianceCheck.findFirst({
+    where: { id: checkId },
+    select: { id: true },
+  });
+  if (!check) throw new ContentError("not_found", "Kontrol bulunamadı");
+  const fileName = path.basename(input.fileName.replaceAll("\\", "/")).trim().slice(-200);
+  const ext = fileName.includes(".") ? fileName.split(".").pop()!.toLowerCase() : "";
+  const contentType = EVIDENCE_FILE_TYPES[ext];
+  if (!fileName || input.data.byteLength === 0) throw invalid("file", "required");
+  if (input.data.byteLength > EVIDENCE_FILE_MAX_BYTES) throw invalid("file", "too_large");
+  if (!contentType) throw invalid("file", "file_type");
+  const text = (input.text ?? "").trim();
+  if (text.length > EVIDENCE_TEXT_MAX) throw invalid("text", "too_long");
+
+  const sha256 = createHash("sha256").update(input.data).digest("hex");
+  const fileKey = `${db.orgId}/${checkId}/${randomUUID()}`;
+  await storage.put(fileKey, input.data);
+  const ev = await db.evidence.create({
+    data: {
+      orgId: db.orgId,
+      checkId,
+      type: "file",
+      text: text || null,
+      fileKey,
+      fileName,
+      contentType,
+      fileSize: input.data.byteLength,
+      sha256,
+      createdById: actor.userId,
+    },
+  });
+  await audit(db, actor, "evidence.create", ev.id, null, {
+    checkId,
+    type: "file",
+    fileName,
+    fileSize: input.data.byteLength,
+    sha256,
+  });
+  return { id: ev.id, sha256 };
+}
+
+/** Kurum kapsamında dosyayı okur; başka kurumun kanıtı bulunamaz. */
+export async function readEvidenceFile(db: TenantDb, storage: EvidenceStorage, evidenceId: string) {
+  const ev = await db.evidence.findFirst({ where: { id: evidenceId, type: "file" } });
+  if (!ev?.fileKey) return null;
+  const data = await storage.get(ev.fileKey);
+  if (!data) return null;
+  return {
+    data,
+    fileName: ev.fileName ?? "kanit",
+    contentType: ev.contentType ?? "application/octet-stream",
+  };
 }
 
 function isHttpUrl(s: string): boolean {

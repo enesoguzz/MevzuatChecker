@@ -1,7 +1,10 @@
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { tenantDb } from "@uyumkontrol/db";
+import { MemoryStorage } from "./evidence-storage";
 import {
   addEvidence,
+  addFileEvidence,
+  readEvidenceFile,
   describeParams,
   getCheck,
   listChecks,
@@ -196,5 +199,43 @@ describe.skipIf(!testUrl)("compliance checks (integration)", () => {
     expect((await listChecks(t, { q: "chg-a" })).rows[0]?._count.evidence).toBe(2);
     expect((await listChecks(t, { deviceType: "FIREWALL" })).total).toBe(0);
     expect((await listChecks(tenantDb(db, orgB))).total).toBe(0);
+  });
+
+  it("stores file evidence with hash, enforces type/size and tenant scope", async () => {
+    const t = tenantDb(db, orgA);
+    const storage = new MemoryStorage();
+    const saved = await saveCheck(db, t, user, { operationId: opId, params: { nac: true } });
+    if (!saved.ok) throw new Error("save failed");
+    const data = new TextEncoder().encode("interface Gi1/0/14\n dot1x pae authenticator\n");
+    const ev = await addFileEvidence(t, storage, user, saved.id, {
+      fileName: "C:\\fakepath\\show-run.txt",
+      data,
+      text: "port çıktısı",
+    });
+    expect(ev.sha256).toMatch(/^[a-f0-9]{64}$/);
+    const read = await readEvidenceFile(t, storage, ev.id);
+    expect(read?.fileName).toBe("show-run.txt");
+    expect(read?.contentType).toBe("text/plain; charset=utf-8");
+    expect(new TextDecoder().decode(read?.data)).toContain("dot1x");
+    expect(await readEvidenceFile(tenantDb(db, orgB), storage, ev.id)).toBeNull();
+    const [key] = [...storage.files.keys()];
+    expect(key?.startsWith(`${orgA}/${saved.id}/`)).toBe(true);
+
+    await expect(
+      addFileEvidence(t, storage, user, saved.id, { fileName: "x.exe", data }),
+    ).rejects.toMatchObject({ code: "validation" });
+    await expect(
+      addFileEvidence(t, storage, user, saved.id, {
+        fileName: "big.pdf",
+        data: new Uint8Array(10 * 1024 * 1024 + 1),
+      }),
+    ).rejects.toMatchObject({ code: "validation" });
+    await expect(
+      addFileEvidence(t, storage, user, saved.id, { fileName: "bos.txt", data: new Uint8Array() }),
+    ).rejects.toMatchObject({ code: "validation" });
+    await expect(
+      addFileEvidence(tenantDb(db, orgB), storage, user, saved.id, { fileName: "a.txt", data }),
+    ).rejects.toMatchObject({ code: "not_found" });
+    expect(storage.files.size).toBe(1);
   });
 });

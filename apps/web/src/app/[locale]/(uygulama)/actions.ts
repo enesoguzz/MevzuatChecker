@@ -2,6 +2,7 @@
 
 import {
   addEvidence,
+  addFileEvidence,
   ContentError,
   getPublishedCatalog,
   saveCheck,
@@ -13,6 +14,7 @@ import { redirect } from "next/navigation";
 import { runAction, str, type ActionState } from "@/server/action";
 import { canWriteChecks, getMemberContext } from "@/server/org";
 import { parseTrialParams } from "@/server/rule-trial";
+import { getEvidenceStorage } from "@/server/storage";
 
 async function writer() {
   const ctx = await getMemberContext();
@@ -75,12 +77,22 @@ export async function addEvidenceAction(_prev: ActionState, fd: FormData): Promi
   const checkId = str(fd, "checkId");
   const state = await runAction(async () => {
     const ctx = await writer();
-    const type = str(fd, "type") === "link" ? "link" : "text";
-    await addEvidence(ctx.db, { userId: ctx.session.user.id }, checkId, {
-      type,
-      text: str(fd, "text"),
-      url: str(fd, "url"),
-    });
+    const actor = { userId: ctx.session.user.id };
+    const kind = str(fd, "type");
+    if (kind === "file") {
+      const file = fd.get("file");
+      if (!(file instanceof File) || file.size === 0) {
+        throw new ContentError("validation", "Dosya", [{ path: "file", message: "required" }]);
+      }
+      await addFileEvidence(ctx.db, getEvidenceStorage(), actor, checkId, {
+        fileName: file.name,
+        data: new Uint8Array(await file.arrayBuffer()),
+        text: str(fd, "text"),
+      });
+      return;
+    }
+    const type = kind === "link" ? "link" : "text";
+    await addEvidence(ctx.db, actor, checkId, { type, text: str(fd, "text"), url: str(fd, "url") });
   });
   revalidatePath(`/kontroller/${checkId}`);
   return state;

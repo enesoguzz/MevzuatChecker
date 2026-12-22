@@ -394,6 +394,10 @@ model Evidence {
   url         String?
   fileKey     String?
   fileName    String?
+  /// Dosya kanıtı: MIME türü, bayt cinsinden boyut ve SHA-256 (bütünlük doğrulaması için).
+  contentType String?
+  fileSize    Int?
+  sha256      String?
   createdById String
   createdAt   DateTime     @default(now())
 

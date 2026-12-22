@@ -12,6 +12,7 @@ const NAV = [
   ["/admin/islemler", "operations"],
   ["/admin/kurallar", "rules"],
   ["/admin/kural-deneme", "trial"],
+  ["/admin/kurumlar", "orgs"],
   ["/admin/ice-aktar", "import"],
   ["/admin/gecmis", "history"],
   ["/islemler", "catalog"],

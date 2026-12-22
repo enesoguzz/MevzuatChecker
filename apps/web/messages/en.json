@@ -65,7 +65,8 @@
       "trial": "Rule trial",
       "import": "Import",
       "history": "Change history",
-      "catalog": "Catalog"
+      "catalog": "Catalog",
+      "orgs": "Organizations"
     },
     "common": {
       "new": "New",
@@ -334,6 +335,41 @@
       "evidenceRequired": "Evidence to keep",
       "rationale": "Rationale / note",
       "parameter": "Parameter: {key}"
+    },
+    "orgs": {
+      "title": "Organizations",
+      "new": "New organization",
+      "intro": "End-user organizations and their profiles. Results only show articles of regulations the organization is subject to. Until sign-up and invitations (Phase 5), users are added here.",
+      "empty": "No organizations yet.",
+      "name": "Organization name",
+      "slug": "Short name",
+      "slugHint": "Lowercase letters, digits and dashes (e.g. sample-bank). Cannot be changed later.",
+      "sector": "Sector",
+      "criticalSector": "Critical infrastructure sector",
+      "critical": "Critical infrastructure operator",
+      "personal": "Processes personal data",
+      "regulations": "Applicable regulations",
+      "regulationsHint": "Articles of unpublished regulations do not appear in results until published.",
+      "notPublished": "unpublished",
+      "members": "Users",
+      "checks": "Checks",
+      "noMembers": "No users in this organization.",
+      "memberName": "Full name",
+      "email": "Email",
+      "role": "Role",
+      "password": "Temporary password",
+      "passwordHint": "Only for a new account (min 12 characters); an existing account's password is not changed. Share it over a secure channel.",
+      "addMember": "Add user",
+      "addMemberHint": "If the email is registered, the existing account is added; otherwise a new account is created with the temporary password.",
+      "remove": "Remove",
+      "removeConfirm": "Remove {name} from the organization?",
+      "rolesHint": "Owner and admin: organization users; engineer: runs and saves checks; auditor: read-only.",
+      "roles": {
+        "owner": "Owner",
+        "admin": "Admin",
+        "engineer": "Engineer",
+        "auditor": "Auditor"
+      }
     }
   },
   "App": {
@@ -482,14 +518,17 @@
       "evidenceText": "Description",
       "evidenceUrl": "Link URL (https://…)",
       "evidenceTextPlaceholder": "e.g. show run output of Gi1/0/14 attached to the ticket.",
-      "fileLater": "File upload comes in a later step.",
       "audit": "Record history",
       "auditActions": {
         "check_create": "Check saved",
         "check_status": "Status changed",
         "evidence_create": "Evidence added"
       },
-      "back": "Back to history"
+      "back": "Back to history",
+      "typeFile": "File",
+      "evidenceFile": "File (max 10 MB)",
+      "fileHint": "File types: screenshots (png, jpg), pdf, text/config output (txt, log, conf, cfg), csv, json, zip, docx, xlsx. The file's SHA-256 hash is recorded.",
+      "fileMeta": "{size} KB"
     },
     "errors": {
       "not_found": "Record not found.",
@@ -505,7 +544,12 @@
       "reference": "Ticket no",
       "required": "required",
       "too_long": "too long",
-      "invalid_url": "must be a valid http(s) URL"
+      "invalid_url": "must be a valid http(s) URL",
+      "file": "File",
+      "too_large": "larger than 10 MB",
+      "file_type": "file type not allowed",
+      "password": "Password",
+      "min_12": "at least 12 characters"
     },
     "ok": "Saved."
   }

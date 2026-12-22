@@ -152,7 +152,32 @@ test("engineer checks a switch operation, saves it, adds evidence and finds it i
     .getByRole("textbox", { name: "Açıklama" })
     .fill("E2E: show run çıktısı ticket'a eklendi");
   await evidence.getByRole("button", { name: "Kanıt ekle" }).click();
-  await expect(page.getByTestId("evidence-item")).toContainText("E2E: show run çıktısı");
+  await expect(page.getByTestId("evidence-item").first()).toContainText("E2E: show run çıktısı");
+
+  // Dosya kanıtı: yükle, indir, içerik aynı olmalı.
+  await evidence.getByLabel("Dosya", { exact: true }).check();
+  await evidence.getByLabel(/Dosya \(en fazla 10 MB\)/).setInputFiles({
+    name: "show-run-gi1-0-14.txt",
+    mimeType: "text/plain",
+    buffer: Buffer.from("interface Gi1/0/14\n dot1x pae authenticator\n"),
+  });
+  await evidence.getByRole("button", { name: "Kanıt ekle" }).click();
+  const fileLink = page.getByTestId("evidence-file");
+  await expect(fileLink).toHaveText("show-run-gi1-0-14.txt");
+  const download = await page.request.get((await fileLink.getAttribute("href"))!);
+  expect(download.status()).toBe(200);
+  expect(await download.text()).toContain("dot1x pae authenticator");
+  expect(download.headers()["content-disposition"]).toContain("attachment");
+
+  // İzin verilmeyen dosya türü reddedilir.
+  await evidence.getByLabel("Dosya", { exact: true }).check();
+  await evidence.getByLabel(/Dosya \(en fazla 10 MB\)/).setInputFiles({
+    name: "zararli.exe",
+    mimeType: "application/octet-stream",
+    buffer: Buffer.from("MZ"),
+  });
+  await evidence.getByRole("button", { name: "Kanıt ekle" }).click();
+  await expect(evidence.getByRole("alert")).toContainText("bu dosya türü kabul edilmiyor");
 
   await page.getByRole("button", { name: "Uygulandı olarak işaretle" }).click();
   await expect(page.getByTestId("check-status")).toHaveText("Uygulandı");

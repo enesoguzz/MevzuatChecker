@@ -29,10 +29,15 @@ const nextConfig: NextConfig = {
     "@uyumkontrol/content",
   ],
   poweredByHeader: false,
-  ...(proxiedPublicUrl && {
-    allowedDevOrigins: [proxiedPublicUrl.hostname],
-    experimental: { serverActions: { allowedOrigins: [proxiedPublicUrl.host] } },
-  }),
+  ...(proxiedPublicUrl && { allowedDevOrigins: [proxiedPublicUrl.hostname] }),
+  experimental: {
+    // Kanıt dosyası en fazla 10 MB (packages/content EVIDENCE_FILE_MAX_BYTES) + form alanları.
+    proxyClientMaxBodySize: "11mb",
+    serverActions: {
+      bodySizeLimit: "11mb",
+      ...(proxiedPublicUrl && { allowedOrigins: [proxiedPublicUrl.host] }),
+    },
+  },
 };
 
 export default withNextIntl(nextConfig);

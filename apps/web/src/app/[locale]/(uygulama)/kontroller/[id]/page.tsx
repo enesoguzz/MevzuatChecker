@@ -1,5 +1,13 @@
-import { getCheck } from "@uyumkontrol/content";
-import { ArrowLeft, CheckCheck, ExternalLink, Paperclip, StickyNote, X } from "lucide-react";
+import { EVIDENCE_FILE_TYPES, getCheck } from "@uyumkontrol/content";
+import {
+  ArrowLeft,
+  CheckCheck,
+  Download,
+  ExternalLink,
+  Paperclip,
+  StickyNote,
+  X,
+} from "lucide-react";
 import { getFormatter, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -12,6 +20,10 @@ import { isDemoContent } from "@/server/wizard";
 import { addEvidenceAction, setCheckStatusAction } from "../../actions";
 
 export const dynamic = "force-dynamic";
+
+const ACCEPT = Object.keys(EVIDENCE_FILE_TYPES)
+  .map((e) => `.${e}`)
+  .join(",");
 
 export default async function CheckDetailPage({
   params,
@@ -140,7 +152,16 @@ export default async function CheckDetailPage({
                     className="rounded-lg border bg-muted/30 p-3"
                     data-testid="evidence-item"
                   >
-                    {e.type === "link" && e.url ? (
+                    {e.type === "file" ? (
+                      <a
+                        href={`/api/kanit/${e.id}`}
+                        className="inline-flex items-center gap-1 font-medium break-all underline"
+                        data-testid="evidence-file"
+                      >
+                        <Download className="size-3.5 shrink-0" aria-hidden />
+                        {e.fileName}
+                      </a>
+                    ) : e.type === "link" && e.url ? (
                       <a
                         href={e.url}
                         target="_blank"
@@ -154,6 +175,14 @@ export default async function CheckDetailPage({
                       <StickyNote className="mb-1 size-3.5 text-muted-foreground" aria-hidden />
                     )}
                     {e.text && <p className="whitespace-pre-line">{e.text}</p>}
+                    {e.type === "file" && e.fileSize != null && (
+                      <p className="mt-1 text-xs break-all text-muted-foreground">
+                        {t("fileMeta", {
+                          size: format.number(e.fileSize / 1024, { maximumFractionDigits: 0 }),
+                        })}
+                        {e.sha256 && <span className="block font-mono">SHA-256 {e.sha256}</span>}
+                      </p>
+                    )}
                     <p className="mt-1 text-xs text-muted-foreground">{fmt(e.createdAt)}</p>
                   </li>
                 ))}
@@ -180,6 +209,10 @@ export default async function CheckDetailPage({
                       <input type="radio" name="type" value="link" />
                       {t("typeLink")}
                     </label>
+                    <label className="flex items-center gap-1.5">
+                      <input type="radio" name="type" value="file" />
+                      {t("typeFile")}
+                    </label>
                   </fieldset>
                   <label className="flex flex-col gap-1 text-xs font-medium">
                     {t("evidenceText")}
@@ -192,6 +225,15 @@ export default async function CheckDetailPage({
                     />
                   </label>
                   <label className="flex flex-col gap-1 text-xs font-medium">
+                    {t("evidenceFile")}
+                    <input
+                      name="file"
+                      type="file"
+                      accept={ACCEPT}
+                      className="text-sm font-normal file:mr-2 file:rounded-md file:border file:bg-muted file:px-2 file:py-1"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1 text-xs font-medium">
                     {t("evidenceUrl")}
                     <input
                       name="url"
@@ -200,7 +242,7 @@ export default async function CheckDetailPage({
                     />
                   </label>
                 </CheckActionForm>
-                <p className="mt-2 text-xs text-muted-foreground">{t("fileLater")}</p>
+                <p className="mt-2 text-xs text-muted-foreground">{t("fileHint")}</p>
               </div>
             )}
           </section>

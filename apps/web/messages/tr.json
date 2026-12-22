@@ -65,7 +65,8 @@
       "trial": "Kural deneme",
       "import": "İçe aktar",
       "history": "Değişiklik geçmişi",
-      "catalog": "Katalog"
+      "catalog": "Katalog",
+      "orgs": "Kurumlar"
     },
     "common": {
       "new": "Yeni",
@@ -334,6 +335,41 @@
       "evidenceRequired": "Saklanması gereken kanıtlar",
       "rationale": "Gerekçe / not",
       "parameter": "Parametre: {key}"
+    },
+    "orgs": {
+      "title": "Kurumlar",
+      "new": "Yeni kurum",
+      "intro": "Son kullanıcı kurumları ve kurum profilleri. Kontrol sonucunda yalnızca kurumun tabi olduğu mevzuatların maddeleri gösterilir. Kayıt ve davet akışı gelene kadar (Faz 5) kullanıcılar buradan eklenir.",
+      "empty": "Henüz kurum yok.",
+      "name": "Kurum adı",
+      "slug": "Kısa ad",
+      "slugHint": "Küçük harf, rakam ve tire (ör. ornek-banka). Sonradan değiştirilemez.",
+      "sector": "Sektör",
+      "criticalSector": "Kritik altyapı sektörü",
+      "critical": "Kritik altyapı işletmecisi",
+      "personal": "Kişisel veri işliyor",
+      "regulations": "Tabi olunan mevzuat",
+      "regulationsHint": "Yayımlanmamış mevzuatın maddeleri yayımlanana kadar sonuçta görünmez.",
+      "notPublished": "yayımlanmamış",
+      "members": "Kullanıcılar",
+      "checks": "Kontrol",
+      "noMembers": "Bu kurumda kullanıcı yok.",
+      "memberName": "Ad soyad",
+      "email": "E-posta",
+      "role": "Rol",
+      "password": "Geçici parola",
+      "passwordHint": "Yalnızca yeni hesap için (en az 12 karakter); kayıtlı e-postada parola değişmez. Kullanıcıya güvenli bir kanaldan iletin.",
+      "addMember": "Kullanıcı ekle",
+      "addMemberHint": "E-posta kayıtlıysa mevcut hesap kuruma eklenir; değilse geçici parolayla yeni hesap açılır.",
+      "remove": "Kurumdan çıkar",
+      "removeConfirm": "{name} kurumdan çıkarılsın mı?",
+      "rolesHint": "Sahip ve yönetici: kurum kullanıcısı; mühendis: kontrol yapar ve kaydeder; denetçi: yalnızca görüntüler.",
+      "roles": {
+        "owner": "Sahip",
+        "admin": "Yönetici",
+        "engineer": "Mühendis",
+        "auditor": "Denetçi"
+      }
     }
   },
   "App": {
@@ -482,14 +518,17 @@
       "evidenceText": "Açıklama",
       "evidenceUrl": "Bağlantı adresi (https://…)",
       "evidenceTextPlaceholder": "ör. Gi1/0/14 portunun show run çıktısı ticket'a eklendi.",
-      "fileLater": "Dosya yükleme sonraki adımda eklenecek.",
       "audit": "Kayıt geçmişi",
       "auditActions": {
         "check_create": "Kontrol kaydedildi",
         "check_status": "Durum değişti",
         "evidence_create": "Kanıt eklendi"
       },
-      "back": "Geçmişe dön"
+      "back": "Geçmişe dön",
+      "typeFile": "Dosya",
+      "evidenceFile": "Dosya (en fazla 10 MB)",
+      "fileHint": "Dosya türleri: ekran görüntüsü (png, jpg), pdf, metin/config çıktısı (txt, log, conf, cfg), csv, json, zip, docx, xlsx. Dosyanın SHA-256 özeti kaydedilir.",
+      "fileMeta": "{size} KB"
     },
     "errors": {
       "not_found": "Kayıt bulunamadı.",
@@ -505,7 +544,12 @@
       "reference": "Ticket no",
       "required": "zorunlu",
       "too_long": "çok uzun",
-      "invalid_url": "geçerli bir http(s) adresi olmalı"
+      "invalid_url": "geçerli bir http(s) adresi olmalı",
+      "file": "Dosya",
+      "too_large": "10 MB'tan büyük",
+      "file_type": "bu dosya türü kabul edilmiyor",
+      "password": "Parola",
+      "min_12": "en az 12 karakter"
     },
     "ok": "Kaydedildi."
   }
