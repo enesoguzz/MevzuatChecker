@@ -6,11 +6,13 @@
   "Home": {
     "title": "UyumKontrol",
     "subtitle": "Before changing a device, see the relevant regulation articles, what to do and not to do, and which evidence to keep.",
-    "comingSoon": "The platform is under development.",
+    "comingSoon": "Pick a change and see the relevant articles and a Compliant / Conditional / Risky / Non-compliant result.",
     "disclaimer": "UyumKontrol is a decision support tool, not legal advice.",
     "catalogLink": "Operations in scope",
     "adminLink": "Admin panel",
-    "signIn": "Sign in"
+    "signIn": "Sign in",
+    "cta": "Start a check",
+    "historyLink": "Check history"
   },
   "Auth": {
     "signInTitle": "Sign in",
@@ -333,5 +335,178 @@
       "rationale": "Rationale / note",
       "parameter": "Parameter: {key}"
     }
+  },
+  "App": {
+    "brand": "UyumKontrol",
+    "nav": {
+      "newCheck": "New check",
+      "history": "Check history",
+      "catalog": "Scope",
+      "admin": "Admin"
+    },
+    "noOrgTitle": "You are not a member of an organization",
+    "noOrgBody": "Your account must be added to an organization before you can run checks. Contact your organization admin.",
+    "demoNotice": "Sample content: rules, do / don't / evidence lists and control–article mappings in this environment are samples awaiting expert approval. Article numbers and titles come from the official texts.",
+    "disclaimer": "UyumKontrol is a decision-support tool, not legal advice. Results are produced deterministically from published rules and your organization profile."
+  },
+  "Check": {
+    "steps": {
+      "device": "Device type",
+      "operation": "Operation",
+      "params": "Parameters",
+      "result": "Result"
+    },
+    "stepLabel": "Step {n} / 4",
+    "device": {
+      "title": "Which device are you changing?",
+      "subtitle": "Pick the device type, then the operation.",
+      "operations": "{count, plural, =0 {no operations} one {# operation} other {# operations}}",
+      "empty": "No published device types yet."
+    },
+    "operation": {
+      "title": "Which operation on {device}?",
+      "subtitle": "Pick the operation; operation-specific questions follow.",
+      "rules": "{count, plural, =0 {no rules} one {# rule} other {# rules}}",
+      "empty": "No published operations for this device type.",
+      "back": "Change device type"
+    },
+    "params": {
+      "title": "{operation}",
+      "subtitle": "Enter the change details. The result is computed from these answers.",
+      "required": "Required",
+      "optional": "Optional",
+      "yes": "Yes",
+      "no": "No",
+      "none": "Leave empty",
+      "submit": "Check compliance",
+      "back": "Change operation",
+      "noParams": "No extra information needed for this operation.",
+      "org": "Evaluated against your organization profile: {org}",
+      "orgRegs": "Applicable regulations: {regs}",
+      "noRegs": "No regulations selected in the organization profile; no articles can be shown."
+    },
+    "result": {
+      "title": "Check result",
+      "overall": "Overall status",
+      "explain": {
+        "compliant": "The configuration looks compliant with the relevant controls. Keep the evidence.",
+        "conditional": "The change can be made, provided the conditions below are met.",
+        "risky": "The change is risky. Do not apply it without mitigations.",
+        "non_compliant": "As configured, the change does not meet the requirements. Change the configuration.",
+        "not_evaluated": "No rule matched these inputs; the result could not be evaluated. Consult a domain expert if needed."
+      },
+      "counts": "{findings, plural, =0 {no findings} one {# finding} other {# findings}} · {regs, plural, =0 {no regulations} one {# regulation} other {# regulations}} · {articles, plural, =0 {no articles} one {# article} other {# articles}}",
+      "input": "Checked change",
+      "edit": "Change answers",
+      "regulations": "Relevant regulations and articles",
+      "regulationsHint": "Articles relevant to this change in the regulations your organization is subject to. Click an article number to open the official source.",
+      "noArticles": "No relevant article found in your organization's regulations.",
+      "articleText": "Article text",
+      "source": "Official source",
+      "level": "Level {level}",
+      "todo": "Do",
+      "dont": "Don't",
+      "evidence": "Evidence to keep",
+      "actionsTitle": "What should you do?",
+      "findings": "Findings (by control)",
+      "noFindings": "No matching rules.",
+      "control": "Control",
+      "articlesOf": "Basis articles",
+      "excluded": "{count, plural, one {# rule is} other {# rules are}} hidden because your regulations have no article for them.",
+      "trace": "Traceability",
+      "ruleVersions": "Rule versions",
+      "engine": "Engine version",
+      "contentUpdated": "Last content update",
+      "evaluatedAt": "Evaluated at",
+      "attribution": "Attribution",
+      "save": "Save check",
+      "saveHint": "Saved checks go into your organization's history; you can later mark them applied and add evidence.",
+      "reference": "Change record / ticket no (optional)",
+      "referencePlaceholder": "e.g. CHG-2026-0412",
+      "invalid": "Some inputs are missing or invalid:",
+      "paramErrors": {
+        "unknown_parameter": "unknown field",
+        "required": "required",
+        "invalid_type": "invalid value",
+        "invalid_option": "invalid option"
+      },
+      "notFound": "Operation not found or unpublished."
+    },
+    "history": {
+      "title": "Check history",
+      "subtitle": "Saved checks of {org}.",
+      "search": "Search",
+      "searchPlaceholder": "Operation, ticket no or person",
+      "status": "Status",
+      "overall": "Result",
+      "device": "Device type",
+      "from": "From",
+      "to": "To",
+      "all": "All",
+      "filter": "Filter",
+      "clear": "Clear",
+      "empty": "No checks match the filter.",
+      "total": "{count, plural, =0 {no records} one {# record} other {# records}}",
+      "cols": {
+        "date": "Date",
+        "operation": "Operation",
+        "reference": "Ticket",
+        "overall": "Result",
+        "status": "Status",
+        "evidence": "Evidence",
+        "user": "Person"
+      },
+      "newCheck": "New check"
+    },
+    "status": {
+      "planned": "Planned",
+      "applied": "Applied",
+      "cancelled": "Cancelled"
+    },
+    "detail": {
+      "title": "Check record",
+      "saved": "Check saved.",
+      "by": "{user} · {date}",
+      "appliedAt": "Applied: {date}",
+      "markApplied": "Mark as applied",
+      "markAppliedConfirm": "Confirm that you applied the change? This cannot be undone.",
+      "cancel": "Cancel",
+      "cancelConfirm": "Cancel this check? This cannot be undone.",
+      "frozen": "This result was produced with the content published at save time; it does not change when content changes later.",
+      "evidence": "Evidence",
+      "noEvidence": "No evidence yet.",
+      "addEvidence": "Add evidence",
+      "evidenceType": "Evidence type",
+      "typeText": "Note",
+      "typeLink": "Link",
+      "evidenceText": "Description",
+      "evidenceUrl": "Link URL (https://…)",
+      "evidenceTextPlaceholder": "e.g. show run output of Gi1/0/14 attached to the ticket.",
+      "fileLater": "File upload comes in a later step.",
+      "audit": "Record history",
+      "auditActions": {
+        "check_create": "Check saved",
+        "check_status": "Status changed",
+        "evidence_create": "Evidence added"
+      },
+      "back": "Back to history"
+    },
+    "errors": {
+      "not_found": "Record not found.",
+      "invalid_transition": "This record's status can no longer change.",
+      "validation": "Invalid input.",
+      "invalid_params": "Invalid parameters.",
+      "operation_not_found": "Operation is not published.",
+      "unknown": "An unexpected error occurred."
+    },
+    "fieldErrors": {
+      "text": "Description",
+      "url": "Link",
+      "reference": "Ticket no",
+      "required": "required",
+      "too_long": "too long",
+      "invalid_url": "must be a valid http(s) URL"
+    },
+    "ok": "Saved."
   }
 }

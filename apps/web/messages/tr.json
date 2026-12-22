@@ -6,11 +6,13 @@
   "Home": {
     "title": "UyumKontrol",
     "subtitle": "Cihazda değişiklik yapmadan önce ilgili mevzuat maddelerini, yapılması ve yapılmaması gerekenleri ve saklanacak kanıtları görün.",
-    "comingSoon": "Platform geliştirme aşamasında.",
+    "comingSoon": "Bir değişiklik seçin; ilgili mevzuat maddelerini ve Uygun / Koşullu Uygun / Riskli / Uygun Değil sonucunu görün.",
     "disclaimer": "UyumKontrol bir karar destek aracıdır, hukuki görüş değildir.",
     "catalogLink": "Kapsamdaki işlemler",
     "adminLink": "Yönetim paneli",
-    "signIn": "Giriş yap"
+    "signIn": "Giriş yap",
+    "cta": "Kontrole başla",
+    "historyLink": "Kontrol geçmişi"
   },
   "Auth": {
     "signInTitle": "Giriş yap",
@@ -333,5 +335,178 @@
       "rationale": "Gerekçe / not",
       "parameter": "Parametre: {key}"
     }
+  },
+  "App": {
+    "brand": "UyumKontrol",
+    "nav": {
+      "newCheck": "Yeni kontrol",
+      "history": "Kontrol geçmişi",
+      "catalog": "Kapsam",
+      "admin": "Yönetim"
+    },
+    "noOrgTitle": "Bir kuruma bağlı değilsiniz",
+    "noOrgBody": "Kontrol yapabilmek için hesabınızın bir kuruma eklenmesi gerekir. Kurum yöneticinize başvurun.",
+    "demoNotice": "Örnek içerik: Bu ortamdaki kurallar, Yap / Yapma / Kanıt listeleri ve kontrol–madde eşlemeleri alan uzmanı onayı bekleyen örneklerdir. Madde numaraları ve başlıkları resmî metinlerden alınmıştır.",
+    "disclaimer": "UyumKontrol bir karar destek aracıdır, hukuki görüş değildir. Sonuç, yayımlanmış kurallara ve kurum profilinize göre deterministik olarak üretilir."
+  },
+  "Check": {
+    "steps": {
+      "device": "Cihaz tipi",
+      "operation": "İşlem",
+      "params": "Parametreler",
+      "result": "Sonuç"
+    },
+    "stepLabel": "Adım {n} / 4",
+    "device": {
+      "title": "Hangi cihazda değişiklik yapacaksınız?",
+      "subtitle": "Cihaz tipini seçin; ardından yapacağınız işlemi seçeceksiniz.",
+      "operations": "{count, plural, =0 {işlem yok} other {# işlem}}",
+      "empty": "Henüz yayımlanmış cihaz tipi yok."
+    },
+    "operation": {
+      "title": "{device} üzerinde hangi işlemi yapacaksınız?",
+      "subtitle": "İşlemi seçin; işleme özel sorular gelecek.",
+      "rules": "{count, plural, =0 {kural yok} other {# kural}}",
+      "empty": "Bu cihaz tipi için yayımlanmış işlem yok.",
+      "back": "Cihaz tipini değiştir"
+    },
+    "params": {
+      "title": "{operation}",
+      "subtitle": "Değişikliğin ayrıntılarını girin. Sonuç bu cevaplara göre hesaplanır.",
+      "required": "Zorunlu",
+      "optional": "İsteğe bağlı",
+      "yes": "Evet",
+      "no": "Hayır",
+      "none": "Boş bırak",
+      "submit": "Uyumu kontrol et",
+      "back": "İşlemi değiştir",
+      "noParams": "Bu işlem için ek bilgi gerekmiyor.",
+      "org": "Değerlendirme kurumunuzun profiline göre yapılır: {org}",
+      "orgRegs": "Tabi olunan mevzuat: {regs}",
+      "noRegs": "Kurum profilinde mevzuat seçilmemiş; madde gösterilemez."
+    },
+    "result": {
+      "title": "Kontrol sonucu",
+      "overall": "Genel durum",
+      "explain": {
+        "compliant": "Seçtiğiniz yapılandırma ilgili kontrollerle uyumlu görünüyor. Kanıtları saklamayı unutmayın.",
+        "conditional": "Değişiklik yapılabilir, ancak aşağıdaki koşullar yerine getirilmeli.",
+        "risky": "Değişiklik risk taşıyor. Önlemler alınmadan uygulanmamalı.",
+        "non_compliant": "Bu haliyle değişiklik ilgili gerekliliklere uygun değil. Yapılandırmayı değiştirin.",
+        "not_evaluated": "Bu girdiler için eşleşen kural yok; sonuç değerlendirilemedi. Gerekirse alan uzmanına danışın."
+      },
+      "counts": "{findings, plural, =0 {bulgu yok} one {# bulgu} other {# bulgu}} · {regs, plural, =0 {mevzuat yok} other {# mevzuat}} · {articles, plural, =0 {madde yok} other {# madde}}",
+      "input": "Kontrol edilen değişiklik",
+      "edit": "Cevapları değiştir",
+      "regulations": "İlgili mevzuat ve maddeler",
+      "regulationsHint": "Kurumunuzun tabi olduğu mevzuatlarda bu değişikliği ilgilendiren maddeler. Madde numarasına tıklayarak resmî kaynağı açabilirsiniz.",
+      "noArticles": "Kurumunuzun mevzuatında bu değişikliği ilgilendiren madde bulunamadı.",
+      "articleText": "Madde metni",
+      "source": "Resmî kaynak",
+      "level": "Seviye {level}",
+      "todo": "Yapılacaklar",
+      "dont": "Yapılmayacaklar",
+      "evidence": "Saklanacak kanıtlar",
+      "actionsTitle": "Ne yapmalısınız?",
+      "findings": "Bulgular (kontrol bazında)",
+      "noFindings": "Eşleşen kural yok.",
+      "control": "Kontrol",
+      "articlesOf": "Dayanak maddeler",
+      "excluded": "Kurumunuzun mevzuatında maddesi olmadığı için gösterilmeyen {count, plural, other {# kural}} var.",
+      "trace": "İzlenebilirlik",
+      "ruleVersions": "Kural sürümleri",
+      "engine": "Motor sürümü",
+      "contentUpdated": "Son içerik güncellemesi",
+      "evaluatedAt": "Değerlendirme zamanı",
+      "attribution": "Atıf",
+      "save": "Kontrolü kaydet",
+      "saveHint": "Kaydedilen kontrol kurumunuzun geçmişine eklenir; daha sonra uygulandı olarak işaretleyip kanıt ekleyebilirsiniz.",
+      "reference": "Değişiklik kaydı / ticket no (isteğe bağlı)",
+      "referencePlaceholder": "ör. CHG-2026-0412",
+      "invalid": "Girdiğiniz bilgiler eksik veya geçersiz:",
+      "paramErrors": {
+        "unknown_parameter": "bilinmeyen alan",
+        "required": "zorunlu",
+        "invalid_type": "geçersiz değer",
+        "invalid_option": "geçersiz seçenek"
+      },
+      "notFound": "İşlem bulunamadı veya yayından kaldırılmış."
+    },
+    "history": {
+      "title": "Kontrol geçmişi",
+      "subtitle": "{org} kurumunun kayıtlı kontrolleri.",
+      "search": "Ara",
+      "searchPlaceholder": "İşlem, ticket no veya kişi",
+      "status": "Durum",
+      "overall": "Sonuç",
+      "device": "Cihaz tipi",
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "all": "Tümü",
+      "filter": "Filtrele",
+      "clear": "Temizle",
+      "empty": "Filtreye uyan kontrol yok.",
+      "total": "{count, plural, =0 {kayıt yok} other {# kayıt}}",
+      "cols": {
+        "date": "Tarih",
+        "operation": "İşlem",
+        "reference": "Ticket",
+        "overall": "Sonuç",
+        "status": "Durum",
+        "evidence": "Kanıt",
+        "user": "Kişi"
+      },
+      "newCheck": "Yeni kontrol"
+    },
+    "status": {
+      "planned": "Planlandı",
+      "applied": "Uygulandı",
+      "cancelled": "İptal edildi"
+    },
+    "detail": {
+      "title": "Kontrol kaydı",
+      "saved": "Kontrol kaydedildi.",
+      "by": "{user} · {date}",
+      "appliedAt": "Uygulandı: {date}",
+      "markApplied": "Uygulandı olarak işaretle",
+      "markAppliedConfirm": "Değişikliği uyguladığınızı onaylıyor musunuz? Bu işlem geri alınamaz.",
+      "cancel": "İptal et",
+      "cancelConfirm": "Bu kontrolü iptal etmek istiyor musunuz? Bu işlem geri alınamaz.",
+      "frozen": "Bu sonuç kayıt anındaki yayımlanmış içerikle üretilmiştir; içerik sonradan değişse de bu kayıt değişmez.",
+      "evidence": "Kanıtlar",
+      "noEvidence": "Henüz kanıt eklenmedi.",
+      "addEvidence": "Kanıt ekle",
+      "evidenceType": "Kanıt türü",
+      "typeText": "Not / açıklama",
+      "typeLink": "Bağlantı",
+      "evidenceText": "Açıklama",
+      "evidenceUrl": "Bağlantı adresi (https://…)",
+      "evidenceTextPlaceholder": "ör. Gi1/0/14 portunun show run çıktısı ticket'a eklendi.",
+      "fileLater": "Dosya yükleme sonraki adımda eklenecek.",
+      "audit": "Kayıt geçmişi",
+      "auditActions": {
+        "check_create": "Kontrol kaydedildi",
+        "check_status": "Durum değişti",
+        "evidence_create": "Kanıt eklendi"
+      },
+      "back": "Geçmişe dön"
+    },
+    "errors": {
+      "not_found": "Kayıt bulunamadı.",
+      "invalid_transition": "Bu kaydın durumu artık değiştirilemez.",
+      "validation": "Girdi geçersiz.",
+      "invalid_params": "Parametreler geçersiz.",
+      "operation_not_found": "İşlem yayında değil.",
+      "unknown": "Beklenmeyen bir hata oluştu."
+    },
+    "fieldErrors": {
+      "text": "Açıklama",
+      "url": "Bağlantı",
+      "reference": "Ticket no",
+      "required": "zorunlu",
+      "too_long": "çok uzun",
+      "invalid_url": "geçerli bir http(s) adresi olmalı"
+    },
+    "ok": "Kaydedildi."
   }
 }
