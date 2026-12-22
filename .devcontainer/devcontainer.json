@@ -1,0 +1,26 @@
+{
+  // GitHub Codespaces / Dev Containers: tarayıcıda hiçbir şey kurmadan çalıştırma.
+  // İlk açılışta veritabanı (Docker içinde Postgres + pgvector), bağımlılıklar, migration ve seed
+  // otomatik kurulur; ardından `pnpm dev` başlar ve 3000 portu yönlendirilir (özel/private).
+  "name": "UyumKontrol",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-24-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "hostRequirements": { "cpus": 2, "memory": "8gb" },
+  "containerEnv": { "COREPACK_ENABLE_DOWNLOAD_PROMPT": "0" },
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "UyumKontrol", "onAutoForward": "openBrowser" },
+    "5432": { "label": "Postgres", "onAutoForward": "ignore" }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "pnpm db:up",
+  "postAttachCommand": "pnpm dev",
+  "customizations": {
+    "codespaces": { "openFiles": [".devcontainer/README.md"] },
+    "vscode": {
+      "extensions": ["dbaeumer.vscode-eslint", "esbenp.prettier-vscode", "Prisma.prisma"]
+    }
+  }
+}
