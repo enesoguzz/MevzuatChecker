@@ -9,6 +9,8 @@ const isEmpty = (v: unknown) => v === undefined || v === null || v === "";
 export function validateParams(
   operation: OperationInput,
   raw: RawParams,
+  /** Zorunlu olsa da eksik kalabilen anahtarlar (kısmi değerlendirme). */
+  optionalKeys: ReadonlySet<string> = new Set(),
 ): { ok: true; params: NormalizedParams } | { ok: false; errors: ParamError[] } {
   const errors: ParamError[] = [];
   const out: NormalizedParams = {};
@@ -21,7 +23,9 @@ export function validateParams(
   for (const def of [...operation.parameters].sort((a, b) => (a.key < b.key ? -1 : 1))) {
     const v = raw[def.key];
     if (isEmpty(v)) {
-      if (def.required) errors.push({ key: def.key, code: "required" });
+      if (def.required && !optionalKeys.has(def.key)) {
+        errors.push({ key: def.key, code: "required" });
+      }
       continue;
     }
     const allowed = new Set(def.options.map((o) => o.value));

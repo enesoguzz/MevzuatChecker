@@ -12,3 +12,4 @@ export * from "./admin";
 export * from "./checks";
 export * from "./orgs";
 export * from "./evidence-storage";
+export * from "./scans";

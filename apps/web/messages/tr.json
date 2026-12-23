@@ -376,6 +376,7 @@
     "brand": "UyumKontrol",
     "nav": {
       "newCheck": "Yeni kontrol",
+      "scan": "Config tarama",
       "history": "Kontrol geçmişi",
       "catalog": "Kapsam",
       "admin": "Yönetim"
@@ -549,8 +550,146 @@
       "too_large": "10 MB'tan büyük",
       "file_type": "bu dosya türü kabul edilmiyor",
       "password": "Parola",
-      "min_12": "en az 12 karakter"
+      "min_12": "en az 12 karakter",
+      "config_too_large": "5 MB'tan büyük",
+      "config_empty": "dosya boş",
+      "config_binary": "metin dosyası değil",
+      "config_encrypted_backup": "yedek şifreli, şifresiz yedek alıp yükleyin",
+      "config_unsupported_platform": "bu platform (NX-OS, IOS XR, ASA) henüz desteklenmiyor",
+      "config_unknown_vendor": "üretici tanınamadı, listeden seçin",
+      "config_malformed": "dosya eksik veya bozuk, config'in tamamını yükleyin",
+      "config_nothing_found": "bu üreticiye ait bir ayar bulunamadı"
     },
     "ok": "Kaydedildi."
+  },
+  "Scan": {
+    "vendor": {
+      "cisco_ios": "Cisco IOS / IOS-XE",
+      "fortios": "FortiGate (FortiOS)"
+    },
+    "unnamed": "Adsız cihaz",
+    "back": "Taramalara dön",
+    "download": "Maskeli kopyayı indir",
+    "policyName": "Kural {id}",
+    "list": {
+      "title": "Config taramaları",
+      "subtitle": "{org} kurumunun cihaz config taramaları.",
+      "new": "Config tara",
+      "empty": "Henüz tarama yok. Bir switch veya firewall config dosyası yükleyerek başlayın.",
+      "pending": "Cevap bekliyor",
+      "truncated": "Son {shown} tarama gösteriliyor (toplam {total}).",
+      "cols": {
+        "date": "Tarih",
+        "device": "Cihaz",
+        "file": "Dosya",
+        "reference": "Ticket",
+        "result": "Sonuç",
+        "user": "Kişi"
+      }
+    },
+    "new": {
+      "title": "Config dosyası tara",
+      "subtitle": "Cihazın config dosyasını yükleyin; ayarlar yayımlanmış kurallarla karşılaştırılır.",
+      "file": "Config dosyası (en fazla 5 MB)",
+      "fileHint": "Cisco için show running-config çıktısı, FortiGate için şifrelenmemiş yedek dosyası.",
+      "vendor": "Üretici",
+      "auto": "Dosyadan otomatik tanı",
+      "reference": "Değişiklik kaydı / ticket no (isteğe bağlı)",
+      "privacy": "Dosyanın kendisi saklanmaz. Parola, anahtar, sertifika ve SNMP community değerleri maskelenir ve yalnızca bu maskeli kopya kurum kaydınızda tutulur. IP adresleri ve kullanıcı adları kopyada görünür kalır.",
+      "submit": "Yükle ve devam et"
+    },
+    "questions": {
+      "title": "Config'den anlaşılamayan bilgiler",
+      "none": "Ek bilgi gerekmiyor",
+      "subtitle": "Her ağın ne için kullanıldığını seçin. Boş bıraktıklarınıza bağlı kurallar Belirlenemedi olarak gösterilir.",
+      "vlan": "VLAN {name}",
+      "usedBy": "{count, plural, other {# yerde kullanılıyor}}",
+      "fromConfig": "config'deki role ayarından dolduruldu",
+      "unknown": "Bilmiyorum",
+      "submit": "Taramayı başlat",
+      "readOnly": "Bu tarama henüz tamamlanmadı."
+    },
+    "vlanPurpose": {
+      "user": "Kullanıcı",
+      "server": "Sunucu",
+      "guest": "Misafir",
+      "management": "Yönetim"
+    },
+    "zone": {
+      "internal": "İç ağ (LAN)",
+      "dmz": "DMZ",
+      "wan": "İnternet (WAN)"
+    },
+    "operation": {
+      "SW_PORT_ENABLE": "Switch portları",
+      "SW_MGMT_ACCESS": "Switch yönetim erişimi",
+      "FW_MGMT_ACCESS": "Firewall yönetim erişimi",
+      "FW_POLICY_ADD": "Firewall kuralları",
+      "FW_LOG_CONFIG": "Log yapılandırması"
+    },
+    "reason": {
+      "not_shown": "Config çıktısında yazmıyor, varsayılanı sürüme göre değişir.",
+      "open_mode": "802.1X izleme (open) modunda, kimlik doğrulamadan önce erişim açık.",
+      "incomplete_nac": "802.1X ayarları eksik görünüyor (global dot1x veya port rolü yok).",
+      "unresolved_template": "Ayar, tanımı bu dosyada olmayan bir şablondan geliyor olabilir.",
+      "dynamic_mode": "Port modu dinamik, access veya trunk olabilir.",
+      "local_in_policy": "Tüm yöneticilerde trusted host yok, ancak local-in policy kısıtlıyor olabilir.",
+      "any_interface": "Kural \"any\" arayüzünü kullanıyor, bölge tek değil.",
+      "not_answered": "Ağın kullanım amacı seçilmedi.",
+      "not_in_config": "Bu bilgi config dosyasından okunamıyor."
+    },
+    "skip": {
+      "shutdown": "Kapalı (shutdown) portlar",
+      "routed": "Yönlendirilen (L3) portlar",
+      "channel_member": "Port-channel üyeleri (Port-channel üzerinden değerlendirildi)",
+      "disabled": "Devre dışı",
+      "deny_policy": "Engelleyen (deny) kurallar",
+      "no_management": "Yönetim erişimi kapalı arayüzler"
+    },
+    "result": {
+      "explain": {
+        "compliant": "Bakılan ayarlar yayımlanmış kurallarla uyumlu.",
+        "conditional": "Bazı ayarlar yalnızca aşağıdaki koşullarla kabul edilebilir.",
+        "risky": "Risk taşıyan ayarlar var. Aşağıdaki önlemleri uygulayın.",
+        "non_compliant": "İlgili gerekliliklere uymayan ayarlar var. Önce bunları düzeltin.",
+        "not_evaluated": "Eldeki bilgiyle \"Uygun\" denemiyor. Belirlenemeyen ve değerlendirilmeyen ayarlar aşağıda."
+      },
+      "counts": "{targets, plural, other {# hedef incelendi}} · {problems, plural, =0 {sorun bulunmadı} other {# sorun}} · {unknown, plural, =0 {belirlenemeyen yok} other {# hedefte belirlenemeyen ayar}}",
+      "problems": "Bulgular",
+      "noProblems": "Kurallara aykırı bir ayar bulunmadı.",
+      "targets": "{count, plural, other {Etkilenen # yer}}",
+      "defaults": "Config'de yazmıyor, üreticinin varsayılanı kullanıldı",
+      "undetermined": "Belirlenemedi",
+      "undeterminedHint": "Bu ayarlar dosyadan kesin okunamadı. Cihazda kontrol edin.",
+      "pendingControls": "Karar verilemeyen kontroller",
+      "compliant": "Uygun bulunanlar ({count})",
+      "outOfScope": "Değerlendirilmeyenler",
+      "outOfScopeHint": "Bu tarama config'in tamamını denetlemez. Aşağıdakiler sonuca dahil değildir.",
+      "unpublished": "{count, plural, other {# hedef var, ancak bu işlem için içerik yayımlanmamış}}",
+      "unmatched": "Eşleşen kural yok",
+      "ignored": "Okunup değerlendirilmeyen config bölümleri ({count})",
+      "parser": "Okuyucu sürümü"
+    },
+    "report": {
+      "download": "PDF raporu indir",
+      "title": "Config Tarama Raporu",
+      "org": "Kurum",
+      "device": "Cihaz",
+      "file": "Dosya",
+      "scannedBy": "Taramayı yapan",
+      "evaluatedAt": "Tarama tarihi",
+      "reference": "Ticket",
+      "regulations": "Tabi olunan mevzuat",
+      "problemList": "Eksiklerin özeti",
+      "control": "Kontrol",
+      "places": "Yer",
+      "result": "Sonuç",
+      "problems": "Eksikler ve yapılması gerekenler",
+      "linesLimited": "İlk {shown} yerin config satırları gösteriliyor. Diğerleri: {names}",
+      "undetermined": "Cihazda elle kontrol edilecekler",
+      "compliant": "Uygun bulunanlar",
+      "maskNote": "Parola, anahtar ve benzeri gizli değerler maskelenmiştir. Rapor IP adresleri ve kullanıcı adları içerebilir, buna göre paylaşın.",
+      "page": "Sayfa {page} / {total}"
+    }
   }
 }

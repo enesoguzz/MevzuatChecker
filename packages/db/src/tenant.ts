@@ -16,6 +16,7 @@ import type { PrismaClient } from "./generated/prisma/client";
 export const TENANT_MODELS = [
   "ComplianceCheck",
   "Evidence",
+  "ConfigScan",
   "Membership",
   "OrgProfile",
   "AuditLog",

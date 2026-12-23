@@ -184,3 +184,30 @@ not_contains, contains_any, contains_all, contains_none, gt, gte, lt, lte, exist
   (`<orgId>/<checkId>/<uuid>`). İndirme `/api/kanit/[id]`: kurum üyeliği, `attachment`, `nosniff`, sandbox CSP.
 - Depo arayüzü `EvidenceStorage`; şimdilik lokal disk (`EVIDENCE_DIR`). Vercel'in dosya sistemi kalıcı olmadığından
   yayına alırken S3 uyumlu (ya da Vercel Blob) uygulaması eklenecek. Server Action gövde sınırı 11 MB.
+
+## 2026-12-23 — Config taraması (Cisco IOS, FortiGate)
+
+- **Saklama (alan uzmanı kararı):** yalnızca parola, anahtar, sertifika ve SNMP community değerleri maskelenmiş kopya
+  saklanır; IP adresleri ve kullanıcı adları görünür kalır. Orijinal yalnızca istek süresince bellektedir.
+- **Özet maskeli kopyanın:** orijinalin SHA-256'sı tutulmaz; maskeli kopyayla birlikte kısa parolaların deneme
+  yoluyla bulunmasına yardım ederdi. (Planda dosya özeti yazıyordu; bu nedenle değiştirildi.)
+- **Maskeleme kalıp tabanlıdır:** şüphede maskeler, ancak bilinmeyen bir alandaki ya da serbest metindeki her gizli
+  değeri yakalayacağı garanti edilemez. Kullanıcı maskeli kopyayı indirip denetleyebilir.
+- **Karar mevcut motorda:** okuyucu yalnızca ayarları işlem parametrelerine çevirir. Motora kısmi bilgi desteği
+  eklendi (`partial`, `ENGINE_VERSION` 1.2.0, üç değerli mantık): bilinmeyen parametreye bağlı kural `undetermined`
+  olur ve daha kötü sonuç ihtimali varken genel durum "Uygun" denmez. Tam girdili sonuçlar değişmedi.
+- **Varsayılanlar:** yalnızca belgelenmiş ve sürümden bağımsız olanlar kullanılır (trunk'ta tüm VLAN'lar, port
+  security ve port-control kapalı, access VLAN 1, FortiOS `logtraffic utm`). VTY `transport input` ve `ip http server`
+  varsayılanı sürüme bağlı olduğundan belirsiz sayılır.
+- **802.1X:** `authentication open` ya da `access-session closed` olmayan port kimlik doğrulamadan önce erişim verir;
+  "etkin" değil "belirlenemedi" sayılır. Trusted host yalnızca tüm yöneticilerde varsa kısıt kabul edilir.
+- **Trunk portta VLAN amacı sorulmaz** (`notApplicable`); port-channel üyeleri Port-channel üzerinden değerlendirilir.
+- **Eksik dosya reddedilir** (kapanmayan blok/tırnak/banner): kısmi sonuç yanıltıcı olur. NX-OS, IOS XR ve ASA
+  şimdilik desteklenmez. Dosya sınırı 5 MB.
+
+## 2026-12-23 — Tarama raporu (PDF)
+
+- Alan uzmanı kararı: rapor PDF olarak iner. Sunucuda `@react-pdf/renderer` ile üretilir (tarayıcı gerektirmez, Vercel'de
+  çalışır); Türkçe karakterler için DejaVu fontu `dejavu-fonts-ttf` paketinden okunur.
+- Rapor kaydedilmez, her indirmede kayıtlı `StoredScanResult`'tan üretilir; yeniden değerlendirme yapmaz. Ekranla aynı
+  gruplamayı (`components/scan/summary.ts`) kullanır. Bulgu başına ilk 20 yerin config satırları, kalanların adı yazılır.

@@ -1,11 +1,18 @@
 import { OUTCOME_SEVERITY, type OverallStatus } from "@uyumkontrol/shared";
-import { evaluateCondition } from "./evaluate-condition";
-import type { EngineInput, EngineOutput, ExcludedFinding, Finding, RuleSnapshot } from "./types";
+import { evaluateConditionTri } from "./evaluate-condition";
+import type {
+  EngineInput,
+  EngineOutput,
+  ExcludedFinding,
+  Finding,
+  RuleSnapshot,
+  UndeterminedRule,
+} from "./types";
 import { validateParams } from "./validate-params";
 import { worstOutcome } from "./worst-outcome";
 
 /** Çıktı biçimi ya da değerlendirme anlamı değişince artırılır; kontrol kayıtlarında saklanır. */
-export const ENGINE_VERSION = "1.1.0";
+export const ENGINE_VERSION = "1.2.0";
 
 const byString = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
@@ -27,6 +34,8 @@ export function compareFindings(a: Finding, b: Finding): number {
  * 2. İşleme ait her kuralın koşulu değerlendirilir; sağlanan her kural bir bulgu olur.
  * 3. Bulgudaki maddeler kurumun tabi olduğu mevzuatlarla sınırlanır; maddesi kalmayan bulgu düşer.
  * 4. Genel durum = en kötü bulgu; bulgu yoksa `not_evaluated` ("Değerlendirilemedi").
+ * 5. Kısmi değerlendirmede (`partial`) bilinmeyen parametreye bağlı kurallar `undetermined` listesine
+ *    girer. Bunlardan biri daha kötü sonuç verebilecekse genel durum "Uygun" olmaz.
  */
 export function evaluate(input: EngineInput): EngineOutput {
   const { operation, orgProfile } = input;
@@ -45,17 +54,26 @@ export function evaluate(input: EngineInput): EngineOutput {
     keys.add(r.ruleKey);
   }
 
-  const validated = validateParams(operation, input.params);
+  const validated = validateParams(
+    operation,
+    input.params,
+    new Set([
+      ...Object.keys(input.partial?.uncertain ?? {}),
+      ...(input.partial?.notApplicable ?? []),
+    ]),
+  );
   if (!validated.ok) return { ok: false, error: "invalid_params", paramErrors: validated.errors };
   const params = validated.params;
 
   const applicable = new Set(orgProfile.regulations);
-  const ctx = { params, org: orgProfile };
+  const ctx = { params, org: orgProfile, uncertain: input.partial?.uncertain };
   const findings: Finding[] = [];
   const excluded: ExcludedFinding[] = [];
+  const undetermined: UndeterminedRule[] = [];
 
   for (const rule of [...rules].sort((a, b) => byString(a.ruleKey, b.ruleKey))) {
-    if (!evaluateCondition(rule.conditions, ctx)) continue;
+    const matched = evaluateConditionTri(rule.conditions, ctx);
+    if (matched === false) continue;
     const articles = rule.articles
       .filter((a) => applicable.has(a.regulationCode))
       .sort(
@@ -64,6 +82,18 @@ export function evaluate(input: EngineInput): EngineOutput {
           a.sortOrder - b.sortOrder ||
           byString(a.number, b.number),
       );
+    if (matched === null) {
+      if (articles.length > 0) {
+        undetermined.push({
+          ruleId: rule.id,
+          ruleKey: rule.ruleKey,
+          ruleVersion: rule.version,
+          outcome: rule.outcome,
+          control: { ...rule.control },
+        });
+      }
+      continue;
+    }
     if (articles.length === 0) {
       excluded.push({
         ruleKey: rule.ruleKey,
@@ -76,8 +106,12 @@ export function evaluate(input: EngineInput): EngineOutput {
   }
 
   findings.sort(compareFindings);
+  const worst = worstOutcome(findings.map((f) => f.outcome));
   const overallStatus: OverallStatus =
-    worstOutcome(findings.map((f) => f.outcome)) ?? "not_evaluated";
+    worst === undefined ||
+    (worst === "compliant" && undetermined.some((u) => u.outcome !== "compliant"))
+      ? "not_evaluated"
+      : worst;
 
   return {
     ok: true,
@@ -88,6 +122,7 @@ export function evaluate(input: EngineInput): EngineOutput {
       overallStatus,
       findings,
       excluded,
+      ...(input.partial && { undetermined }),
       ruleVersions: rules
         .map((r) => ({ id: r.id, ruleKey: r.ruleKey, version: r.version }))
         .sort((a, b) => byString(a.ruleKey, b.ruleKey)),

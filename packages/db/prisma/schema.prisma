@@ -303,6 +303,7 @@ model Organization {
   memberships Membership[]
   checks      ComplianceCheck[]
   evidence    Evidence[]
+  scans       ConfigScan[]
   auditLogs   AuditLog[]
 
   @@map("organization")
@@ -408,6 +409,45 @@ model Evidence {
   @@map("evidence")
 }
 
+enum ConfigScanStatus {
+  /// Yüklendi; config'den anlaşılamayan bilgiler (VLAN amacı, arayüz bölgesi) bekleniyor.
+  pending
+  completed
+}
+
+/// Config taraması. Yüklenen orijinal dosya hiçbir yerde saklanmaz; yalnızca gizli değerleri
+/// maskelenmiş kopya tutulur (ürün kararı 2026-12-23).
+model ConfigScan {
+  id            String           @id @default(cuid())
+  orgId         String
+  userId        String
+  vendor        String
+  fileName      String
+  hostname      String?
+  osVersion     String?
+  /// Değişiklik kaydı / ticket numarası.
+  reference     String?
+  maskedConfig  String
+  /// Maskeli kopyanın SHA-256 özeti. Orijinalinki tutulmaz: maskeli kopyayla birlikte kısa parolaların
+  /// deneme yoluyla bulunmasına yardım ederdi.
+  maskedSha256  String
+  status        ConfigScanStatus @default(pending)
+  /// Kullanıcının cevapları: { "vlan:10": "user", "if:wan1": "wan" }.
+  answers       Json             @default("{}")
+  /// Sonucun değişmez anlık görüntüsü (tamamlanınca yazılır).
+  result        Json?
+  overallStatus OverallStatus?
+  completedAt   DateTime?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  org  Organization @relation(fields: [orgId], references: [id], onDelete: Restrict)
+  user User         @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([orgId, createdAt])
+  @@map("config_scan")
+}
+
 /// Tüm kritik aksiyonlar. Append-only: UPDATE/DELETE veritabanı trigger'ı ile engellenir.
 /// orgId boş ise platform seviyesi (ör. içerik yönetimi) kaydıdır.
 model AuditLog {
@@ -451,6 +491,7 @@ model User {
   accounts    Account[]
   memberships Membership[]
   checks      ComplianceCheck[]
+  scans       ConfigScan[]
 
   @@map("user")
 }

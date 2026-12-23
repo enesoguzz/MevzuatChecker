@@ -56,11 +56,23 @@ export interface RuleSnapshot {
   articles: ArticleRef[];
 }
 
+export interface PartialInput {
+  /**
+   * Değeri kesin bilinmeyen parametreler. `true`: hiçbir şey bilinmiyor. Liste (yalnızca multi_enum):
+   * `params`'taki değerler kesin var, listedekiler var olabilir, diğerleri kesin yok.
+   */
+  uncertain: Record<string, true | string[]>;
+  /** Bu hedef için anlamsız parametreler (ör. trunk portta kullanıcı VLAN'ı): zorunlu olsa da beklenmez. */
+  notApplicable: string[];
+}
+
 export interface EngineInput {
   orgProfile: OrgProfileInput;
   operation: OperationInput;
   params: RawParams;
   rules: RuleSnapshot[];
+  /** Kısmi bilgiyle değerlendirme (config taraması). Verilmezse tüm zorunlu parametreler beklenir. */
+  partial?: PartialInput;
   /** İçeriğin en son yayımlanma zamanı (ISO); sonuç ekranında gösterilir. Motor saat okumaz. */
   contentUpdatedAt?: string | null;
 }
@@ -91,6 +103,15 @@ export interface ExcludedFinding {
   reason: "no_applicable_articles";
 }
 
+/** Koşulu eksik bilgi yüzünden ne doğru ne yanlış sayılabilen kural. */
+export interface UndeterminedRule {
+  ruleId: string;
+  ruleKey: string;
+  ruleVersion: number;
+  outcome: Outcome;
+  control: ControlRef;
+}
+
 export interface EngineResult {
   engineVersion: string;
   operation: { id: string; code: string };
@@ -99,6 +120,8 @@ export interface EngineResult {
   findings: Finding[];
   /** Koşulu sağlanmasına rağmen kurumun mevzuatında maddesi olmadığı için düşen kurallar. */
   excluded: ExcludedFinding[];
+  /** Yalnızca kısmi değerlendirmede bulunur. */
+  undetermined?: UndeterminedRule[];
   /** Değerlendirilen tüm kural sürümleri (eşleşen ya da eşleşmeyen) — izlenebilirlik için. */
   ruleVersions: RuleVersionRef[];
   contentUpdatedAt: string | null;

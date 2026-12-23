@@ -148,3 +148,18 @@ ilgilendiğini ve olumlu/olumsuz değerlendirmeyi görsün" isteğiyle başlatı
 Açık:
 
 - [ ] Canlı ortam için kanıt dosyalarının bulut deposu (Vercel'e yayında; arayüz hazır)
+
+## Config taraması — Cisco IOS/IOS-XE ve FortiGate (2026-12-23)
+
+- [x] `packages/config-parser`: iki üretici için okuyucu ve gizli değer maskeleme
+- [x] Motor: kısmi bilgiyle değerlendirme ("Belirlenemedi")
+- [x] `ConfigScan` tablosu (kurum kapsamlı, yalnızca maskeli kopya), denetim kaydı
+- [x] Ekranlar: tarama listesi, yükleme, VLAN/arayüz soruları, satır ve madde bağlantılı sonuç, maskeli kopya indirme
+- [x] PDF rapor: özet, eksikler ve yapılması gerekenler, elle kontrol edilecekler, değerlendirilmeyenler
+- [x] Kabul: bulgular doğru satıra bağlanıyor; aynı dosya + cevap aynı sonucu veriyor; gizli değerler kayıtta ve
+      ekranda yok; başka kurum taramayı göremiyor (195 birim/entegrasyon, 9 e2e test)
+
+Açık:
+
+- [ ] Zayıf SNMP community, NTP, parola saklama biçimi ve varsayılan yönetici hesabı için kurallar (alan uzmanı)
+- [ ] Gerçek cihaz config'leriyle deneme (repoya girmeden)

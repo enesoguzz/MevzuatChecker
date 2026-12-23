@@ -1,8 +1,10 @@
 import path from "node:path";
 import { config } from "dotenv";
+import { CISCO_SAMPLE, FORTIOS_SAMPLE } from "@uyumkontrol/config-parser/samples";
 import { createPrismaClient, tenantDb } from "@uyumkontrol/db";
 import { ensureCredentialUser, ensurePlatformAdmin } from "../admin";
 import { addEvidence, saveCheck, setCheckStatus } from "../checks";
+import { completeScan, createScan } from "../scans";
 import { applyImport } from "../import";
 import type { ContentEntity, Db } from "../types";
 import { bulkTransitionArticles, transitionStatus } from "../workflow";
@@ -158,6 +160,29 @@ async function main() {
       if (!saved.ok) throw new Error(`Örnek kontrol kaydedilemedi: ${s.op} ${saved.error}`);
       for (const e of s.evidence) await addEvidence(t, { userId: engineer.id }, saved.id, e);
       if (s.applied) await setCheckStatus(t, { userId: engineer.id }, saved.id, "applied");
+    }
+
+    // Örnek config taramaları (uydurma cihazlar).
+    for (const [fileName, text, reference, answers] of [
+      [
+        "sw-kat1-running-config.txt",
+        CISCO_SAMPLE,
+        "CHG-2026-0431",
+        { "vlan:10": "user", "vlan:99": "management" },
+      ],
+      [
+        "fw-merkez.conf",
+        FORTIOS_SAMPLE,
+        "CHG-2026-0432",
+        { "if:wan1": "wan", "if:internal": "internal", "if:dmz": "dmz" },
+      ],
+    ] as const) {
+      const scan = await createScan(
+        t,
+        { userId: engineer.id },
+        { fileName, reference, data: new TextEncoder().encode(text) },
+      );
+      await completeScan(db, t, { userId: engineer.id }, scan.id, answers);
     }
     console.log(`Demo kurumu: ${org.name} · kullanıcı: ${userEmail}`);
   } finally {

@@ -11,6 +11,8 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@react-pdf/renderer": "4.9.2",
+    "@uyumkontrol/config-parser": "workspace:*",
     "@uyumkontrol/content": "workspace:*",
     "@uyumkontrol/db": "workspace:*",
     "@uyumkontrol/rules-engine": "workspace:*",
@@ -18,6 +20,7 @@
     "better-auth": "1.7.30",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
+    "dejavu-fonts-ttf": "2.37.3",
     "lucide-react": "1.91.0",
     "next": "16.5.1",
     "next-intl": "4.17.3",

@@ -12,6 +12,7 @@
     "seed:demo": "tsx src/seed/demo-run.ts"
   },
   "dependencies": {
+    "@uyumkontrol/config-parser": "workspace:*",
     "@uyumkontrol/db": "workspace:*",
     "@uyumkontrol/rules-engine": "workspace:*",
     "@uyumkontrol/shared": "workspace:*",

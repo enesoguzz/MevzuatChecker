@@ -24,10 +24,15 @@ const nextConfig: NextConfig = {
   output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   transpilePackages: [
     "@uyumkontrol/shared",
+    "@uyumkontrol/config-parser",
     "@uyumkontrol/rules-engine",
     "@uyumkontrol/db",
     "@uyumkontrol/content",
   ],
+  // PDF raporunun Türkçe karakterli fontları çalışma anında diskten okunur; dağıtım paketine girmeli.
+  outputFileTracingIncludes: {
+    "/api/tarama/[id]/rapor": ["./node_modules/dejavu-fonts-ttf/ttf/DejaVuSans{,-Bold,Mono}.ttf"],
+  },
   poweredByHeader: false,
   ...(proxiedPublicUrl && { allowedDevOrigins: [proxiedPublicUrl.hostname] }),
   experimental: {

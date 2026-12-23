@@ -376,6 +376,7 @@
     "brand": "UyumKontrol",
     "nav": {
       "newCheck": "New check",
+      "scan": "Config scan",
       "history": "Check history",
       "catalog": "Scope",
       "admin": "Admin"
@@ -549,8 +550,146 @@
       "too_large": "larger than 10 MB",
       "file_type": "file type not allowed",
       "password": "Password",
-      "min_12": "at least 12 characters"
+      "min_12": "at least 12 characters",
+      "config_too_large": "larger than 5 MB",
+      "config_empty": "the file is empty",
+      "config_binary": "not a text file",
+      "config_encrypted_backup": "the backup is encrypted, upload an unencrypted one",
+      "config_unsupported_platform": "this platform (NX-OS, IOS XR, ASA) is not supported yet",
+      "config_unknown_vendor": "vendor not recognized, choose it from the list",
+      "config_malformed": "the file is incomplete or damaged, upload the whole config",
+      "config_nothing_found": "no settings of this vendor were found"
     },
     "ok": "Saved."
+  },
+  "Scan": {
+    "vendor": {
+      "cisco_ios": "Cisco IOS / IOS-XE",
+      "fortios": "FortiGate (FortiOS)"
+    },
+    "unnamed": "Unnamed device",
+    "back": "Back to scans",
+    "download": "Download masked copy",
+    "policyName": "Policy {id}",
+    "list": {
+      "title": "Config scans",
+      "subtitle": "Device config scans of {org}.",
+      "new": "Scan a config",
+      "empty": "No scans yet. Start by uploading a switch or firewall config.",
+      "pending": "Waiting for answers",
+      "truncated": "Showing the latest {shown} of {total} scans.",
+      "cols": {
+        "date": "Date",
+        "device": "Device",
+        "file": "File",
+        "reference": "Ticket",
+        "result": "Result",
+        "user": "User"
+      }
+    },
+    "new": {
+      "title": "Scan a config file",
+      "subtitle": "Upload the device config; its settings are compared with the published rules.",
+      "file": "Config file (max 5 MB)",
+      "fileHint": "For Cisco the show running-config output, for FortiGate an unencrypted backup file.",
+      "vendor": "Vendor",
+      "auto": "Detect from the file",
+      "reference": "Change record / ticket no (optional)",
+      "privacy": "The original file is not stored. Passwords, keys, certificates and SNMP communities are masked and only this masked copy is kept in your organization's records. IP addresses and user names stay visible in the copy.",
+      "submit": "Upload and continue"
+    },
+    "questions": {
+      "title": "Details the config does not tell",
+      "none": "No further details needed",
+      "subtitle": "Choose what each network is used for. Rules that depend on what you leave empty are shown as undetermined.",
+      "vlan": "VLAN {name}",
+      "usedBy": "{count, plural, one {used in # place} other {used in # places}}",
+      "fromConfig": "filled from the role setting in the config",
+      "unknown": "I don't know",
+      "submit": "Run the scan",
+      "readOnly": "This scan is not completed yet."
+    },
+    "vlanPurpose": {
+      "user": "User",
+      "server": "Server",
+      "guest": "Guest",
+      "management": "Management"
+    },
+    "zone": {
+      "internal": "Internal (LAN)",
+      "dmz": "DMZ",
+      "wan": "Internet (WAN)"
+    },
+    "operation": {
+      "SW_PORT_ENABLE": "Switch ports",
+      "SW_MGMT_ACCESS": "Switch management access",
+      "FW_MGMT_ACCESS": "Firewall management access",
+      "FW_POLICY_ADD": "Firewall policies",
+      "FW_LOG_CONFIG": "Log configuration"
+    },
+    "reason": {
+      "not_shown": "Not in the config output; the default depends on the version.",
+      "open_mode": "802.1X is in open (monitor) mode: access is allowed before authentication.",
+      "incomplete_nac": "The 802.1X setup looks incomplete (global dot1x or port role missing).",
+      "unresolved_template": "The setting may come from a template that is not defined in this file.",
+      "dynamic_mode": "The port mode is dynamic; it can become access or trunk.",
+      "local_in_policy": "Not every admin has trusted hosts, but a local-in policy may restrict access.",
+      "any_interface": "The policy uses the \"any\" interface, so there is no single zone.",
+      "not_answered": "The purpose of the network was not selected.",
+      "not_in_config": "This cannot be read from the config file."
+    },
+    "skip": {
+      "shutdown": "Shut down ports",
+      "routed": "Routed (L3) ports",
+      "channel_member": "Port-channel members (evaluated through the Port-channel)",
+      "disabled": "Disabled",
+      "deny_policy": "Deny policies",
+      "no_management": "Interfaces without management access"
+    },
+    "result": {
+      "explain": {
+        "compliant": "The evaluated settings comply with the published rules.",
+        "conditional": "Some settings are acceptable only under the conditions below.",
+        "risky": "Some settings are risky. Apply the measures below.",
+        "non_compliant": "Some settings do not meet the requirements. Fix these first.",
+        "not_evaluated": "The result cannot be called compliant with the available information. See the undetermined and unevaluated settings below."
+      },
+      "counts": "{targets, plural, one {# target checked} other {# targets checked}} · {problems, plural, =0 {no problems} one {# problem} other {# problems}} · {unknown, plural, =0 {nothing undetermined} one {# target with undetermined settings} other {# targets with undetermined settings}}",
+      "problems": "Findings",
+      "noProblems": "No setting violates the rules.",
+      "targets": "{count, plural, one {# affected place} other {# affected places}}",
+      "defaults": "Not in the config, vendor default used",
+      "undetermined": "Undetermined",
+      "undeterminedHint": "These settings could not be read with certainty. Check them on the device.",
+      "pendingControls": "Controls without a decision",
+      "compliant": "Compliant ({count})",
+      "outOfScope": "Not evaluated",
+      "outOfScopeHint": "This scan does not audit the whole config. The items below are not part of the result.",
+      "unpublished": "{count, plural, one {# target found, but no content is published for it} other {# targets found, but no content is published for them}}",
+      "unmatched": "No matching rule",
+      "ignored": "Config sections read but not evaluated ({count})",
+      "parser": "Parser version"
+    },
+    "report": {
+      "download": "Download PDF report",
+      "title": "Config Scan Report",
+      "org": "Organization",
+      "device": "Device",
+      "file": "File",
+      "scannedBy": "Scanned by",
+      "evaluatedAt": "Scan date",
+      "reference": "Ticket",
+      "regulations": "Applicable regulations",
+      "problemList": "Summary of gaps",
+      "control": "Control",
+      "places": "Places",
+      "result": "Result",
+      "problems": "Gaps and required actions",
+      "linesLimited": "Config lines are shown for the first {shown} places. Others: {names}",
+      "undetermined": "To be checked on the device",
+      "compliant": "Compliant",
+      "maskNote": "Passwords, keys and similar secrets are masked. The report may contain IP addresses and user names, share it accordingly.",
+      "page": "Page {page} / {total}"
+    }
   }
 }
