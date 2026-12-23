@@ -211,3 +211,16 @@ not_contains, contains_any, contains_all, contains_none, gt, gte, lt, lte, exist
   çalışır); Türkçe karakterler için DejaVu fontu `dejavu-fonts-ttf` paketinden okunur.
 - Rapor kaydedilmez, her indirmede kayıtlı `StoredScanResult`'tan üretilir; yeniden değerlendirme yapmaz. Ekranla aynı
   gruplamayı (`components/scan/summary.ts`) kullanır. Bulgu başına ilk 20 yerin config satırları, kalanların adı yazılır.
+
+## 2026-12-23 — Son kullanıcı arayüzünün sadeleştirilmesi
+
+- Alan uzmanı isteği: arayüz karmaşık, kolay bir arayüze geçilsin. Kapsam son kullanıcı ekranlarıdır; admin panelinin
+  akışı değişmedi (yalnızca ortak buton rengi mavi oldu).
+- Cihaz ve işlem seçimi tek ekranda; dört adımlı ilerleme çubuğu kaldırıldı. Kuralı olmayan işlem listenin sonunda ve
+  "Kuralları henüz hazır değil" notuyla görünür, çünkü sonucu her zaman "Değerlendirilemedi" olur.
+- Sonuç ekranı: karar → Yapın / Yapmayın / Kanıt → kaydet → dayanak maddeler. Kontrol bazında bulgular, cevaplar ve sürüm
+  bilgileri "Teknik ayrıntılar" altında kapalı gelir; hiçbir izlenebilirlik bilgisi çıkarılmadı.
+- Tarama sonucu: bulgular açılır satırlar, en kötüsü açık gelir. Belirlenemeyen ve sonuca dahil olmayan ayarların başlığı
+  her zaman görünür; bulgu yoksa belirlenemeyenler açık gelir ("sorun yok" izlenimi vermemek için).
+- Yükleme formu ile önceki taramalar tek sayfada. Eski adresler (`/kontrol/[cihaz]`, `/taramalar/yeni`) yönlendirilir.
+- Karar mantığı, kayıt biçimi ve veritabanı değişmedi.

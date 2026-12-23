@@ -114,7 +114,6 @@ test("engineer uploads a Cisco config and sees findings with lines and articles"
   await page.getByLabel("Parola").fill(engineer.password);
   await page.getByRole("button", { name: "Giriş yap" }).click();
   await page.getByRole("link", { name: "Config tarama" }).click();
-  await page.getByRole("link", { name: "Config tara", exact: true }).click();
 
   const form = page.getByTestId("scan-upload");
   const upload = async (name: string, text: string) => {
@@ -130,7 +129,7 @@ test("engineer uploads a Cisco config and sees findings with lines and articles"
   await expect(page.getByRole("heading", { name: "SW-KAT1" })).toBeVisible();
   const questions = page.getByTestId("scan-questions");
   await questions.getByLabel(/VLAN 10/).selectOption("user");
-  await questions.getByRole("button", { name: "Taramayı başlat" }).click();
+  await questions.getByRole("button", { name: "Sonucu göster" }).click();
 
   await expect(page.getByTestId("scan-status")).toHaveText("Uygun Değil");
   const finding = page.getByTestId("scan-finding").first();

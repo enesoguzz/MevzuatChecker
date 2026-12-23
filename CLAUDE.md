@@ -117,7 +117,10 @@ Sonraki fazlarda: `packages/llm`, `packages/billing`.
 
 ## Kontrol sihirbazı (Faz 3)
 
+- Başlangıç ekranı `/kontrol` tüm işlemleri cihaz başlıkları altında listeler (ayrı cihaz adımı yok).
 - Sihirbaz `/kontrol/[cihaz]/[islem]/sonuc?p_…` GET ile; kayıt `saveCheckAction` sonucu sunucuda yeniden hesaplar.
+- Son kullanıcı ekranları sade kalır: önce karar ve Yapın / Yapmayın / Kanıt, sonra maddeler; kural sürümü, motor
+  sürümü gibi izlenebilirlik bilgisi silinmez, kapalı `Disclosure` bölümünde durur. Ortak parçalar: `Verdict`, `Disclosure`.
 - Kontrol servisleri `packages/content/src/checks.ts` (yalnızca `TenantDb`); kayıt değişmez anlık görüntüdür.
 - Kanıt dosyaları `EvidenceStorage` (lokal: `EVIDENCE_DIR`, varsayılan `apps/web/.data/evidence`); indirme
   `/api/kanit/[id]` (kurum üyeliği). Kurum/kullanıcı açma: `/admin/kurumlar` (`packages/content/src/orgs.ts`).
@@ -126,7 +129,7 @@ Sonraki fazlarda: `packages/llm`, `packages/billing`.
 
 ## Config taraması
 
-- Akış: `/taramalar/yeni` yükleme → `/taramalar/[id]` sorular (VLAN amacı, arayüz bölgesi) → sonuç. Servis:
+- Akış: `/taramalar` yükleme + önceki taramalar → `/taramalar/[id]` sorular (VLAN amacı, arayüz bölgesi) → sonuç. Servis:
   `packages/content/src/scans.ts` (`createScan`, `completeScan`; yalnızca `TenantDb`).
 - **Orijinal dosya hiçbir yere yazılmaz** (DB, disk, log, hata mesajı). Yalnızca maskeli kopya saklanır ve tarama
   maskeli metin üzerinde yapılır. Yeni gizli alan görülürse `mask.ts` + örnek config'e "GIZLI" değeri eklenir.

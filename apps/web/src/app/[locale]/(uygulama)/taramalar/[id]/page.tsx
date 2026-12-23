@@ -1,9 +1,9 @@
 import { INTERFACE_ZONES, VLAN_PURPOSES, type ConfigQuestion } from "@uyumkontrol/config-parser";
 import { getScan, scanQuestions } from "@uyumkontrol/content";
-import { ArrowLeft, Download } from "lucide-react";
+import { Download } from "lucide-react";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BackLink } from "@/components/check/back-link";
 import { CheckActionForm } from "@/components/check/check-action-form";
 import { ScanResultView } from "@/components/scan/scan-result";
 import { canWriteChecks, getMemberContext } from "@/server/org";
@@ -23,43 +23,22 @@ export default async function ScanPage({ params }: { params: Promise<{ id: strin
   const format = await getFormatter();
 
   return (
-    <>
-      <Link
-        href="/taramalar"
-        className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground hover:underline"
-      >
-        <ArrowLeft className="size-4" aria-hidden />
-        {t("back")}
-      </Link>
-      <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h1 className="text-2xl font-bold tracking-tight break-all">
-            {scan.hostname ?? t("unnamed")}
-            {scan.reference && (
-              <span className="ml-2 font-mono text-base font-normal text-muted-foreground">
-                {scan.reference}
-              </span>
-            )}
-          </h1>
-          <p className="text-sm break-all text-muted-foreground">
-            {t(`vendor.${scan.vendor}` as "vendor.fortios")}
-            {scan.osVersion && ` ${scan.osVersion}`} · {scan.fileName}
-          </p>
-          <p className="text-sm text-muted-foreground">
-            {scan.user.name} ·{" "}
-            {format.dateTime(scan.createdAt, { dateStyle: "medium", timeStyle: "short" })}
-          </p>
-        </div>
-        <a
-          href={`/api/tarama/${scan.id}`}
-          className="inline-flex items-center gap-1.5 rounded-md border bg-white px-3 py-1.5 text-sm font-medium hover:bg-accent"
-          title={`SHA-256 ${scan.maskedSha256}`}
-          data-testid="masked-download"
-        >
-          <Download className="size-4" aria-hidden />
-          {t("download")}
-        </a>
-      </div>
+    <div className="mx-auto max-w-3xl">
+      <BackLink href="/taramalar">{t("back")}</BackLink>
+      <h1 className="text-3xl font-bold tracking-tight break-all">
+        {scan.hostname ?? t("unnamed")}
+      </h1>
+      <p className="mt-1 mb-5 text-sm break-words text-muted-foreground">
+        {[
+          `${t(`vendor.${scan.vendor}` as "vendor.fortios")}${scan.osVersion ? ` ${scan.osVersion}` : ""}`,
+          scan.fileName,
+          format.dateTime(scan.createdAt, { dateStyle: "medium", timeStyle: "short" }),
+          scan.user.name,
+          scan.reference,
+        ]
+          .filter(Boolean)
+          .join(" · ")}
+      </p>
       {scan.stored ? (
         <ScanResultView
           stored={scan.stored}
@@ -69,42 +48,52 @@ export default async function ScanPage({ params }: { params: Promise<{ id: strin
       ) : canWriteChecks(ctx.role) ? (
         <Questions scanId={scan.id} questions={scanQuestions(scan)} />
       ) : (
-        <p className="rounded-xl border bg-white p-6 text-sm">{t("questions.readOnly")}</p>
+        <p className="rounded-2xl border bg-white p-6">{t("questions.readOnly")}</p>
       )}
-    </>
+      <a
+        href={`/api/tarama/${scan.id}`}
+        className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground hover:underline"
+        title={`SHA-256 ${scan.maskedSha256}`}
+        data-testid="masked-download"
+      >
+        <Download className="size-4" aria-hidden />
+        {t("download")}
+      </a>
+    </div>
   );
 }
 
 async function Questions({ scanId, questions }: { scanId: string; questions: ConfigQuestion[] }) {
   const t = await getTranslations("Scan");
   return (
-    <section className="rounded-2xl border bg-white p-5 shadow-sm sm:p-6">
+    <section className="rounded-2xl border bg-white p-4 sm:p-6">
       <h2 className="text-lg font-semibold">
         {questions.length > 0 ? t("questions.title") : t("questions.none")}
       </h2>
       {questions.length > 0 && (
-        <p className="mb-4 text-sm text-muted-foreground">{t("questions.subtitle")}</p>
+        <p className="mt-1 mb-4 text-muted-foreground">{t("questions.subtitle")}</p>
       )}
       <CheckActionForm
         action={completeScanAction}
         submitLabel={t("questions.submit")}
+        size="lg"
         testId="scan-questions"
         className="flex flex-col gap-5"
       >
         <input type="hidden" name="scanId" value={scanId} />
         {questions.length > 0 && (
-          <div className="divide-y rounded-lg border">
+          <div className="divide-y border-y">
             {questions.map((q) => (
               <label
                 key={q.id}
-                className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm"
+                className="flex flex-wrap items-center justify-between gap-3 py-3.5"
               >
                 <span className="min-w-0">
                   <span className="font-medium break-all">
                     {q.kind === "vlan" ? t("questions.vlan", { name: q.name }) : q.name}
                   </span>
                   {q.detail && <span className="text-muted-foreground"> · {q.detail}</span>}
-                  <span className="block text-xs text-muted-foreground">
+                  <span className="block text-sm text-muted-foreground">
                     {t("questions.usedBy", { count: q.usedBy })}
                     {q.suggested && ` · ${t("questions.fromConfig")}`}
                   </span>
@@ -112,7 +101,7 @@ async function Questions({ scanId, questions }: { scanId: string; questions: Con
                 <select
                   name={ANSWER_PREFIX + q.id}
                   defaultValue={q.suggested ?? ""}
-                  className="h-9 rounded-md border bg-white px-2 text-sm"
+                  className="h-11 w-full rounded-lg border bg-white px-3 sm:w-48"
                 >
                   <option value="">{t("questions.unknown")}</option>
                   {q.kind === "vlan"

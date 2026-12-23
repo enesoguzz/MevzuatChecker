@@ -1,5 +1,6 @@
 import type { ParameterDefinition } from "@uyumkontrol/shared";
 import { getTranslations } from "next-intl/server";
+import { cn } from "@/lib/utils";
 import { PARAM_PREFIX } from "@/server/rule-trial";
 
 type Param = Pick<
@@ -8,7 +9,7 @@ type Param = Pick<
 >;
 
 const chip =
-  "cursor-pointer rounded-lg border bg-white px-4 py-2 text-sm font-medium shadow-xs transition select-none hover:border-slate-400 has-[:checked]:border-slate-900 has-[:checked]:bg-slate-900 has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-slate-400";
+  "flex min-h-11 cursor-pointer items-center rounded-xl border bg-white px-5 py-2 font-medium transition select-none hover:border-primary/60 hover:bg-primary/5 has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2";
 
 /** Dinamik parametre alanları (istemci JS'i gerekmez; GET formu). */
 export async function ParamFields({
@@ -20,8 +21,8 @@ export async function ParamFields({
 }) {
   const t = await getTranslations("Check.params");
   return (
-    <div className="flex flex-col divide-y rounded-2xl border bg-white shadow-sm">
-      {parameters.map((p, i) => {
+    <div className="flex flex-col divide-y rounded-2xl border bg-white">
+      {parameters.map((p) => {
         const name = PARAM_PREFIX + p.key;
         const current = values[name] ?? [];
         const options =
@@ -34,15 +35,14 @@ export async function ParamFields({
         return (
           <fieldset key={p.key} className="flex flex-col gap-3 p-5" data-param={p.key}>
             <legend className="sr-only">{p.label}</legend>
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <p className="font-medium">
-                <span className="mr-2 text-muted-foreground">{i + 1}.</span>
-                {p.label}
-              </p>
-              <span className="text-xs text-muted-foreground">
-                {p.required ? t("required") : t("optional")}
-              </span>
-            </div>
+            <p className="text-lg font-semibold">
+              {p.label}
+              {!p.required && (
+                <span className="ml-2 text-sm font-normal text-muted-foreground">
+                  ({t("optional")})
+                </span>
+              )}
+            </p>
             {p.helpText && <p className="-mt-2 text-sm text-muted-foreground">{p.helpText}</p>}
             {p.type === "enum" || p.type === "bool" ? (
               <div className="flex flex-wrap gap-2">
@@ -60,7 +60,12 @@ export async function ParamFields({
                   </label>
                 ))}
                 {!p.required && (
-                  <label className={chip}>
+                  <label
+                    className={cn(
+                      chip,
+                      "text-muted-foreground has-[:checked]:border-slate-300 has-[:checked]:bg-slate-100 has-[:checked]:text-slate-700",
+                    )}
+                  >
                     <input
                       type="radio"
                       name={name}
@@ -94,7 +99,7 @@ export async function ParamFields({
                 step="any"
                 required={p.required}
                 defaultValue={current[0] ?? ""}
-                className="h-10 max-w-xs rounded-md border px-3 text-sm"
+                className="h-11 max-w-xs rounded-xl border px-3"
               />
             )}
           </fieldset>

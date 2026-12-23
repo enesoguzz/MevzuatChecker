@@ -163,3 +163,9 @@ Açık:
 
 - [ ] Zayıf SNMP community, NTP, parola saklama biçimi ve varsayılan yönetici hesabı için kurallar (alan uzmanı)
 - [ ] Gerçek cihaz config'leriyle deneme (repoya girmeden)
+
+## Arayüz sadeleştirme (2026-12-23)
+
+- [x] Tek başlangıç ekranı, kısa sonuç ekranı, tek sayfalı config tarama, sade geçmiş ve kayıt detayı
+- [x] Telefon genişliğinde (390 px) yatay taşma yok
+- [ ] Alan uzmanı onayı ve GitHub Pages önizlemesinin güncellenmesi

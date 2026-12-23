@@ -5,14 +5,10 @@
   },
   "Home": {
     "title": "UyumKontrol",
-    "subtitle": "Before changing a device, see the relevant regulation articles, what to do and not to do, and which evidence to keep.",
-    "comingSoon": "Pick a change and see the relevant articles and a Compliant / Conditional / Risky / Non-compliant result.",
+    "subtitle": "Is your planned device change compliant? Answer a few questions and see right away.",
     "disclaimer": "UyumKontrol is a decision support tool, not legal advice.",
-    "catalogLink": "Operations in scope",
     "adminLink": "Admin panel",
-    "signIn": "Sign in",
-    "cta": "Start a check",
-    "historyLink": "Check history"
+    "cta": "Start"
   },
   "Auth": {
     "signInTitle": "Sign in",
@@ -375,90 +371,58 @@
   "App": {
     "brand": "UyumKontrol",
     "nav": {
-      "newCheck": "New check",
+      "newCheck": "Change check",
       "scan": "Config scan",
-      "history": "Check history",
-      "catalog": "Scope",
+      "history": "History",
       "admin": "Admin"
     },
     "noOrgTitle": "You are not a member of an organization",
     "noOrgBody": "Your account must be added to an organization before you can run checks. Contact your organization admin.",
-    "demoNotice": "Sample content: rules, do / don't / evidence lists and control–article mappings in this environment are samples awaiting expert approval. Article numbers and titles come from the official texts.",
-    "disclaimer": "UyumKontrol is a decision-support tool, not legal advice. Results are produced deterministically from published rules and your organization profile."
+    "demoNotice": "Sample content: rules and article mappings are awaiting expert approval. Do not use for real decisions.",
+    "disclaimer": "UyumKontrol is a decision-support tool, not legal advice."
   },
   "Check": {
-    "steps": {
-      "device": "Device type",
-      "operation": "Operation",
-      "params": "Parameters",
-      "result": "Result"
-    },
-    "stepLabel": "Step {n} / 4",
-    "device": {
-      "title": "Which device are you changing?",
-      "subtitle": "Pick the device type, then the operation.",
-      "operations": "{count, plural, =0 {no operations} one {# operation} other {# operations}}",
-      "empty": "No published device types yet."
-    },
-    "operation": {
-      "title": "Which operation on {device}?",
-      "subtitle": "Pick the operation; operation-specific questions follow.",
-      "rules": "{count, plural, =0 {no rules} one {# rule} other {# rules}}",
-      "empty": "No published operations for this device type.",
-      "back": "Change device type"
-    },
     "params": {
-      "title": "{operation}",
-      "subtitle": "Enter the change details. The result is computed from these answers.",
-      "required": "Required",
-      "optional": "Optional",
+      "subtitle": "Answer the questions below.",
+      "optional": "optional",
       "yes": "Yes",
       "no": "No",
-      "none": "Leave empty",
-      "submit": "Check compliance",
-      "back": "Change operation",
+      "none": "Skip this question",
+      "submit": "Show the result",
+      "back": "Pick another operation",
       "noParams": "No extra information needed for this operation.",
-      "org": "Evaluated against your organization profile: {org}",
-      "orgRegs": "Applicable regulations: {regs}",
+      "orgRegs": "Evaluated against the regulations that apply to {org}: {regs}",
       "noRegs": "No regulations selected in the organization profile; no articles can be shown."
     },
     "result": {
-      "title": "Check result",
-      "overall": "Overall status",
       "explain": {
-        "compliant": "The configuration looks compliant with the relevant controls. Keep the evidence.",
-        "conditional": "The change can be made, provided the conditions below are met.",
-        "risky": "The change is risky. Do not apply it without mitigations.",
-        "non_compliant": "As configured, the change does not meet the requirements. Change the configuration.",
-        "not_evaluated": "No rule matched these inputs; the result could not be evaluated. Consult a domain expert if needed."
+        "compliant": "Based on your answers, this change meets the relevant rules. Remember to keep the evidence.",
+        "conditional": "You can make this change, but meet the conditions below first.",
+        "risky": "Do not apply this change without the measures below.",
+        "non_compliant": "Do not apply this change as it is. Fix the items below first.",
+        "not_evaluated": "No rule is defined for these answers, so compliance cannot be determined. Ask your expert."
       },
-      "counts": "{findings, plural, =0 {no findings} one {# finding} other {# findings}} · {regs, plural, =0 {no regulations} one {# regulation} other {# regulations}} · {articles, plural, =0 {no articles} one {# article} other {# articles}}",
-      "input": "Checked change",
+      "input": "Your answers",
       "edit": "Change answers",
-      "regulations": "Relevant regulations and articles",
-      "regulationsHint": "Articles relevant to this change in the regulations your organization is subject to. Click an article number to open the official source.",
+      "regulations": "Which articles is this based on?",
       "noArticles": "No relevant article found in your organization's regulations.",
-      "articleText": "Article text",
-      "source": "Official source",
+      "source": "Open the official source",
       "level": "Level {level}",
       "todo": "Do",
       "dont": "Don't",
-      "evidence": "Evidence to keep",
-      "actionsTitle": "What should you do?",
-      "findings": "Findings (by control)",
+      "evidence": "Keep as evidence",
+      "findings": "Findings by control",
       "noFindings": "No matching rules.",
-      "control": "Control",
       "articlesOf": "Basis articles",
       "excluded": "{count, plural, one {# rule is} other {# rules are}} hidden because your regulations have no article for them.",
-      "trace": "Traceability",
       "ruleVersions": "Rule versions",
       "engine": "Engine version",
       "contentUpdated": "Last content update",
       "evaluatedAt": "Evaluated at",
       "attribution": "Attribution",
       "save": "Save check",
-      "saveHint": "Saved checks go into your organization's history; you can later mark them applied and add evidence.",
-      "reference": "Change record / ticket no (optional)",
+      "saveHint": "After saving you can add evidence and mark the change as applied.",
+      "reference": "Ticket no (optional)",
       "referencePlaceholder": "e.g. CHG-2026-0412",
       "invalid": "Some inputs are missing or invalid:",
       "paramErrors": {
@@ -467,11 +431,14 @@
         "invalid_type": "invalid value",
         "invalid_option": "invalid option"
       },
-      "notFound": "Operation not found or unpublished."
+      "notFound": "Operation not found or unpublished.",
+      "technical": "Technical details",
+      "overall": "Overall status",
+      "trace": "Traceability"
     },
     "history": {
-      "title": "Check history",
-      "subtitle": "Saved checks of {org}.",
+      "title": "History",
+      "subtitle": "Change checks saved in your organization.",
       "search": "Search",
       "searchPlaceholder": "Operation, ticket no or person",
       "status": "Status",
@@ -480,20 +447,13 @@
       "from": "From",
       "to": "To",
       "all": "All",
-      "filter": "Filter",
       "clear": "Clear",
-      "empty": "No checks match the filter.",
+      "empty": "No checks match your search.",
       "total": "{count, plural, =0 {no records} one {# record} other {# records}}",
-      "cols": {
-        "date": "Date",
-        "operation": "Operation",
-        "reference": "Ticket",
-        "overall": "Result",
-        "status": "Status",
-        "evidence": "Evidence",
-        "user": "Person"
-      },
-      "newCheck": "New check"
+      "moreFilters": "More filters",
+      "none": "No saved checks yet.",
+      "evidenceCount": "{count, plural, one {# evidence item} other {# evidence items}}",
+      "truncated": "Showing the latest {shown} of {total} checks."
     },
     "status": {
       "planned": "Planned",
@@ -501,7 +461,6 @@
       "cancelled": "Cancelled"
     },
     "detail": {
-      "title": "Check record",
       "saved": "Check saved.",
       "by": "{user} · {date}",
       "appliedAt": "Applied: {date}",
@@ -529,7 +488,9 @@
       "typeFile": "File",
       "evidenceFile": "File (max 10 MB)",
       "fileHint": "File types: screenshots (png, jpg), pdf, text/config output (txt, log, conf, cfg), csv, json, zip, docx, xlsx. The file's SHA-256 hash is recorded.",
-      "fileMeta": "{size} KB"
+      "fileMeta": "{size} KB",
+      "applyTitle": "Did you make the change?",
+      "applyHint": "Mark it if you applied it on the device, cancel it if you gave up."
     },
     "errors": {
       "not_found": "Record not found.",
@@ -556,11 +517,19 @@
       "config_binary": "not a text file",
       "config_encrypted_backup": "the backup is encrypted, upload an unencrypted one",
       "config_unsupported_platform": "this platform (NX-OS, IOS XR, ASA) is not supported yet",
-      "config_unknown_vendor": "vendor not recognized, choose it from the list",
+      "config_unknown_vendor": "vendor not recognized, pick it under \"More options\"",
       "config_malformed": "the file is incomplete or damaged, upload the whole config",
       "config_nothing_found": "no settings of this vendor were found"
     },
-    "ok": "Saved."
+    "ok": "Saved.",
+    "start": {
+      "title": "What are you going to do?",
+      "subtitle": "Pick the operation, answer a few questions and see whether it is compliant.",
+      "empty": "No published operations yet.",
+      "noRules": "Rules are not ready yet",
+      "scanTitle": "Do you have a config file?",
+      "scanBody": "Upload a switch or firewall config and check its readable settings together."
+    }
   },
   "Scan": {
     "vendor": {
@@ -572,41 +541,32 @@
     "download": "Download masked copy",
     "policyName": "Policy {id}",
     "list": {
-      "title": "Config scans",
-      "subtitle": "Device config scans of {org}.",
-      "new": "Scan a config",
-      "empty": "No scans yet. Start by uploading a switch or firewall config.",
+      "title": "Previous scans",
+      "empty": "No scans yet.",
       "pending": "Waiting for answers",
-      "truncated": "Showing the latest {shown} of {total} scans.",
-      "cols": {
-        "date": "Date",
-        "device": "Device",
-        "file": "File",
-        "reference": "Ticket",
-        "result": "Result",
-        "user": "User"
-      }
+      "truncated": "Showing the latest {shown} of {total} scans."
     },
     "new": {
-      "title": "Scan a config file",
-      "subtitle": "Upload the device config; its settings are compared with the published rules.",
+      "title": "Check a config file",
+      "subtitle": "Upload the file to see which settings are not compliant and how to fix them.",
       "file": "Config file (max 5 MB)",
       "fileHint": "For Cisco the show running-config output, for FortiGate an unencrypted backup file.",
       "vendor": "Vendor",
       "auto": "Detect from the file",
-      "reference": "Change record / ticket no (optional)",
-      "privacy": "The original file is not stored. Passwords, keys, certificates and SNMP communities are masked and only this masked copy is kept in your organization's records. IP addresses and user names stay visible in the copy.",
-      "submit": "Upload and continue"
+      "reference": "Ticket no (optional)",
+      "privacy": "The file itself is not stored. A copy with passwords, keys, certificates and SNMP communities hidden is kept; IP addresses and user names stay visible in it.",
+      "submit": "Upload and continue",
+      "options": "More options"
     },
     "questions": {
-      "title": "Details the config does not tell",
+      "title": "What are these networks used for?",
       "none": "No further details needed",
-      "subtitle": "Choose what each network is used for. Rules that depend on what you leave empty are shown as undetermined.",
+      "subtitle": "The file does not tell. You can leave the ones you do not know; settings that depend on them are listed as undetermined.",
       "vlan": "VLAN {name}",
       "usedBy": "{count, plural, one {used in # place} other {used in # places}}",
       "fromConfig": "filled from the role setting in the config",
       "unknown": "I don't know",
-      "submit": "Run the scan",
+      "submit": "Show the result",
       "readOnly": "This scan is not completed yet."
     },
     "vlanPurpose": {
@@ -652,23 +612,24 @@
         "conditional": "Some settings are acceptable only under the conditions below.",
         "risky": "Some settings are risky. Apply the measures below.",
         "non_compliant": "Some settings do not meet the requirements. Fix these first.",
-        "not_evaluated": "The result cannot be called compliant with the available information. See the undetermined and unevaluated settings below."
+        "not_evaluated": "The result cannot be called compliant with the available information. The reason is below."
       },
-      "counts": "{targets, plural, one {# target checked} other {# targets checked}} · {problems, plural, =0 {no problems} one {# problem} other {# problems}} · {unknown, plural, =0 {nothing undetermined} one {# target with undetermined settings} other {# targets with undetermined settings}}",
-      "problems": "Findings",
+      "counts": "{problems, plural, =0 {No problems found} one {# problem found} other {# problems found}}{unknown, plural, =0 {} one {, # place to check on the device} other {, # places to check on the device}}. {targets, plural, one {# place examined} other {# places examined}}.",
+      "problems": "To fix",
       "noProblems": "No setting violates the rules.",
-      "targets": "{count, plural, one {# affected place} other {# affected places}}",
+      "targets": "{count, plural, one {Where? (# place)} other {Where? (# places)}}",
       "defaults": "Not in the config, vendor default used",
-      "undetermined": "Undetermined",
-      "undeterminedHint": "These settings could not be read with certainty. Check them on the device.",
-      "pendingControls": "Controls without a decision",
+      "undetermined": "For you to check on the device ({count})",
+      "undeterminedHint": "These settings could not be read from the file with certainty.",
+      "pendingControls": "Topics without a decision",
       "compliant": "Compliant ({count})",
-      "outOfScope": "Not evaluated",
-      "outOfScopeHint": "This scan does not audit the whole config. The items below are not part of the result.",
+      "outOfScope": "Settings not included in the result",
+      "outOfScopeHint": "This scan does not audit the whole config.",
       "unpublished": "{count, plural, one {# target found, but no content is published for it} other {# targets found, but no content is published for them}}",
       "unmatched": "No matching rule",
       "ignored": "Config sections read but not evaluated ({count})",
-      "parser": "Parser version"
+      "parser": "Parser version",
+      "placesMore": "{names} and {count} more"
     },
     "report": {
       "download": "Download PDF report",

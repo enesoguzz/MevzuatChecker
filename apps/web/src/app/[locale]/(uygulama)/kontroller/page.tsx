@@ -1,6 +1,6 @@
 import { listChecks, type CheckListFilter } from "@uyumkontrol/content";
 import type { CheckStatus, OverallStatus } from "@uyumkontrol/db";
-import { Plus } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { getFormatter, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -62,141 +62,131 @@ export default async function HistoryPage({
     listChecks(ctx.db, filter),
     getWizardCatalog(),
   ]);
-  const select = "h-9 rounded-md border bg-white px-2 text-sm";
+  const more = [f.overall, f.status, f.device, f.from, f.to].some(Boolean);
+  const field = "flex flex-col gap-1.5 text-sm font-medium";
+  const input = "h-10 w-full rounded-lg border bg-white px-3 font-normal";
 
   return (
-    <>
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
-          <p className="text-sm text-muted-foreground">{t("subtitle", { org: ctx.org.name })}</p>
-        </div>
-        <Button asChild>
-          <Link href="/kontrol">
-            <Plus aria-hidden />
-            {t("newCheck")}
-          </Link>
-        </Button>
-      </div>
+    <div className="mx-auto max-w-3xl">
+      <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
+      <p className="mt-1 mb-6 text-muted-foreground">{t("subtitle")}</p>
 
-      <form
-        method="get"
-        className="mb-4 grid gap-3 rounded-xl border bg-white p-4 sm:grid-cols-2 lg:grid-cols-7"
-        data-testid="history-filter"
-      >
-        <label className="flex flex-col gap-1 text-xs font-medium lg:col-span-2">
-          {t("search")}
+      <form method="get" className="mb-5 flex flex-col gap-3" data-testid="history-filter">
+        <div className="flex gap-2">
           <input
             name="q"
+            aria-label={t("search")}
             defaultValue={f.q}
             placeholder={t("searchPlaceholder")}
-            className={select}
+            className="h-11 min-w-0 flex-1 rounded-xl border bg-white px-4"
           />
-        </label>
-        <label className="flex flex-col gap-1 text-xs font-medium">
-          {t("overall")}
-          <select name="overall" defaultValue={f.overall} className={select}>
-            <option value="">{t("all")}</option>
-            {OVERALL.map((o) => (
-              <option key={o} value={o}>
-                {tOutcome(o)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="flex flex-col gap-1 text-xs font-medium">
-          {t("status")}
-          <select name="status" defaultValue={f.status} className={select}>
-            <option value="">{t("all")}</option>
-            {STATUSES.map((s) => (
-              <option key={s} value={s}>
-                {tStatus(s)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="flex flex-col gap-1 text-xs font-medium">
-          {t("device")}
-          <select name="device" defaultValue={f.device} className={select}>
-            <option value="">{t("all")}</option>
-            {catalog.map((d) => (
-              <option key={d.code} value={d.code}>
-                {d.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="flex flex-col gap-1 text-xs font-medium">
-          {t("from")}
-          <input type="date" name="from" defaultValue={f.from} className={select} />
-        </label>
-        <label className="flex flex-col gap-1 text-xs font-medium">
-          {t("to")}
-          <input type="date" name="to" defaultValue={f.to} className={select} />
-        </label>
-        <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-7">
-          <Button type="submit" variant="secondary">
-            {t("filter")}
+          <Button type="submit" className="h-11 rounded-xl px-5">
+            {t("search")}
           </Button>
-          <Link href="/kontroller" className="text-sm text-muted-foreground hover:underline">
-            {t("clear")}
-          </Link>
-          <span className="ml-auto text-xs text-muted-foreground">
-            {t("total", { count: total })}
-          </span>
         </div>
+        <details open={more} className="text-sm">
+          <summary className="w-fit cursor-pointer font-medium text-primary">
+            {t("moreFilters")}
+          </summary>
+          <div className="mt-3 grid gap-3 rounded-2xl border bg-white p-4 sm:grid-cols-3">
+            <label className={field}>
+              {t("overall")}
+              <select name="overall" defaultValue={f.overall} className={input}>
+                <option value="">{t("all")}</option>
+                {OVERALL.map((o) => (
+                  <option key={o} value={o}>
+                    {tOutcome(o)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className={field}>
+              {t("status")}
+              <select name="status" defaultValue={f.status} className={input}>
+                <option value="">{t("all")}</option>
+                {STATUSES.map((s) => (
+                  <option key={s} value={s}>
+                    {tStatus(s)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className={field}>
+              {t("device")}
+              <select name="device" defaultValue={f.device} className={input}>
+                <option value="">{t("all")}</option>
+                {catalog.map((d) => (
+                  <option key={d.code} value={d.code}>
+                    {d.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className={field}>
+              {t("from")}
+              <input type="date" name="from" defaultValue={f.from} className={input} />
+            </label>
+            <label className={field}>
+              {t("to")}
+              <input type="date" name="to" defaultValue={f.to} className={input} />
+            </label>
+          </div>
+        </details>
+        {(more || f.q) && (
+          <p className="flex gap-3 text-sm text-muted-foreground">
+            {t("total", { count: total })}
+            <Link href="/kontroller" className="font-medium text-primary hover:underline">
+              {t("clear")}
+            </Link>
+          </p>
+        )}
       </form>
 
       {rows.length === 0 ? (
-        <p
-          className="rounded-xl border bg-white p-6 text-sm text-muted-foreground"
-          data-testid="history-empty"
-        >
-          {t("empty")}
+        <p className="text-muted-foreground" data-testid="history-empty">
+          {more || f.q ? t("empty") : t("none")}
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-xl border bg-white">
-          <table className="w-full text-sm" data-testid="history-table">
-            <thead className="border-b bg-muted/40 text-left text-xs text-muted-foreground">
-              <tr>
-                <th className="px-4 py-2 font-medium">{t("cols.date")}</th>
-                <th className="px-4 py-2 font-medium">{t("cols.operation")}</th>
-                <th className="px-4 py-2 font-medium">{t("cols.reference")}</th>
-                <th className="px-4 py-2 font-medium">{t("cols.overall")}</th>
-                <th className="px-4 py-2 font-medium">{t("cols.status")}</th>
-                <th className="px-4 py-2 font-medium">{t("cols.evidence")}</th>
-                <th className="px-4 py-2 font-medium">{t("cols.user")}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y">
-              {rows.map((r) => (
-                <tr key={r.id} className="hover:bg-muted/30" data-testid="history-row">
-                  <td className="px-4 py-3 whitespace-nowrap text-muted-foreground">
-                    {format.dateTime(r.createdAt, { dateStyle: "medium", timeStyle: "short" })}
-                  </td>
-                  <td className="px-4 py-3">
-                    <Link href={`/kontroller/${r.id}`} className="font-medium hover:underline">
-                      {r.operation.name}
-                    </Link>
-                    <span className="block text-xs text-muted-foreground">
-                      {r.operation.deviceType.name}
-                    </span>
-                  </td>
-                  <td className="px-4 py-3 font-mono text-xs">{r.reference ?? "—"}</td>
-                  <td className="px-4 py-3">
-                    <OutcomeChip value={r.overallStatus} label={tOutcome(r.overallStatus)} />
-                  </td>
-                  <td className="px-4 py-3">
-                    <CheckStatusChip status={r.status} label={tStatus(r.status)} />
-                  </td>
-                  <td className="px-4 py-3 text-center">{r._count.evidence}</td>
-                  <td className="px-4 py-3 text-xs">{r.user.name}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <ul
+          className="divide-y overflow-hidden rounded-2xl border bg-white"
+          data-testid="history-table"
+        >
+          {rows.map((r) => (
+            <li key={r.id} data-testid="history-row">
+              <Link
+                href={`/kontroller/${r.id}`}
+                className="flex items-center gap-3 px-4 py-3.5 hover:bg-slate-50 sm:px-5"
+              >
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold">
+                    {r.operation.deviceType.name} · {r.operation.name}
+                  </span>
+                  <span className="block text-sm break-words text-muted-foreground">
+                    {[
+                      r.reference,
+                      format.dateTime(r.createdAt, { dateStyle: "medium", timeStyle: "short" }),
+                      r.user.name,
+                      r._count.evidence > 0 && t("evidenceCount", { count: r._count.evidence }),
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </span>
+                </span>
+                <span className="flex flex-col items-end gap-1.5 sm:flex-row sm:items-center">
+                  <CheckStatusChip status={r.status} label={tStatus(r.status)} />
+                  <OutcomeChip value={r.overallStatus} label={tOutcome(r.overallStatus)} />
+                </span>
+                <ChevronRight className="size-4 shrink-0 text-slate-400" aria-hidden />
+              </Link>
+            </li>
+          ))}
+        </ul>
       )}
-    </>
+      {total > rows.length && (
+        <p className="mt-3 text-sm text-muted-foreground">
+          {t("truncated", { shown: rows.length, total })}
+        </p>
+      )}
+    </div>
   );
 }
