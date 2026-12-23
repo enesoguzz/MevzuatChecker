@@ -21,8 +21,7 @@ export async function findOperation(deviceCode: string, opCode: string) {
 export const isDemoContent = () => process.env.DEMO_CONTENT === "1";
 
 export const checkPaths = {
-  devices: () => "/kontrol",
-  operations: (d: string) => `/kontrol/${encodeURIComponent(d)}`,
+  start: () => "/kontrol",
   params: (d: string, o: string) => `/kontrol/${encodeURIComponent(d)}/${encodeURIComponent(o)}`,
   result: (d: string, o: string) =>
     `/kontrol/${encodeURIComponent(d)}/${encodeURIComponent(o)}/sonuc`,

@@ -5,14 +5,10 @@
   },
   "Home": {
     "title": "UyumKontrol",
-    "subtitle": "Cihazda değişiklik yapmadan önce ilgili mevzuat maddelerini, yapılması ve yapılmaması gerekenleri ve saklanacak kanıtları görün.",
-    "comingSoon": "Bir değişiklik seçin; ilgili mevzuat maddelerini ve Uygun / Koşullu Uygun / Riskli / Uygun Değil sonucunu görün.",
+    "subtitle": "Cihazda yapacağınız değişiklik mevzuata uygun mu? Birkaç soruya cevap verin, hemen görün.",
     "disclaimer": "UyumKontrol bir karar destek aracıdır, hukuki görüş değildir.",
-    "catalogLink": "Kapsamdaki işlemler",
     "adminLink": "Yönetim paneli",
-    "signIn": "Giriş yap",
-    "cta": "Kontrole başla",
-    "historyLink": "Kontrol geçmişi"
+    "cta": "Başla"
   },
   "Auth": {
     "signInTitle": "Giriş yap",
@@ -375,90 +371,58 @@
   "App": {
     "brand": "UyumKontrol",
     "nav": {
-      "newCheck": "Yeni kontrol",
+      "newCheck": "Değişiklik kontrolü",
       "scan": "Config tarama",
-      "history": "Kontrol geçmişi",
-      "catalog": "Kapsam",
+      "history": "Geçmiş",
       "admin": "Yönetim"
     },
     "noOrgTitle": "Bir kuruma bağlı değilsiniz",
     "noOrgBody": "Kontrol yapabilmek için hesabınızın bir kuruma eklenmesi gerekir. Kurum yöneticinize başvurun.",
-    "demoNotice": "Örnek içerik: Bu ortamdaki kurallar, Yap / Yapma / Kanıt listeleri ve kontrol–madde eşlemeleri alan uzmanı onayı bekleyen örneklerdir. Madde numaraları ve başlıkları resmî metinlerden alınmıştır.",
-    "disclaimer": "UyumKontrol bir karar destek aracıdır, hukuki görüş değildir. Sonuç, yayımlanmış kurallara ve kurum profilinize göre deterministik olarak üretilir."
+    "demoNotice": "Örnek içerik: kurallar ve madde eşlemeleri uzman onayı bekliyor. Gerçek kararlarda kullanmayın.",
+    "disclaimer": "UyumKontrol bir karar destek aracıdır, hukuki görüş değildir."
   },
   "Check": {
-    "steps": {
-      "device": "Cihaz tipi",
-      "operation": "İşlem",
-      "params": "Parametreler",
-      "result": "Sonuç"
-    },
-    "stepLabel": "Adım {n} / 4",
-    "device": {
-      "title": "Hangi cihazda değişiklik yapacaksınız?",
-      "subtitle": "Cihaz tipini seçin; ardından yapacağınız işlemi seçeceksiniz.",
-      "operations": "{count, plural, =0 {işlem yok} other {# işlem}}",
-      "empty": "Henüz yayımlanmış cihaz tipi yok."
-    },
-    "operation": {
-      "title": "{device} üzerinde hangi işlemi yapacaksınız?",
-      "subtitle": "İşlemi seçin; işleme özel sorular gelecek.",
-      "rules": "{count, plural, =0 {kural yok} other {# kural}}",
-      "empty": "Bu cihaz tipi için yayımlanmış işlem yok.",
-      "back": "Cihaz tipini değiştir"
-    },
     "params": {
-      "title": "{operation}",
-      "subtitle": "Değişikliğin ayrıntılarını girin. Sonuç bu cevaplara göre hesaplanır.",
-      "required": "Zorunlu",
-      "optional": "İsteğe bağlı",
+      "subtitle": "Aşağıdaki soruları cevaplayın.",
+      "optional": "isteğe bağlı",
       "yes": "Evet",
       "no": "Hayır",
-      "none": "Boş bırak",
-      "submit": "Uyumu kontrol et",
-      "back": "İşlemi değiştir",
+      "none": "Bu soruyu geç",
+      "submit": "Sonucu göster",
+      "back": "Başka işlem seç",
       "noParams": "Bu işlem için ek bilgi gerekmiyor.",
-      "org": "Değerlendirme kurumunuzun profiline göre yapılır: {org}",
-      "orgRegs": "Tabi olunan mevzuat: {regs}",
+      "orgRegs": "{org} için geçerli mevzuata göre değerlendirilir: {regs}",
       "noRegs": "Kurum profilinde mevzuat seçilmemiş; madde gösterilemez."
     },
     "result": {
-      "title": "Kontrol sonucu",
-      "overall": "Genel durum",
       "explain": {
-        "compliant": "Seçtiğiniz yapılandırma ilgili kontrollerle uyumlu görünüyor. Kanıtları saklamayı unutmayın.",
-        "conditional": "Değişiklik yapılabilir, ancak aşağıdaki koşullar yerine getirilmeli.",
-        "risky": "Değişiklik risk taşıyor. Önlemler alınmadan uygulanmamalı.",
-        "non_compliant": "Bu haliyle değişiklik ilgili gerekliliklere uygun değil. Yapılandırmayı değiştirin.",
-        "not_evaluated": "Bu girdiler için eşleşen kural yok; sonuç değerlendirilemedi. Gerekirse alan uzmanına danışın."
+        "compliant": "Cevaplarınıza göre bu değişiklik ilgili kurallara uyuyor. Kanıtları saklamayı unutmayın.",
+        "conditional": "Bu değişikliği yapabilirsiniz, ama önce aşağıdaki koşulları yerine getirin.",
+        "risky": "Aşağıdaki önlemleri almadan bu değişikliği uygulamayın.",
+        "non_compliant": "Bu değişikliği bu haliyle uygulamayın. Önce aşağıdakileri düzeltin.",
+        "not_evaluated": "Bu cevaplar için tanımlı kural yok, bu yüzden uygun olup olmadığı söylenemiyor. Uzmanınıza danışın."
       },
-      "counts": "{findings, plural, =0 {bulgu yok} one {# bulgu} other {# bulgu}} · {regs, plural, =0 {mevzuat yok} other {# mevzuat}} · {articles, plural, =0 {madde yok} other {# madde}}",
-      "input": "Kontrol edilen değişiklik",
+      "input": "Verdiğiniz cevaplar",
       "edit": "Cevapları değiştir",
-      "regulations": "İlgili mevzuat ve maddeler",
-      "regulationsHint": "Kurumunuzun tabi olduğu mevzuatlarda bu değişikliği ilgilendiren maddeler. Madde numarasına tıklayarak resmî kaynağı açabilirsiniz.",
+      "regulations": "Hangi maddelere dayanıyor?",
       "noArticles": "Kurumunuzun mevzuatında bu değişikliği ilgilendiren madde bulunamadı.",
-      "articleText": "Madde metni",
-      "source": "Resmî kaynak",
+      "source": "Resmî kaynağı aç",
       "level": "Seviye {level}",
-      "todo": "Yapılacaklar",
-      "dont": "Yapılmayacaklar",
-      "evidence": "Saklanacak kanıtlar",
-      "actionsTitle": "Ne yapmalısınız?",
-      "findings": "Bulgular (kontrol bazında)",
+      "todo": "Yapın",
+      "dont": "Yapmayın",
+      "evidence": "Kanıt olarak saklayın",
+      "findings": "Kontrol bazında bulgular",
       "noFindings": "Eşleşen kural yok.",
-      "control": "Kontrol",
       "articlesOf": "Dayanak maddeler",
       "excluded": "Kurumunuzun mevzuatında maddesi olmadığı için gösterilmeyen {count, plural, other {# kural}} var.",
-      "trace": "İzlenebilirlik",
       "ruleVersions": "Kural sürümleri",
       "engine": "Motor sürümü",
       "contentUpdated": "Son içerik güncellemesi",
       "evaluatedAt": "Değerlendirme zamanı",
       "attribution": "Atıf",
       "save": "Kontrolü kaydet",
-      "saveHint": "Kaydedilen kontrol kurumunuzun geçmişine eklenir; daha sonra uygulandı olarak işaretleyip kanıt ekleyebilirsiniz.",
-      "reference": "Değişiklik kaydı / ticket no (isteğe bağlı)",
+      "saveHint": "Kaydettikten sonra kanıt ekleyebilir ve değişikliği uygulandı olarak işaretleyebilirsiniz.",
+      "reference": "Ticket no (isteğe bağlı)",
       "referencePlaceholder": "ör. CHG-2026-0412",
       "invalid": "Girdiğiniz bilgiler eksik veya geçersiz:",
       "paramErrors": {
@@ -467,11 +431,14 @@
         "invalid_type": "geçersiz değer",
         "invalid_option": "geçersiz seçenek"
       },
-      "notFound": "İşlem bulunamadı veya yayından kaldırılmış."
+      "notFound": "İşlem bulunamadı veya yayından kaldırılmış.",
+      "technical": "Teknik ayrıntılar",
+      "overall": "Genel durum",
+      "trace": "İzlenebilirlik"
     },
     "history": {
-      "title": "Kontrol geçmişi",
-      "subtitle": "{org} kurumunun kayıtlı kontrolleri.",
+      "title": "Geçmiş",
+      "subtitle": "Kurumunuzda kaydedilen değişiklik kontrolleri.",
       "search": "Ara",
       "searchPlaceholder": "İşlem, ticket no veya kişi",
       "status": "Durum",
@@ -480,20 +447,13 @@
       "from": "Başlangıç",
       "to": "Bitiş",
       "all": "Tümü",
-      "filter": "Filtrele",
       "clear": "Temizle",
-      "empty": "Filtreye uyan kontrol yok.",
+      "empty": "Aramanıza uyan kontrol yok.",
       "total": "{count, plural, =0 {kayıt yok} other {# kayıt}}",
-      "cols": {
-        "date": "Tarih",
-        "operation": "İşlem",
-        "reference": "Ticket",
-        "overall": "Sonuç",
-        "status": "Durum",
-        "evidence": "Kanıt",
-        "user": "Kişi"
-      },
-      "newCheck": "Yeni kontrol"
+      "moreFilters": "Diğer filtreler",
+      "none": "Henüz kaydedilmiş kontrol yok.",
+      "evidenceCount": "{count, plural, other {# kanıt}}",
+      "truncated": "Son {shown} kontrol gösteriliyor (toplam {total})."
     },
     "status": {
       "planned": "Planlandı",
@@ -501,7 +461,6 @@
       "cancelled": "İptal edildi"
     },
     "detail": {
-      "title": "Kontrol kaydı",
       "saved": "Kontrol kaydedildi.",
       "by": "{user} · {date}",
       "appliedAt": "Uygulandı: {date}",
@@ -529,7 +488,9 @@
       "typeFile": "Dosya",
       "evidenceFile": "Dosya (en fazla 10 MB)",
       "fileHint": "Dosya türleri: ekran görüntüsü (png, jpg), pdf, metin/config çıktısı (txt, log, conf, cfg), csv, json, zip, docx, xlsx. Dosyanın SHA-256 özeti kaydedilir.",
-      "fileMeta": "{size} KB"
+      "fileMeta": "{size} KB",
+      "applyTitle": "Değişikliği yaptınız mı?",
+      "applyHint": "Cihazda uyguladıysanız işaretleyin, vazgeçtiyseniz iptal edin."
     },
     "errors": {
       "not_found": "Kayıt bulunamadı.",
@@ -556,11 +517,19 @@
       "config_binary": "metin dosyası değil",
       "config_encrypted_backup": "yedek şifreli, şifresiz yedek alıp yükleyin",
       "config_unsupported_platform": "bu platform (NX-OS, IOS XR, ASA) henüz desteklenmiyor",
-      "config_unknown_vendor": "üretici tanınamadı, listeden seçin",
+      "config_unknown_vendor": "üretici tanınamadı, \"Diğer seçenekler\" altından seçin",
       "config_malformed": "dosya eksik veya bozuk, config'in tamamını yükleyin",
       "config_nothing_found": "bu üreticiye ait bir ayar bulunamadı"
     },
-    "ok": "Kaydedildi."
+    "ok": "Kaydedildi.",
+    "start": {
+      "title": "Ne yapacaksınız?",
+      "subtitle": "İşlemi seçin, birkaç soruya cevap verin, mevzuata uygun olup olmadığını görün.",
+      "empty": "Henüz yayımlanmış işlem yok.",
+      "noRules": "Kuralları henüz hazır değil",
+      "scanTitle": "Config dosyanız mı var?",
+      "scanBody": "Switch veya firewall config dosyasını yükleyin, okunabilen ayarlar birlikte kontrol edilsin."
+    }
   },
   "Scan": {
     "vendor": {
@@ -572,41 +541,32 @@
     "download": "Maskeli kopyayı indir",
     "policyName": "Kural {id}",
     "list": {
-      "title": "Config taramaları",
-      "subtitle": "{org} kurumunun cihaz config taramaları.",
-      "new": "Config tara",
-      "empty": "Henüz tarama yok. Bir switch veya firewall config dosyası yükleyerek başlayın.",
+      "title": "Önceki taramalar",
+      "empty": "Henüz tarama yok.",
       "pending": "Cevap bekliyor",
-      "truncated": "Son {shown} tarama gösteriliyor (toplam {total}).",
-      "cols": {
-        "date": "Tarih",
-        "device": "Cihaz",
-        "file": "Dosya",
-        "reference": "Ticket",
-        "result": "Sonuç",
-        "user": "Kişi"
-      }
+      "truncated": "Son {shown} tarama gösteriliyor (toplam {total})."
     },
     "new": {
-      "title": "Config dosyası tara",
-      "subtitle": "Cihazın config dosyasını yükleyin; ayarlar yayımlanmış kurallarla karşılaştırılır.",
+      "title": "Config dosyasını kontrol et",
+      "subtitle": "Dosyayı yükleyin, mevzuata uymayan ayarları ve nasıl düzelteceğinizi görün.",
       "file": "Config dosyası (en fazla 5 MB)",
       "fileHint": "Cisco için show running-config çıktısı, FortiGate için şifrelenmemiş yedek dosyası.",
       "vendor": "Üretici",
       "auto": "Dosyadan otomatik tanı",
-      "reference": "Değişiklik kaydı / ticket no (isteğe bağlı)",
-      "privacy": "Dosyanın kendisi saklanmaz. Parola, anahtar, sertifika ve SNMP community değerleri maskelenir ve yalnızca bu maskeli kopya kurum kaydınızda tutulur. IP adresleri ve kullanıcı adları kopyada görünür kalır.",
-      "submit": "Yükle ve devam et"
+      "reference": "Ticket no (isteğe bağlı)",
+      "privacy": "Dosyanın kendisi saklanmaz. Parola, anahtar, sertifika ve SNMP community değerleri gizlenmiş bir kopya tutulur; IP adresleri ve kullanıcı adları kopyada görünür.",
+      "submit": "Yükle ve devam et",
+      "options": "Diğer seçenekler"
     },
     "questions": {
-      "title": "Config'den anlaşılamayan bilgiler",
+      "title": "Bu ağlar ne için kullanılıyor?",
       "none": "Ek bilgi gerekmiyor",
-      "subtitle": "Her ağın ne için kullanıldığını seçin. Boş bıraktıklarınıza bağlı kurallar Belirlenemedi olarak gösterilir.",
+      "subtitle": "Dosyadan anlaşılamadı. Bilmediklerinizi olduğu gibi bırakabilirsiniz, bunlara bağlı ayarlar \"belirlenemedi\" olarak listelenir.",
       "vlan": "VLAN {name}",
       "usedBy": "{count, plural, other {# yerde kullanılıyor}}",
       "fromConfig": "config'deki role ayarından dolduruldu",
       "unknown": "Bilmiyorum",
-      "submit": "Taramayı başlat",
+      "submit": "Sonucu göster",
       "readOnly": "Bu tarama henüz tamamlanmadı."
     },
     "vlanPurpose": {
@@ -652,23 +612,24 @@
         "conditional": "Bazı ayarlar yalnızca aşağıdaki koşullarla kabul edilebilir.",
         "risky": "Risk taşıyan ayarlar var. Aşağıdaki önlemleri uygulayın.",
         "non_compliant": "İlgili gerekliliklere uymayan ayarlar var. Önce bunları düzeltin.",
-        "not_evaluated": "Eldeki bilgiyle \"Uygun\" denemiyor. Belirlenemeyen ve değerlendirilmeyen ayarlar aşağıda."
+        "not_evaluated": "Eldeki bilgiyle \"Uygun\" denemiyor. Nedeni aşağıda."
       },
-      "counts": "{targets, plural, other {# hedef incelendi}} · {problems, plural, =0 {sorun bulunmadı} other {# sorun}} · {unknown, plural, =0 {belirlenemeyen yok} other {# hedefte belirlenemeyen ayar}}",
-      "problems": "Bulgular",
+      "counts": "{problems, plural, =0 {Sorun bulunmadı} other {# sorun bulundu}}{unknown, plural, =0 {} other {, # yer cihazda kontrol edilmeli}}. {targets, plural, other {# yer incelendi}}.",
+      "problems": "Düzeltilecekler",
       "noProblems": "Kurallara aykırı bir ayar bulunmadı.",
-      "targets": "{count, plural, other {Etkilenen # yer}}",
+      "targets": "{count, plural, other {Nerede? (# yer)}}",
       "defaults": "Config'de yazmıyor, üreticinin varsayılanı kullanıldı",
-      "undetermined": "Belirlenemedi",
-      "undeterminedHint": "Bu ayarlar dosyadan kesin okunamadı. Cihazda kontrol edin.",
-      "pendingControls": "Karar verilemeyen kontroller",
+      "undetermined": "Cihazda sizin kontrol etmeniz gerekenler ({count})",
+      "undeterminedHint": "Bu ayarlar dosyadan kesin okunamadı.",
+      "pendingControls": "Karar verilemeyen konular",
       "compliant": "Uygun bulunanlar ({count})",
-      "outOfScope": "Değerlendirilmeyenler",
-      "outOfScopeHint": "Bu tarama config'in tamamını denetlemez. Aşağıdakiler sonuca dahil değildir.",
+      "outOfScope": "Sonuca dahil olmayan ayarlar",
+      "outOfScopeHint": "Bu tarama config'in tamamını denetlemez.",
       "unpublished": "{count, plural, other {# hedef var, ancak bu işlem için içerik yayımlanmamış}}",
       "unmatched": "Eşleşen kural yok",
       "ignored": "Okunup değerlendirilmeyen config bölümleri ({count})",
-      "parser": "Okuyucu sürümü"
+      "parser": "Okuyucu sürümü",
+      "placesMore": "{names} ve {count} yer daha"
     },
     "report": {
       "download": "PDF raporu indir",

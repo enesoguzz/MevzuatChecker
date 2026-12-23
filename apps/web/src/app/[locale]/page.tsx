@@ -11,30 +11,22 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const session = await getSession();
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-2xl flex-col justify-center gap-4 p-6">
-      <ShieldCheck className="size-10 text-emerald-600" aria-hidden />
-      <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
-      <p className="text-muted-foreground">{t("subtitle")}</p>
-      <p className="text-sm">{t("comingSoon")}</p>
-      <div className="flex flex-wrap gap-3">
-        <Button asChild size="lg">
-          <Link href="/kontrol" data-testid="start-check">
-            {t("cta")}
-            <ArrowRight aria-hidden />
-          </Link>
-        </Button>
-        <Button asChild size="lg" variant="outline">
-          <Link href="/kontroller">{t("historyLink")}</Link>
-        </Button>
-        {(!session || isPlatformAdmin(session)) && (
-          <Button asChild size="lg" variant="ghost">
-            <Link href="/admin">{t("adminLink")}</Link>
-          </Button>
-        )}
-      </div>
-      <footer className="mt-8 border-t pt-4 text-xs text-muted-foreground">
-        {t("disclaimer")}
-      </footer>
+    <main className="mx-auto flex min-h-dvh max-w-xl flex-col items-center justify-center gap-5 p-6 text-center">
+      <ShieldCheck className="size-14 text-primary" aria-hidden />
+      <h1 className="text-4xl font-bold tracking-tight">{t("title")}</h1>
+      <p className="text-lg text-muted-foreground">{t("subtitle")}</p>
+      <Button asChild size="lg" className="mt-2 h-12 px-8 text-base">
+        <Link href="/kontrol" data-testid="start-check">
+          {t("cta")}
+          <ArrowRight aria-hidden />
+        </Link>
+      </Button>
+      {isPlatformAdmin(session) && (
+        <Link href="/admin" className="text-sm font-medium text-primary hover:underline">
+          {t("adminLink")}
+        </Link>
+      )}
+      <footer className="mt-8 text-xs text-muted-foreground">{t("disclaimer")}</footer>
     </main>
   );
 }

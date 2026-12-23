@@ -32,7 +32,7 @@ export function SignInForm({ next }: { next: string }) {
           {t(state.error)}
         </p>
       )}
-      <Button type="submit" disabled={pending}>
+      <Button type="submit" size="lg" disabled={pending}>
         {t("submit")}
       </Button>
     </form>

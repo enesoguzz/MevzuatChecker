@@ -1,11 +1,10 @@
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getOrgProfileInput } from "@uyumkontrol/content";
+import { BackLink } from "@/components/check/back-link";
 import { DeviceIcon } from "@/components/check/device-icon";
 import { ParamFields } from "@/components/check/param-fields";
-import { Stepper } from "@/components/check/stepper";
 import { Button } from "@/components/ui/button";
 import { getMemberContext } from "@/server/org";
 import { checkPaths, findOperation } from "@/server/wizard";
@@ -33,23 +32,16 @@ export default async function ParamsStep({
   const profile = await getOrgProfileInput(ctx.db);
 
   return (
-    <>
-      <Stepper
-        current={3}
-        hrefs={{ 1: checkPaths.devices(), 2: checkPaths.operations(device.code) }}
-      />
-      <div className="mb-6 flex items-center gap-3">
-        <span className="flex size-11 items-center justify-center rounded-xl bg-slate-900 text-white">
-          <DeviceIcon code={device.code} className="size-6" />
-        </span>
-        <div>
-          <p className="text-sm text-muted-foreground">{device.name}</p>
-          <h1 className="text-2xl font-bold tracking-tight">
-            {t("params.title", { operation: op.name })}
-          </h1>
-        </div>
-      </div>
-      <p className="mb-4 text-sm text-muted-foreground">{t("params.subtitle")}</p>
+    <div className="mx-auto max-w-2xl">
+      <BackLink href={checkPaths.start()}>{t("params.back")}</BackLink>
+      <p className="flex items-center gap-1.5 text-sm font-medium text-primary">
+        <DeviceIcon code={device.code} className="size-4" />
+        {device.name}
+      </p>
+      <h1 className="text-3xl font-bold tracking-tight">{op.name}</h1>
+      <p className="mt-1 mb-6 text-muted-foreground">
+        {op.parameters.length === 0 ? t("params.noParams") : t("params.subtitle")}
+      </p>
 
       <form
         method="get"
@@ -58,33 +50,19 @@ export default async function ParamsStep({
         data-testid="check-form"
         data-check-form=""
       >
-        {op.parameters.length === 0 ? (
-          <p className="rounded-xl border bg-white p-5 text-sm">{t("params.noParams")}</p>
-        ) : (
+        {op.parameters.length > 0 && (
           <ParamFields parameters={op.parameters} values={toLists(await searchParams)} />
         )}
-        <div className="flex flex-col gap-1 rounded-xl border border-dashed bg-white/60 p-4 text-xs text-muted-foreground">
-          <p>{t("params.org", { org: ctx.org.name })}</p>
-          <p>
-            {profile.regulations.length
-              ? t("params.orgRegs", { regs: profile.regulations.join(", ") })
-              : t("params.noRegs")}
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link
-            href={checkPaths.operations(device.code)}
-            className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:underline"
-          >
-            <ArrowLeft className="size-4" aria-hidden />
-            {t("params.back")}
-          </Link>
-          <Button type="submit" size="lg">
-            {t("params.submit")}
-            <ArrowRight aria-hidden />
-          </Button>
-        </div>
+        <Button type="submit" size="lg" className="h-12 text-base">
+          {t("params.submit")}
+          <ArrowRight aria-hidden />
+        </Button>
+        <p className="text-center text-xs text-muted-foreground">
+          {profile.regulations.length
+            ? t("params.orgRegs", { org: ctx.org.name, regs: profile.regulations.join(", ") })
+            : t("params.noRegs")}
+        </p>
       </form>
-    </>
+    </div>
   );
 }

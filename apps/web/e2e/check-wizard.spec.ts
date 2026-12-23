@@ -117,20 +117,20 @@ test("engineer checks a switch operation, saves it, adds evidence and finds it i
   await page.getByLabel("E-posta").fill(engineer.email);
   await page.getByLabel("Parola").fill(engineer.password);
   await page.getByRole("button", { name: "Giriş yap" }).click();
-  await expect(
-    page.getByRole("heading", { name: "Hangi cihazda değişiklik yapacaksınız?" }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Ne yapacaksınız?" })).toBeVisible();
 
-  // 1 → 2 → 3
-  await page.getByTestId(`device-${code("SW")}`).click();
-  await page.getByTestId(`operation-${code("PORT")}`).click();
+  // İşlem tek tıkla seçilir; cihaz başlığı altında listelenir.
+  await page
+    .getByTestId(`device-${code("SW")}`)
+    .getByTestId(`operation-${code("PORT")}`)
+    .click();
   await expect(page.getByRole("heading", { name: opName })).toBeVisible();
 
   // Zorunlu alan boşken tarayıcı formu göndermez; "Hayır" seçilir.
   await page.getByTestId("check-form").getByText("Hayır", { exact: true }).click();
-  await page.getByRole("button", { name: "Uyumu kontrol et" }).click();
+  await page.getByRole("button", { name: "Sonucu göster" }).click();
 
-  // 4: sonuç
+  // Sonuç
   await expect(page.getByTestId("overall-status")).toHaveText("Koşullu Uygun");
   await expect(page.getByTestId("regulations")).toContainText("E2E-7");
   await expect(page.getByTestId("regulations")).toContainText("E2E port kimlik denetimi maddesi");
@@ -141,7 +141,7 @@ test("engineer checks a switch operation, saves it, adds evidence and finds it i
   await expect(page.getByTestId("disclaimer")).toContainText("hukuki görüş değildir");
 
   // Kaydet
-  await page.getByLabel(/ticket no/).fill(ticket);
+  await page.getByLabel(/Ticket no/).fill(ticket);
   await page.getByRole("button", { name: "Kontrolü kaydet" }).click();
   await expect(page.getByText("Kontrol kaydedildi.")).toBeVisible();
   await expect(page.getByTestId("check-status")).toHaveText("Planlandı");
@@ -183,10 +183,11 @@ test("engineer checks a switch operation, saves it, adds evidence and finds it i
   await expect(page.getByTestId("check-status")).toHaveText("Uygulandı");
 
   // Geçmiş: arama ve filtre
-  await page.getByRole("link", { name: "Kontrol geçmişi" }).click();
+  await page.getByRole("link", { name: "Geçmiş", exact: true }).click();
   await page.getByPlaceholder("İşlem, ticket no veya kişi").fill(ticket);
+  await page.getByText("Diğer filtreler").click();
   await page.getByLabel("Durum").selectOption("applied");
-  await page.getByRole("button", { name: "Filtrele" }).click();
+  await page.getByRole("button", { name: "Ara", exact: true }).click();
   const rows = page.getByTestId("history-row");
   await expect(rows).toHaveCount(1);
   await expect(rows.first()).toContainText(opName);
@@ -194,6 +195,6 @@ test("engineer checks a switch operation, saves it, adds evidence and finds it i
   await expect(rows.first()).toContainText("Uygulandı");
 
   await page.getByLabel("Durum").selectOption("cancelled");
-  await page.getByRole("button", { name: "Filtrele" }).click();
+  await page.getByRole("button", { name: "Ara", exact: true }).click();
   await expect(page.getByTestId("history-empty")).toBeVisible();
 });

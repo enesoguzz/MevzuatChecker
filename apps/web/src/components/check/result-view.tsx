@@ -1,11 +1,13 @@
 import type { StoredCheckResult } from "@uyumkontrol/content";
 import type { ArticleRef, Finding } from "@uyumkontrol/rules-engine";
 import type { OverallStatus } from "@uyumkontrol/shared";
-import { BookOpen, ClipboardCheck, ExternalLink, FileCheck2, ListChecks, Ban } from "lucide-react";
+import { ArrowRight, ExternalLink, Paperclip, X } from "lucide-react";
 import { getFormatter, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
+import { Disclosure } from "@/components/ui/disclosure";
 import { cn } from "@/lib/utils";
-import { OUTCOME_RANK, OUTCOME_STYLE, OutcomeChip } from "./outcome";
+import { OUTCOME_RANK, OutcomeChip } from "./outcome";
+import { DemoNotice, Verdict } from "./verdict";
 
 export interface ArticleDetail {
   body: string;
@@ -63,30 +65,34 @@ function groupByControl(findings: Finding[]) {
   return [...map.values()].sort((a, b) => OUTCOME_RANK[b.outcome] - OUTCOME_RANK[a.outcome]);
 }
 
-/** Yap / Yapma / Kanıt listeleri: tekrarlar atılır, her madde en kötü sonucuyla işaretlenir. */
+/** Yap / Yapma / Kanıt listeleri: tekrarlar atılır, en kötü sonuçtan gelenler üstte. */
 function collect(findings: Finding[], pick: (f: Finding) => string[]) {
-  const map = new Map<string, OverallStatus>();
-  for (const f of [...findings].sort((a, b) => OUTCOME_RANK[b.outcome] - OUTCOME_RANK[a.outcome])) {
-    for (const s of pick(f)) if (!map.has(s)) map.set(s, f.outcome);
-  }
-  return [...map.entries()];
+  const sorted = [...findings].sort((a, b) => OUTCOME_RANK[b.outcome] - OUTCOME_RANK[a.outcome]);
+  return [...new Set(sorted.flatMap(pick))];
 }
 
+const LISTS = [
+  { key: "todo", icon: ArrowRight, tone: "text-primary", pick: (f: Finding) => f.mustDo },
+  { key: "dont", icon: X, tone: "text-red-600", pick: (f: Finding) => f.mustNotDo },
+  {
+    key: "evidence",
+    icon: Paperclip,
+    tone: "text-slate-500",
+    pick: (f: Finding) => f.evidenceRequired,
+  },
+] as const;
+
+/** Sonuç ekranı: önce karar ve yapılacaklar, sonra dayanak; teknik ayrıntılar kapalı gelir. */
 export async function ResultView({
   stored,
   details,
-  editHref,
   demo,
-  compact,
   children,
 }: {
   stored: StoredCheckResult;
   details: Map<string, ArticleDetail>;
-  editHref?: string;
   demo?: boolean;
-  /** Dar sütunda (kayıt detayı) listeler tek sütuna iner. */
-  compact?: boolean;
-  /** Durum panelinin altına eklenen içerik (ör. kaydet formu, kayıt durumu). */
+  /** Yapılacaklar ile mevzuat arasına eklenen içerik (ör. kaydet formu, kanıtlar). */
   children?: ReactNode;
 }) {
   const t = await getTranslations("Check.result");
@@ -94,239 +100,148 @@ export async function ResultView({
   const tApp = await getTranslations("App");
   const format = await getFormatter();
   const r = stored.engine;
-  const style = OUTCOME_STYLE[r.overallStatus];
-  const Icon = style.icon;
   const regGroups = groupArticles(r.findings);
-  const articleCount = regGroups.reduce((n, g) => n + g.rows.length, 0);
   const controls = groupByControl(r.findings);
-  const lists = [
-    {
-      key: "todo",
-      title: t("todo"),
-      icon: ListChecks,
-      items: collect(r.findings, (f) => f.mustDo),
-    },
-    { key: "dont", title: t("dont"), icon: Ban, items: collect(r.findings, (f) => f.mustNotDo) },
-    {
-      key: "evidence",
-      title: t("evidence"),
-      icon: FileCheck2,
-      items: collect(r.findings, (f) => f.evidenceRequired),
-    },
-  ] as const;
+  const lists = LISTS.map((l) => ({ ...l, items: collect(r.findings, l.pick) })).filter(
+    (l) => l.items.length > 0,
+  );
   const date = (iso: string | null) =>
     iso ? format.dateTime(new Date(iso), { dateStyle: "medium", timeStyle: "short" }) : "—";
 
   return (
-    <div className="flex flex-col gap-6" data-testid="check-result">
-      {demo && (
-        <p className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950">
-          {tApp("demoNotice")}
-        </p>
+    <div className="flex flex-col gap-5" data-testid="check-result">
+      {demo && <DemoNotice>{tApp("demoNotice")}</DemoNotice>}
+
+      <Verdict
+        value={r.overallStatus}
+        label={tOutcome(r.overallStatus)}
+        explain={t(`explain.${r.overallStatus}`)}
+        testId="overall-status"
+      />
+
+      {lists.length > 0 && (
+        <section className="flex flex-col divide-y rounded-2xl border bg-white px-4 sm:px-5">
+          {lists.map((l) => (
+            <div key={l.key} className="py-4 sm:py-5" data-testid={`list-${l.key}`}>
+              <h2 className="mb-2.5 text-lg font-semibold">{t(l.key)}</h2>
+              <ul className="flex flex-col gap-2.5">
+                {l.items.map((text) => (
+                  <li key={text} className="flex gap-3">
+                    <l.icon className={cn("mt-0.5 size-5 shrink-0", l.tone)} aria-hidden />
+                    <span>{text}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
       )}
 
-      <section className={cn("rounded-2xl border-2 p-5 sm:p-6", style.panel)}>
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div className="flex items-start gap-4">
-            <Icon className={cn("mt-0.5 size-12 shrink-0", style.text)} aria-hidden />
-            <div className="flex flex-col gap-1">
-              <p className={cn("text-xs font-semibold tracking-wide uppercase", style.text)}>
-                {t("overall")}
-              </p>
-              <p
-                className={cn("text-3xl font-bold tracking-tight", style.text)}
-                data-testid="overall-status"
-                data-outcome={r.overallStatus}
-              >
-                {tOutcome(r.overallStatus)}
-              </p>
-              <p className={cn("max-w-2xl text-sm", style.text)}>
-                {t(`explain.${r.overallStatus}`)}
-              </p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                {t("counts", {
-                  findings: r.findings.length,
-                  regs: regGroups.length,
-                  articles: articleCount,
-                })}
-              </p>
-            </div>
+      {children}
+
+      <section className="flex flex-col gap-3" data-testid="regulations">
+        <h2 className="text-lg font-semibold">{t("regulations")}</h2>
+        {regGroups.length === 0 && <p className="text-muted-foreground">{t("noArticles")}</p>}
+        {regGroups.map((g) => (
+          <div
+            key={g.code}
+            className="rounded-2xl border bg-white"
+            data-testid={`regulation-${g.code}`}
+          >
+            <h3 className="px-4 py-3 text-sm font-semibold text-muted-foreground sm:px-5">
+              {g.name}
+            </h3>
+            {g.rows.map(({ article: a, outcome, controls: ctl }) => {
+              const d = details.get(a.id);
+              return (
+                <Disclosure
+                  key={a.id}
+                  className="rounded-none border-0 border-t bg-transparent"
+                  testId="article"
+                  summary={
+                    <>
+                      <span className="mr-2 font-semibold">{a.number}</span>
+                      {a.title}
+                    </>
+                  }
+                >
+                  <div className="flex flex-col gap-3 text-sm">
+                    <p className="flex flex-wrap items-center gap-2">
+                      <OutcomeChip value={outcome} label={tOutcome(outcome)} />
+                      <span className="text-muted-foreground">
+                        {d?.level ? `${t("level", { level: d.level })} · ` : ""}
+                        {ctl.join(" · ")}
+                      </span>
+                    </p>
+                    {d?.body && <p className="leading-relaxed whitespace-pre-line">{d.body}</p>}
+                    {a.sourceUrl && (
+                      <a
+                        href={a.sourceUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex w-fit items-center gap-1 font-medium text-primary hover:underline"
+                      >
+                        {t("source")}
+                        <ExternalLink className="size-3.5" aria-hidden />
+                      </a>
+                    )}
+                  </div>
+                </Disclosure>
+              );
+            })}
           </div>
-        </div>
-        <div className="mt-5 rounded-xl border bg-white/70 p-4">
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-              {t("input")}
-            </p>
-            {editHref && (
-              <a href={editHref} className="text-xs font-medium underline underline-offset-2">
-                {t("edit")}
-              </a>
-            )}
-          </div>
-          <p className="font-medium" data-testid="checked-operation">
-            {stored.deviceType.name} · {stored.operation.name}
+        ))}
+        {r.excluded.length > 0 && (
+          <p className="text-sm text-muted-foreground">
+            {t("excluded", { count: r.excluded.length })}
           </p>
-          {stored.params.length > 0 && (
-            <dl className="mt-2 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
+        )}
+        {stored.attributions.map((a) => (
+          <p key={a.code} className="text-xs break-words text-muted-foreground">
+            {t("attribution")}: {a.attribution}
+          </p>
+        ))}
+      </section>
+
+      <Disclosure
+        summary={<span className="font-medium">{t("technical")}</span>}
+        testId="technical"
+        bodyClassName="flex flex-col gap-6 text-sm"
+      >
+        {stored.params.length > 0 && (
+          <div>
+            <h3 className="mb-2 font-semibold">{t("input")}</h3>
+            <dl className="divide-y">
               {stored.params.map((p) => (
-                <div key={p.key} className="flex justify-between gap-3 border-b border-dashed py-1">
+                <div key={p.key} className="flex justify-between gap-3 py-1.5">
                   <dt className="text-muted-foreground">{p.label}</dt>
                   <dd className="text-right font-medium">{p.value.join(", ")}</dd>
                 </div>
               ))}
             </dl>
-          )}
-        </div>
-        {children}
-      </section>
-
-      {r.findings.length > 0 && (
-        <section className="flex flex-col gap-3">
-          <h2 className="flex items-center gap-2 text-lg font-semibold">
-            <ClipboardCheck className="size-5" aria-hidden />
-            {t("actionsTitle")}
-          </h2>
-          <div className={cn("grid gap-4", compact ? "xl:grid-cols-3" : "md:grid-cols-3")}>
-            {lists.map((l) => (
-              <div
-                key={l.key}
-                className="flex flex-col gap-2 rounded-xl border bg-card p-4 shadow-sm"
-                data-testid={`list-${l.key}`}
-              >
-                <p className="flex items-center gap-2 text-sm font-semibold">
-                  <l.icon className="size-4" aria-hidden />
-                  {l.title}
-                </p>
-                {l.items.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">—</p>
-                ) : (
-                  <ul className="flex flex-col gap-2 text-sm">
-                    {l.items.map(([text, outcome]) => (
-                      <li key={text} className="flex gap-2">
-                        <span
-                          className={cn(
-                            "mt-1.5 size-2 shrink-0 rounded-full",
-                            OUTCOME_STYLE[outcome].bar,
-                          )}
-                          aria-hidden
-                        />
-                        <span>{text}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            ))}
           </div>
-        </section>
-      )}
-
-      <section className="flex flex-col gap-3" data-testid="regulations">
-        <div>
-          <h2 className="flex items-center gap-2 text-lg font-semibold">
-            <BookOpen className="size-5" aria-hidden />
-            {t("regulations")}
-          </h2>
-          <p className="text-sm text-muted-foreground">{t("regulationsHint")}</p>
-        </div>
-        {regGroups.length === 0 && (
-          <p className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">
-            {t("noArticles")}
-          </p>
         )}
-        {regGroups.map((g) => (
-          <div
-            key={g.code}
-            className="overflow-hidden rounded-xl border bg-card shadow-sm"
-            data-testid={`regulation-${g.code}`}
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b bg-muted/40 px-4 py-3">
-              <p className="font-semibold">{g.name}</p>
-              <span className="rounded-md border bg-background px-2 py-0.5 text-xs font-medium">
-                {g.code}
-              </span>
-            </div>
-            <ul className="divide-y">
-              {g.rows.map(({ article: a, outcome, controls: ctl }) => {
-                const d = details.get(a.id);
-                return (
-                  <li key={a.id} className="flex flex-col gap-2 px-4 py-3" data-testid="article">
-                    <div className="flex flex-wrap items-start justify-between gap-2">
-                      <div className="flex min-w-0 flex-col gap-0.5">
-                        <p className="font-medium">
-                          {a.sourceUrl ? (
-                            <a
-                              href={a.sourceUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center gap-1 underline-offset-2 hover:underline"
-                            >
-                              {a.number}
-                              <ExternalLink className="size-3.5" aria-label={t("source")} />
-                            </a>
-                          ) : (
-                            a.number
-                          )}{" "}
-                          <span className="font-normal">— {a.title}</span>
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                          {d?.level ? `${t("level", { level: d.level })} · ` : ""}
-                          {ctl.join(" · ")}
-                        </p>
-                      </div>
-                      <OutcomeChip value={outcome} label={tOutcome(outcome)} />
-                    </div>
-                    {d?.body && (
-                      <details className="group text-sm">
-                        <summary className="cursor-pointer text-xs font-medium text-muted-foreground select-none">
-                          {t("articleText")}
-                        </summary>
-                        <p className="mt-2 rounded-md bg-muted/50 p-3 whitespace-pre-line">
-                          {d.body}
-                        </p>
-                      </details>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
-      </section>
-
-      <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-semibold">{t("findings")}</h2>
-        {controls.length === 0 && (
-          <p className="text-sm text-muted-foreground">{t("noFindings")}</p>
-        )}
-        <div className={cn("grid gap-4", !compact && "lg:grid-cols-2")}>
+        <div className="flex flex-col gap-3">
+          <h3 className="font-semibold">{t("findings")}</h3>
+          {controls.length === 0 && <p className="text-muted-foreground">{t("noFindings")}</p>}
           {controls.map((g) => (
             <article
               key={g.control.id}
-              className="relative flex flex-col gap-3 overflow-hidden rounded-xl border bg-card p-4 pl-5 shadow-sm"
+              className="flex flex-col gap-2 rounded-xl border p-4"
               data-testid="finding"
             >
-              <span
-                className={cn("absolute inset-y-0 left-0 w-1.5", OUTCOME_STYLE[g.outcome].bar)}
-              />
               <div className="flex flex-wrap items-start justify-between gap-2">
-                <div>
-                  <p className="text-xs text-muted-foreground">
-                    {t("control")} · {g.control.category}
-                  </p>
-                  <p className="font-semibold">{g.control.title}</p>
-                </div>
+                <p className="font-semibold">{g.control.title}</p>
                 <OutcomeChip value={g.outcome} label={tOutcome(g.outcome)} />
               </div>
               {g.items.map((f) => (
-                <div key={f.ruleId} className="flex flex-col gap-2 text-sm">
+                <div key={f.ruleId} className="flex flex-col gap-2">
                   <FindingList title={t("todo")} items={f.mustDo} />
                   <FindingList title={t("dont")} items={f.mustNotDo} />
                   <FindingList title={t("evidence")} items={f.evidenceRequired} />
                 </div>
               ))}
-              <p className="text-xs text-muted-foreground">
+              <p className="text-muted-foreground">
                 {t("articlesOf")}:{" "}
                 {[...new Map(g.items.flatMap((f) => f.articles).map((a) => [a.id, a])).values()]
                   .map((a) => `${a.regulationCode} ${a.number}`)
@@ -335,16 +250,7 @@ export async function ResultView({
             </article>
           ))}
         </div>
-        {r.excluded.length > 0 && (
-          <p className="text-xs text-muted-foreground">
-            {t("excluded", { count: r.excluded.length })}
-          </p>
-        )}
-      </section>
-
-      <section className="rounded-xl border bg-muted/30 p-4 text-xs text-muted-foreground">
-        <p className="mb-2 font-semibold text-foreground">{t("trace")}</p>
-        <dl className="grid gap-1 sm:grid-cols-2">
+        <dl className="flex flex-col gap-1 break-words text-muted-foreground">
           <div>
             <dt className="inline">{t("ruleVersions")}: </dt>
             <dd className="inline" data-testid="rule-versions">
@@ -366,15 +272,7 @@ export async function ResultView({
             <dd className="inline">{date(stored.evaluatedAt)}</dd>
           </div>
         </dl>
-        {stored.attributions.map((a) => (
-          <p key={a.code} className="mt-2">
-            {t("attribution")} — {a.attribution}
-          </p>
-        ))}
-        <p className="mt-2" data-testid="disclaimer">
-          {tApp("disclaimer")}
-        </p>
-      </section>
+      </Disclosure>
     </div>
   );
 }
@@ -383,7 +281,7 @@ function FindingList({ title, items }: { title: string; items: string[] }) {
   if (items.length === 0) return null;
   return (
     <div>
-      <p className="text-xs font-semibold text-muted-foreground uppercase">{title}</p>
+      <p className="font-medium">{title}</p>
       <ul className="list-disc pl-5">
         {items.map((s) => (
           <li key={s}>{s}</li>
