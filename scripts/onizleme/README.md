@@ -19,3 +19,6 @@ ayrı bir sayfada gösterilir.
 
 Sihirbazın parametre formlarındaki tüm seçenek kombinasyonları için sonuç sayfaları önceden üretilir
 (`--max-combos`, varsayılan 400/işlem); önizlemeye eklenen küçük betik formu ilgili sonuç sayfasına yönlendirir.
+
+Demo veritabanındaki örnek config taramaları da üretilir; PDF rapor ve maskeli kopya `dosyalar/` altına statik
+dosya olarak yazılır. Dosya yükleme önizlemede kapalıdır.

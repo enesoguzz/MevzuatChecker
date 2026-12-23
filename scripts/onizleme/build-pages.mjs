@@ -3,7 +3,7 @@
  * GitHub Pages için statik, tıklanabilir önizleme üretir (uygulama kodundan ayrı, CI dışında).
  *
  * Çalışan bir uygulamaya (demo veritabanıyla `pnpm build && pnpm start`) yönetici olarak girer;
- * kontrol sihirbazını, kontrol geçmişini, /admin altını ve kataloğu dolaşıp sunucunun ürettiği
+ * kontrol sihirbazını, config taramalarını, kontrol geçmişini, /admin altını ve kataloğu dolaşıp sunucunun ürettiği
  * HTML'i kaydeder. Sihirbazın parametre formlarındaki tüm seçenek kombinasyonları için sonuç
  * sayfaları önceden üretilir; küçük bir betik formu ilgili sonuç sayfasına yönlendirir.
  * Uygulamanın JavaScript'i çıkarılır; giriş ve kaydetme kapalıdır. Her sayfaya önizleme uyarısı
@@ -58,10 +58,11 @@ const link = (href, text) =>
 const BANNER = (extra) => `
 <div style="position:sticky;top:0;z-index:1000;background:#1e3a8a;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px">
   <strong>Statik önizleme</strong> — örnek bir banka kurumu (BİG Rehberi + BDDK yönetmeliği) ile.
-  Sihirbazda seçim yapıp "Uyumu kontrol et"e basabilirsiniz; sonuçlar önceden hesaplandı. Kaydetme, kanıt ekleme ve filtre önizlemede kapalı.
+  Sihirbazda seçim yapıp "Uyumu kontrol et"e basabilirsiniz; sonuçlar önceden hesaplandı. Dosya yükleme, kaydetme, kanıt ekleme ve filtre önizlemede kapalı.
   <strong>Kurallar, Yap/Yapma listeleri ve kontrol–madde eşlemeleri uzman onayı bekleyen ÖRNEKLERDİR.</strong><br>
   ${link("/kontrol/", "Yeni kontrol")} ·
   ${link("/kontrol/SWITCH/SW_PORT_ENABLE/", "Örnek: switch port açma")} ·
+  ${link("/taramalar/", "Örnek config taramaları ve PDF rapor")} ·
   ${link("/kontroller/", "Kontrol geçmişi")} ·
   ${link("/admin/", "Yönetim paneli")}
   ${extra ?? ""}
@@ -70,7 +71,7 @@ const BANNER = (extra) => `
 document.addEventListener("submit", function (e) {
   var f = e.target;
   e.preventDefault();
-  if (!f.hasAttribute("data-check-form")) { alert("Önizlemede kaydetme, kanıt ekleme ve filtre kapalı."); return; }
+  if (!f.hasAttribute("data-check-form")) { alert(f.querySelector("input[type=file]") ? "Önizlemede dosya yükleme kapalı. Örnek sonuçlar için üstteki 'Örnek config taramaları' bağlantısına bakın." : "Önizlemede kaydetme, kanıt ekleme ve filtre kapalı."); return; }
   var names = Array.from(new Set(Array.from(f.elements).map(function (x) { return x.name; }).filter(function (n) { return n && n.indexOf("p_") === 0; }))).sort();
   var slug = names.map(function (n) {
     var v = Array.from(f.elements).filter(function (x) { return x.name === n && (x.checked || (x.type !== "radio" && x.type !== "checkbox")) && x.value; }).map(function (x) { return x.value; }).sort();
@@ -80,6 +81,12 @@ document.addEventListener("submit", function (e) {
   location.href = act + "/" + (slug || "bos") + "/";
 }, true);
 </script>`;
+
+/** Tarama indirmeleri (PDF rapor, maskeli kopya) → önizlemedeki statik dosya. */
+const downloadFile = (p) => {
+  const m = /^\/?api\/tarama\/([^/?]+)(\/rapor)?$/.exec(p);
+  return m && `dosyalar/${m[1]}/${m[2] ? "tarama-raporu.pdf" : "maskeli-config.txt"}`;
+};
 
 function transform(html, extraBanner) {
   return (
@@ -95,6 +102,8 @@ function transform(html, extraBanner) {
           return /^kontrol\/[^/]+\/[^/]+\/sonuc$/.test(p)
             ? `${attr}="${BASE}/${p}/"`
             : `${attr}="#"`;
+        const file = downloadFile(p);
+        if (file) return `${attr}="${BASE}/${file}"`;
         if (p.startsWith("_next/")) return `${attr}="${BASE}/${rest}"`;
         const clean = p.replace(/\/$/, "");
         // Sorgu dizgili sayfalar (ör. kural deneme ?op=) önizlemede tek bir örnekle temsil edilir.
@@ -124,7 +133,7 @@ async function main() {
 
   // /admin ve / altında gezinme (aynı köken, sorgusuz yollar).
   const seen = new Set();
-  const queue = ["/", "/kontrol", "/kontroller", "/admin", "/islemler"];
+  const queue = ["/", "/kontrol", "/taramalar", "/kontroller", "/admin", "/islemler"];
   const paramPages = [];
   const max = Number(a["max-pages"]);
   while (queue.length && seen.size < max) {
@@ -136,6 +145,14 @@ async function main() {
     for (const m of html.matchAll(/href="(\/[^"#?]*)"/g)) {
       const link = m[1].replace(/\/$/, "") || "/";
       if (!SKIP.test(link) && !seen.has(link)) queue.push(link);
+    }
+    for (const m of html.matchAll(/href="(\/api\/tarama\/[^"]+)"/g)) {
+      const url = m[1].replaceAll("&amp;", "&");
+      const file = path.join(a.out, downloadFile(url.split("?")[0]));
+      const r = await fetch(a.app + url, { headers: { cookie } });
+      if (!r.ok) throw new Error(`İndirilemedi: ${url} (${r.status})`);
+      mkdirSync(path.dirname(file), { recursive: true });
+      writeFileSync(file, Buffer.from(await r.arrayBuffer()));
     }
     if (html.includes("data-check-form")) paramPages.push([p, html]);
     save(p, transform(html));
