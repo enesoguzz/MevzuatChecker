@@ -11,6 +11,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@uyumkontrol/config-parser": "workspace:*",
     "@uyumkontrol/content": "workspace:*",
     "@uyumkontrol/db": "workspace:*",
     "@uyumkontrol/rules-engine": "workspace:*",

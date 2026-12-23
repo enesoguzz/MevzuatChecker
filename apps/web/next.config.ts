@@ -24,6 +24,7 @@ const nextConfig: NextConfig = {
   output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   transpilePackages: [
     "@uyumkontrol/shared",
+    "@uyumkontrol/config-parser",
     "@uyumkontrol/rules-engine",
     "@uyumkontrol/db",
     "@uyumkontrol/content",
