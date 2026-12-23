@@ -40,7 +40,11 @@ export default tseslint.config(
   },
   {
     // Kural motoru ve paylaşılan tipler framework bağımsız kalmalı.
-    files: ["packages/rules-engine/**/*.ts", "packages/shared/**/*.ts"],
+    files: [
+      "packages/config-parser/**/*.ts",
+      "packages/rules-engine/**/*.ts",
+      "packages/shared/**/*.ts",
+    ],
     rules: {
       "no-restricted-imports": [
         "error",

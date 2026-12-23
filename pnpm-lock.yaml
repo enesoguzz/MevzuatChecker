@@ -41,6 +41,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@uyumkontrol/config-parser':
+        specifier: workspace:*
+        version: link:../../packages/config-parser
       '@uyumkontrol/content':
         specifier: workspace:*
         version: link:../../packages/content
@@ -118,8 +121,13 @@ importers:
         specifier: 1.4.0
         version: 1.4.0
 
+  packages/config-parser: {}
+
   packages/content:
     dependencies:
+      '@uyumkontrol/config-parser':
+        specifier: workspace:*
+        version: link:../config-parser
       '@uyumkontrol/db':
         specifier: workspace:*
         version: link:../db
