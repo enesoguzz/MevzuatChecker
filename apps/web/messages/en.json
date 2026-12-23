@@ -669,6 +669,27 @@
       "unmatched": "No matching rule",
       "ignored": "Config sections read but not evaluated ({count})",
       "parser": "Parser version"
+    },
+    "report": {
+      "download": "Download PDF report",
+      "title": "Config Scan Report",
+      "org": "Organization",
+      "device": "Device",
+      "file": "File",
+      "scannedBy": "Scanned by",
+      "evaluatedAt": "Scan date",
+      "reference": "Ticket",
+      "regulations": "Applicable regulations",
+      "problemList": "Summary of gaps",
+      "control": "Control",
+      "places": "Places",
+      "result": "Result",
+      "problems": "Gaps and required actions",
+      "linesLimited": "Config lines are shown for the first {shown} places. Others: {names}",
+      "undetermined": "To be checked on the device",
+      "compliant": "Compliant",
+      "maskNote": "Passwords, keys and similar secrets are masked. The report may contain IP addresses and user names, share it accordingly.",
+      "page": "Page {page} / {total}"
     }
   }
 }

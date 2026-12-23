@@ -1,41 +1,20 @@
 import type { ScanTarget, StoredScanResult } from "@uyumkontrol/content";
-import type { Finding } from "@uyumkontrol/rules-engine";
-import { CircleHelp, ExternalLink } from "lucide-react";
+import { CircleHelp, ExternalLink, FileText } from "lucide-react";
 import { getFormatter, getTranslations } from "next-intl/server";
-import { OUTCOME_RANK, OUTCOME_STYLE, OutcomeChip } from "@/components/check/outcome";
+import { OUTCOME_STYLE, OutcomeChip } from "@/components/check/outcome";
 import { cn } from "@/lib/utils";
+import { summarizeScan, type FindingGroup } from "./summary";
 
 /** Satırlarıyla birlikte açılabilen hedef sayısı; fazlası yalnızca adıyla listelenir. */
 const DETAILED_TARGETS = 100;
 
-interface FindingGroup {
-  finding: Finding;
-  targets: ScanTarget[];
-}
-
-/** Aynı kurala takılan hedefler (ör. 40 port) tek bulguda toplanır; en kötü sonuç üstte. */
-function groupFindings(stored: StoredScanResult): FindingGroup[] {
-  const map = new Map<string, FindingGroup>();
-  for (const target of stored.targets) {
-    for (const id of target.findings) {
-      const g = map.get(id);
-      if (g) g.targets.push(target);
-      else map.set(id, { finding: stored.rules[id]!, targets: [target] });
-    }
-  }
-  return [...map.values()].sort(
-    (a, b) =>
-      OUTCOME_RANK[b.finding.outcome] - OUTCOME_RANK[a.finding.outcome] ||
-      b.finding.priority - a.finding.priority ||
-      (a.finding.ruleKey < b.finding.ruleKey ? -1 : 1),
-  );
-}
-
 export async function ScanResultView({
   stored,
   demo,
+  reportHref,
 }: {
   stored: StoredScanResult;
+  reportHref: string;
   demo?: boolean;
 }) {
   const t = await getTranslations("Scan");
@@ -45,15 +24,7 @@ export async function ScanResultView({
   const format = await getFormatter();
   const style = OUTCOME_STYLE[stored.overallStatus];
   const Icon = style.icon;
-  const groups = groupFindings(stored);
-  const problems = groups.filter((g) => g.finding.outcome !== "compliant");
-  const compliant = groups.filter((g) => g.finding.outcome === "compliant");
-  const undetermined = stored.targets.filter((x) => x.undetermined.length > 0);
-  const unmatched = stored.targets.filter(
-    (x) => x.findings.length === 0 && x.undetermined.length === 0,
-  );
-  const skipped = new Map<string, StoredScanResult["skipped"]>();
-  for (const s of stored.skipped) skipped.set(s.reason, [...(skipped.get(s.reason) ?? []), s]);
+  const { problems, compliant, undetermined, unmatched, skipped } = summarizeScan(stored);
   const targetName = (x: Pick<ScanTarget, "kind" | "name">) =>
     x.kind === "policy" ? t("policyName", { id: x.name }) : x.name;
   const date = (iso: string | null) =>
@@ -177,6 +148,14 @@ export async function ScanResultView({
               unknown: undetermined.length,
             })}
           </p>
+          <a
+            href={reportHref}
+            className="mt-4 inline-flex items-center gap-2 rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700"
+            data-testid="report-download"
+          >
+            <FileText className="size-4" aria-hidden />
+            {t("report.download")}
+          </a>
         </div>
       </section>
 

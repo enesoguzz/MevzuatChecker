@@ -204,3 +204,10 @@ not_contains, contains_any, contains_all, contains_none, gt, gte, lt, lte, exist
 - **Trunk portta VLAN amacı sorulmaz** (`notApplicable`); port-channel üyeleri Port-channel üzerinden değerlendirilir.
 - **Eksik dosya reddedilir** (kapanmayan blok/tırnak/banner): kısmi sonuç yanıltıcı olur. NX-OS, IOS XR ve ASA
   şimdilik desteklenmez. Dosya sınırı 5 MB.
+
+## 2026-12-23 — Tarama raporu (PDF)
+
+- Alan uzmanı kararı: rapor PDF olarak iner. Sunucuda `@react-pdf/renderer` ile üretilir (tarayıcı gerektirmez, Vercel'de
+  çalışır); Türkçe karakterler için DejaVu fontu `dejavu-fonts-ttf` paketinden okunur.
+- Rapor kaydedilmez, her indirmede kayıtlı `StoredScanResult`'tan üretilir; yeniden değerlendirme yapmaz. Ekranla aynı
+  gruplamayı (`components/scan/summary.ts`) kullanır. Bulgu başına ilk 20 yerin config satırları, kalanların adı yazılır.

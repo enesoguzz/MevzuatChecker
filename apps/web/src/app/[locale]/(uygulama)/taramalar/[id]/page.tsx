@@ -1,7 +1,7 @@
 import { INTERFACE_ZONES, VLAN_PURPOSES, type ConfigQuestion } from "@uyumkontrol/config-parser";
 import { getScan, scanQuestions } from "@uyumkontrol/content";
 import { ArrowLeft, Download } from "lucide-react";
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckActionForm } from "@/components/check/check-action-form";
@@ -61,7 +61,11 @@ export default async function ScanPage({ params }: { params: Promise<{ id: strin
         </a>
       </div>
       {scan.stored ? (
-        <ScanResultView stored={scan.stored} demo={isDemoContent()} />
+        <ScanResultView
+          stored={scan.stored}
+          demo={isDemoContent()}
+          reportHref={`/api/tarama/${scan.id}/rapor?dil=${await getLocale()}`}
+        />
       ) : canWriteChecks(ctx.role) ? (
         <Questions scanId={scan.id} questions={scanQuestions(scan)} />
       ) : (

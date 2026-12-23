@@ -136,6 +136,13 @@ describe("Cisco IOS", () => {
     expect(m.unknown.mgmt_protocols!.maybe).toEqual(["http", "https", "ping", "ssh", "telnet"]);
   });
 
+  it("lists unevaluated sections without values", () => {
+    const names = p.ignoredSections.map((x) => x.name);
+    expect(names).toContain("tacacs server");
+    expect(p.ignoredSections.find((x) => x.name === "username")?.count).toBe(2);
+    expect(names.join(" ")).not.toMatch(/admin|yedek|Building/);
+  });
+
   it("asks each VLAN once and shows its name", () => {
     expect(p.questions.map((q) => [q.id, q.detail, q.usedBy])).toEqual([
       ["vlan:1", null, 1],

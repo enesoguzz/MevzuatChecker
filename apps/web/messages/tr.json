@@ -669,6 +669,27 @@
       "unmatched": "Eşleşen kural yok",
       "ignored": "Okunup değerlendirilmeyen config bölümleri ({count})",
       "parser": "Okuyucu sürümü"
+    },
+    "report": {
+      "download": "PDF raporu indir",
+      "title": "Config Tarama Raporu",
+      "org": "Kurum",
+      "device": "Cihaz",
+      "file": "Dosya",
+      "scannedBy": "Taramayı yapan",
+      "evaluatedAt": "Tarama tarihi",
+      "reference": "Ticket",
+      "regulations": "Tabi olunan mevzuat",
+      "problemList": "Eksiklerin özeti",
+      "control": "Kontrol",
+      "places": "Yer",
+      "result": "Sonuç",
+      "problems": "Eksikler ve yapılması gerekenler",
+      "linesLimited": "İlk {shown} yerin config satırları gösteriliyor. Diğerleri: {names}",
+      "undetermined": "Cihazda elle kontrol edilecekler",
+      "compliant": "Uygun bulunanlar",
+      "maskNote": "Parola, anahtar ve benzeri gizli değerler maskelenmiştir. Rapor IP adresleri ve kullanıcı adları içerebilir, buna göre paylaşın.",
+      "page": "Sayfa {page} / {total}"
     }
   }
 }

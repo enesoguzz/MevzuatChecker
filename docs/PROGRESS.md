@@ -155,8 +155,9 @@ Açık:
 - [x] Motor: kısmi bilgiyle değerlendirme ("Belirlenemedi")
 - [x] `ConfigScan` tablosu (kurum kapsamlı, yalnızca maskeli kopya), denetim kaydı
 - [x] Ekranlar: tarama listesi, yükleme, VLAN/arayüz soruları, satır ve madde bağlantılı sonuç, maskeli kopya indirme
+- [x] PDF rapor: özet, eksikler ve yapılması gerekenler, elle kontrol edilecekler, değerlendirilmeyenler
 - [x] Kabul: bulgular doğru satıra bağlanıyor; aynı dosya + cevap aynı sonucu veriyor; gizli değerler kayıtta ve
-      ekranda yok; başka kurum taramayı göremiyor (194 birim/entegrasyon, 9 e2e test)
+      ekranda yok; başka kurum taramayı göremiyor (195 birim/entegrasyon, 9 e2e test)
 
 Açık:
 

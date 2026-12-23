@@ -134,6 +134,7 @@ Sonraki fazlarda: `packages/llm`, `packages/billing`.
   `FW_MGMT_ACCESS`, `FW_POLICY_ADD`, `FW_LOG_CONFIG`); kararı `evaluate()` verir (`partial` ile). Bu kodlar değişmemeli.
 - Kesin okunamayan ayar tahmin edilmez: `undetermined` ("Belirlenemedi"). Yalnızca belgelenmiş, sürümden bağımsız
   varsayılanlar kullanılır ve sonuçta belirtilir. Okuyucu değişirse `PARSER_VERSION` artırılır.
+- PDF raporu: `/api/tarama/[id]/rapor` (`apps/web/src/server/scan-report.tsx`), yalnızca kayıtlı sonuçtan üretilir.
 - Repoya gerçek cihaz config'i girmez; örnekler `packages/config-parser/src/samples`.
 
 ## Kod kuralları

@@ -11,7 +11,7 @@ import type {
 import { INTERFACE_ZONES, VLAN_PURPOSES } from "./types";
 
 /** Aynı metinden farklı sonuç üretebilecek her okuyucu değişikliğinde artırılır; kayıtta saklanır. */
-export const PARSER_VERSION = "1.0.0";
+export const PARSER_VERSION = "1.0.1";
 
 export function parseConfig(text: string, vendor: ConfigVendor): ParsedConfig {
   const base = { parserVersion: PARSER_VERSION, vendor, lineCount: text.split("\n").length };
@@ -27,7 +27,11 @@ export function parseConfig(text: string, vendor: ConfigVendor): ParsedConfig {
         suggested: null,
       })),
       skipped: p.skipped,
-      ignoredSections: summarize(p.ignored.map((b) => ({ name: ciscoSection(b.text), line: b.n }))),
+      ignoredSections: summarize(
+        p.ignored
+          .filter((b) => !/^(Building|Current) configuration/i.test(b.text))
+          .map((b) => ({ name: ciscoSection(b.text), line: b.n })),
+      ),
     };
   }
   const p = parseFortios(text);
@@ -50,6 +54,7 @@ const finish = (facts: ConfigFact[]) =>
 
 /** Komutun yalnızca ilk iki sözcüğü: değerler (ad, adres) bölüm listesine girmez. */
 function ciscoSection(text: string): string {
+  if (/^username /i.test(text)) return "username";
   return text
     .replace(/^no /i, "")
     .split(/\s+/)

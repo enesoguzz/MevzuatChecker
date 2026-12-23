@@ -146,9 +146,18 @@ test("engineer uploads a Cisco config and sees findings with lines and articles"
   expect(await masked.text()).toContain("snmp-server community ********");
   expect(await masked.text()).not.toContain("GIZLI");
 
-  // Oturumsuz istek maskeli kopyaya erişemez.
+  const reportHref = (await page.getByTestId("report-download").getAttribute("href"))!;
+  const report = await page.request.get(reportHref);
+  expect(report.status()).toBe(200);
+  expect(report.headers()["content-type"]).toBe("application/pdf");
+  expect(report.headers()["content-disposition"]).toContain("tarama-raporu-SW-KAT1-");
+  expect((await report.body()).subarray(0, 5).toString()).toBe("%PDF-");
+
+  // Oturumsuz istek maskeli kopyaya ve rapora erişemez.
   const anonymous = await browser.newContext();
-  expect((await anonymous.request.get(new URL(href, page.url()).href)).status()).toBe(404);
+  for (const h of [href, reportHref]) {
+    expect((await anonymous.request.get(new URL(h, page.url()).href)).status()).toBe(404);
+  }
   await anonymous.close();
 
   await page.getByRole("link", { name: "Taramalara dön" }).click();
