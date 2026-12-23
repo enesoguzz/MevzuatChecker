@@ -1,10 +1,11 @@
-<!DOCTYPE html><html lang="tr"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="/MevzuatChecker/_next/static/chunks/3zjmtwepqxp4o.css" data-precedence="next"/><title>UyumKontrol</title><meta name="description" content="Ağ ve güvenlik değişiklikleri için mevzuat uyum kontrol platformu"/></head><body class="min-h-dvh antialiased">
+<!DOCTYPE html><html lang="tr"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="/MevzuatChecker/_next/static/chunks/1daclarnxzi4s.css" data-precedence="next"/><title>UyumKontrol</title><meta name="description" content="Ağ ve güvenlik değişiklikleri için mevzuat uyum kontrol platformu"/></head><body class="min-h-dvh antialiased">
 <div style="position:sticky;top:0;z-index:1000;background:#1e3a8a;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 16px">
   <strong>Statik önizleme</strong> — örnek bir banka kurumu (BİG Rehberi + BDDK yönetmeliği) ile.
-  Sihirbazda seçim yapıp "Uyumu kontrol et"e basabilirsiniz; sonuçlar önceden hesaplandı. Kaydetme, kanıt ekleme ve filtre önizlemede kapalı.
+  Sihirbazda seçim yapıp "Uyumu kontrol et"e basabilirsiniz; sonuçlar önceden hesaplandı. Dosya yükleme, kaydetme, kanıt ekleme ve filtre önizlemede kapalı.
   <strong>Kurallar, Yap/Yapma listeleri ve kontrol–madde eşlemeleri uzman onayı bekleyen ÖRNEKLERDİR.</strong><br>
   <a style="color:#fff;text-decoration:underline" href="/MevzuatChecker/kontrol/">Yeni kontrol</a> ·
   <a style="color:#fff;text-decoration:underline" href="/MevzuatChecker/kontrol/SWITCH/SW_PORT_ENABLE/">Örnek: switch port açma</a> ·
+  <a style="color:#fff;text-decoration:underline" href="/MevzuatChecker/taramalar/">Örnek config taramaları ve PDF rapor</a> ·
   <a style="color:#fff;text-decoration:underline" href="/MevzuatChecker/kontroller/">Kontrol geçmişi</a> ·
   <a style="color:#fff;text-decoration:underline" href="/MevzuatChecker/admin/">Yönetim paneli</a>
   
@@ -13,7 +14,7 @@
 document.addEventListener("submit", function (e) {
   var f = e.target;
   e.preventDefault();
-  if (!f.hasAttribute("data-check-form")) { alert("Önizlemede kaydetme, kanıt ekleme ve filtre kapalı."); return; }
+  if (!f.hasAttribute("data-check-form")) { alert(f.querySelector("input[type=file]") ? "Önizlemede dosya yükleme kapalı. Örnek sonuçlar için üstteki 'Örnek config taramaları' bağlantısına bakın." : "Önizlemede kaydetme, kanıt ekleme ve filtre kapalı."); return; }
   var names = Array.from(new Set(Array.from(f.elements).map(function (x) { return x.name; }).filter(function (n) { return n && n.indexOf("p_") === 0; }))).sort();
   var slug = names.map(function (n) {
     var v = Array.from(f.elements).filter(function (x) { return x.name === n && (x.checked || (x.type !== "radio" && x.type !== "checkbox")) && x.value; }).map(function (x) { return x.value; }).sort();
