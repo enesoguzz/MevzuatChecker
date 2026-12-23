@@ -21,7 +21,7 @@ const HASH = /\$\w{1,3}\$(?:\\.|[^\s"\\])+/g;
 const LONG_TOKEN = /[A-Za-z0-9+/=]{32,}/g;
 /** Serbest metin (açıklama, banner, betik) içindeki "parola: x" kalıpları. */
 const IN_TEXT =
-  /((?<![\p{L}\p{N}])(?:pass(?:word|wd|phrase|code)?|pwd|parola(?:sı|si)?|[şs][iİ]fre(?:si)?|secret|psk|pin|token|api[-_ ]?key)(?:\s*[:=]\s*|\s+is\s+|\s+)(?:\\?["'])?)((?:(?!\^C|\u0003)(?:\\.|[^\s"\\]))+)/giu;
+  /((?<![\p{L}\p{N}])(?:pass(?:word|wd|phrase|code)?|pwd|parola(?:sı|si)?|[şs][iİ]fre(?:si)?|secret|psk|pin|token|api[-_ ]?key)(?:\s*[:=]\s*|\s+is\s+|\s+)(?:\\?["'])?)((?:(?!\^C)(?:\\.|[^\s"\\]))+)/giu;
 
 function maskCommon(s: string): string {
   return s.replace(URL_CREDENTIALS, `$1${MASK}@`).replace(HASH, MASK).replace(LONG_TOKEN, MASK);

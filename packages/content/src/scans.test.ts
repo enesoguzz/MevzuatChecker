@@ -1,7 +1,6 @@
 import { tenantDb, type TenantDb } from "@uyumkontrol/db";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
-import { CISCO_SAMPLE } from "../../config-parser/src/samples/cisco";
-import { FORTIOS_SAMPLE } from "../../config-parser/src/samples/fortios";
+import { CISCO_SAMPLE, FORTIOS_SAMPLE } from "@uyumkontrol/config-parser/samples";
 import { applyImport } from "./import";
 import {
   combineStatuses,

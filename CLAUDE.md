@@ -34,7 +34,8 @@ apps/web/               Next.js 16 (App Router) — UI + route handlers
       kural-deneme/     motoru örnek girdiyle çalıştırma (taslaklar dahil edilebilir)
     giris/              giriş (Better Auth, e-posta + parola)
     islemler/           yayımlanmış içerik kataloğu (son kullanıcı)
-    (uygulama)/         son kullanıcı uygulaması (oturum + kurum üyeliği): kontrol/ sihirbazı, kontroller/ geçmiş
+    (uygulama)/         son kullanıcı uygulaması (oturum + kurum üyeliği): kontrol/ sihirbazı, kontroller/ geçmiş,
+                        taramalar/ config taraması
                         ve kayıt detayı, actions.ts
   src/app/api/          route handler'lar (/api/health, /api/auth/*)
   src/server/           sunucu yardımcıları: auth, session/yetki, action durum yardımcıları
@@ -44,6 +45,7 @@ apps/web/               Next.js 16 (App Router) — UI + route handlers
   e2e/                  Playwright testleri
 packages/shared/        domain tipleri + zod şemaları (framework bağımsız)
 packages/rules-engine/  kural motoru (saf TS, framework/DB bağımsız)
+packages/config-parser/ cihaz config okuyucu + maskeleme (saf TS; Cisco IOS/IOS-XE, FortiOS)
 packages/db/            Prisma şeması, migration'lar, istemci, tenant kapsamlı katman (tenantDb)
 packages/content/       içerik servisleri: inceleme akışı, kural sürümleme, katalog, motor girdisi, içe aktarma, seed
 content/mevzuat/        resmî mevzuat paketleri (JSON, üretilmiş; elle düzenlenmez) + RAPOR.md
@@ -54,7 +56,7 @@ docs/                   PROGRESS.md, DECISIONS.md, import/ (CSV/JSON şablonlar�
 evals/                  LLM eşleştirme eval setleri (Faz 4)
 ```
 
-Sonraki fazlarda: `packages/llm`, `packages/fortios-parser`, `packages/billing`.
+Sonraki fazlarda: `packages/llm`, `packages/billing`.
 
 ## Komutlar
 
@@ -122,11 +124,23 @@ Sonraki fazlarda: `packages/llm`, `packages/fortios-parser`, `packages/billing`.
 - `DEMO_CONTENT=1` → sonuç ekranlarında "Örnek içerik" uyarısı (demo/önizleme ortamı).
 - GitHub Pages önizlemesi: `scripts/onizleme/` (demo veritabanıyla çalışan uygulamadan üretilir).
 
+## Config taraması
+
+- Akış: `/taramalar/yeni` yükleme → `/taramalar/[id]` sorular (VLAN amacı, arayüz bölgesi) → sonuç. Servis:
+  `packages/content/src/scans.ts` (`createScan`, `completeScan`; yalnızca `TenantDb`).
+- **Orijinal dosya hiçbir yere yazılmaz** (DB, disk, log, hata mesajı). Yalnızca maskeli kopya saklanır ve tarama
+  maskeli metin üzerinde yapılır. Yeni gizli alan görülürse `mask.ts` + örnek config'e "GIZLI" değeri eklenir.
+- Okuyucu ayarları mevcut işlem kodlarının parametrelerine çevirir (`SW_PORT_ENABLE`, `SW_MGMT_ACCESS`,
+  `FW_MGMT_ACCESS`, `FW_POLICY_ADD`, `FW_LOG_CONFIG`); kararı `evaluate()` verir (`partial` ile). Bu kodlar değişmemeli.
+- Kesin okunamayan ayar tahmin edilmez: `undetermined` ("Belirlenemedi"). Yalnızca belgelenmiş, sürümden bağımsız
+  varsayılanlar kullanılır ve sonuçta belirtilir. Okuyucu değişirse `PARSER_VERSION` artırılır.
+- Repoya gerçek cihaz config'i girmez; örnekler `packages/config-parser/src/samples`.
+
 ## Kod kuralları
 
 - TypeScript strict (+ `noUncheckedIndexedAccess`). `any` yok; tip import'ları `import type`.
 - İç paketler derlenmez; `exports` doğrudan `src/index.ts`'e işaret eder, Next `transpilePackages` ile derler.
-- `rules-engine` ve `shared` içinde `next`, `react`, `@prisma/*`, `@uyumkontrol/db` import'u ESLint ile yasak.
+- `rules-engine`, `config-parser` ve `shared` içinde `next`, `react`, `@prisma/*`, `@uyumkontrol/db` import'u ESLint ile yasak.
 - Testler kaynak dosyanın yanında: `*.test.ts`. E2E: `apps/web/e2e/*.spec.ts`.
 - DB entegrasyon testleri `DATABASE_URL_TEST` (adı `_test` ile biten DB) kullanır ve dosyalar sırayla
   çalışır (`--no-file-parallelism`); `resetDatabase` başka DB'de çalışmayı reddeder.

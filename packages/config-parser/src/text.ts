@@ -14,7 +14,11 @@ export function decodeConfig(data: Uint8Array): string {
     }
   }
   if (text.includes("\u0000")) throw new ConfigError("binary");
-  text = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+  // Banner ayracı bazı çıktılarda gerçek ETX karakteridir; IOS'un gösterdiği "^C" biçimine çevrilir.
+  text = text
+    .replace(/^\uFEFF/, "")
+    .replace(/\r\n?/g, "\n")
+    .replaceAll("\u0003", "^C");
   if (text.trim() === "") throw new ConfigError("empty");
   return text;
 }

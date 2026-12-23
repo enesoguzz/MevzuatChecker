@@ -2,7 +2,7 @@ import { ConfigError } from "./types";
 
 /** `banner motd ^C...` satırında banner kapanmamışsa ayracı, aksi halde null döner. */
 export function bannerDelimiter(line: string): string | null {
-  const m = /^banner\s+(?:\S+\s+)??(\^C|\u0003|[^\w\s])(.*)$/i.exec(line);
+  const m = /^banner\s+(?:\S+\s+)??(\^C|[^\w\s])(.*)$/i.exec(line);
   if (!m) return null;
   return m[2]!.includes(m[1]!) ? null : m[1]!;
 }
