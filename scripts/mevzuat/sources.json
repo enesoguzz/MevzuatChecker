@@ -1,0 +1,245 @@
+[
+  {
+    "code": "KVKK",
+    "file": "01_6698_KVKK_Kanun.pdf",
+    "parser": "articles",
+    "kind": "law",
+    "issuer": "TBMM",
+    "name": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
+    "gazetteDate": "2016-04-07",
+    "sourceUrl": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6698.pdf"
+  },
+  {
+    "code": "KVKK-REHBER",
+    "file": "02a_KVKK_Kisisel_Veri_Guvenligi_Rehberi.pdf",
+    "parser": "kvkk_guide",
+    "kind": "guide",
+    "issuer": "Kişisel Verileri Koruma Kurumu",
+    "name": "Kişisel Veri Güvenliği Rehberi (Teknik ve İdari Tedbirler)",
+    "sourceUrl": "https://www.kvkk.gov.tr/SharedFolderServer/CMSFiles/7512d0d4-f345-41cb-bc5b-8d5cf125e3a1.pdf",
+    "textPolicy": "titles_only",
+    "license": "Tüm hakları saklı (bireysel kullanım dışında çoğaltma izne tabi)",
+    "notes": "Rehberin kapak içi notuna göre içerik izin alınmadan kopyalanamaz/yayınlanamaz. Yalnızca bölüm başlıkları ve kaynak bağlantısı aktarıldı; metin için Kurumdan izin alınmalı."
+  },
+  {
+    "code": "KVKK-SILME",
+    "file": "02b_KVKK_Silme_Yok_Etme_Anonimlestirme_Yonetmeligi.pdf",
+    "parser": "articles",
+    "kind": "bylaw",
+    "issuer": "Kişisel Verileri Koruma Kurumu",
+    "name": "Kişisel Verilerin Silinmesi, Yok Edilmesi veya Anonim Hale Getirilmesi Hakkında Yönetmelik",
+    "gazetteDate": "2017-10-28",
+    "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=24038&MevzuatTur=7&MevzuatTertip=5"
+  },
+  {
+    "code": "KVKK-YURTDISI",
+    "file": "02c_KVKK_Yurt_Disina_Aktarim_Yonetmeligi.pdf",
+    "parser": "articles",
+    "kind": "bylaw",
+    "issuer": "Kişisel Verileri Koruma Kurumu",
+    "name": "Kişisel Verilerin Yurt Dışına Aktarılmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik",
+    "gazetteDate": "2024-07-10",
+    "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=40863&MevzuatTur=7&MevzuatTertip=5"
+  },
+  {
+    "code": "5651",
+    "file": "03_5651_Kanun.pdf",
+    "parser": "articles",
+    "kind": "law",
+    "issuer": "TBMM",
+    "name": "5651 sayılı İnternet Ortamında Yapılan Yayınların Düzenlenmesi ve Bu Yayınlar Yoluyla İşlenen Suçlarla Mücadele Edilmesi Hakkında Kanun",
+    "gazetteDate": "2007-05-23",
+    "sourceUrl": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5651.pdf"
+  },
+  {
+    "code": "5651-USUL",
+    "file": "04a_5651_Usul_ve_Esaslar_Yonetmeligi.pdf",
+    "parser": "articles",
+    "kind": "bylaw",
+    "issuer": "PLACEHOLDER (yayımlayan kurum doğrulanmalı)",
+    "name": "İnternet Ortamında Yapılan Yayınların Düzenlenmesine Dair Usul ve Esaslar Hakkında Yönetmelik",
+    "gazetteDate": "2007-11-30",
+    "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=11746&MevzuatTur=7&MevzuatTertip=5"
+  },
+  {
+    "code": "5651-TOPLU",
+    "file": "04b_5651_Internet_Toplu_Kullanim_Saglayicilari_Yonetmeligi.pdf",
+    "parser": "articles",
+    "kind": "bylaw",
+    "issuer": "PLACEHOLDER (yayımlayan kurum doğrulanmalı)",
+    "name": "İnternet Toplu Kullanım Sağlayıcıları Hakkında Yönetmelik",
+    "gazetteDate": "2017-04-11",
+    "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23501&MevzuatTur=7&MevzuatTertip=5"
+  },
+  {
+    "code": "5651-FAALIYET",
+    "file": "04c_5651_Erisim_ve_Yer_Saglayici_Faaliyet_Belgesi_Yonetmeligi.pdf",
+    "parser": "articles",
+    "kind": "bylaw",
+    "issuer": "PLACEHOLDER (yayımlayan kurum doğrulanmalı)",
+    "name": "Erişim Sağlayıcılara ve Yer Sağlayıcılara Faaliyet Belgesi Verilmesine İlişkin Usul ve Esaslar Hakkında Yönetmelik",
+    "gazetteDate": "2007-10-24",
+    "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=11679&MevzuatTur=7&MevzuatTertip=5"
+  },
+  {
+    "code": "7545",
+    "file": "05_7545_Siber_Guvenlik_Kanunu.pdf",
+    "parser": "articles",
+    "kind": "law",
+    "issuer": "TBMM",
+    "name": "7545 sayılı Siber Güvenlik Kanunu",
+    "gazetteDate": "2025-03-19",
+    "sourceUrl": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.7545.pdf"
+  },
+  {
+    "code": "CBG-2019-12",
+    "file": "06_CB_Genelgesi_2019-12_Bilgi_ve_Iletisim_Guvenligi_Tedbirleri.pdf",
+    "parser": "circular",
+    "kind": "circular",
+    "issuer": "Cumhurbaşkanlığı",
+    "name": "Cumhurbaşkanlığı Genelgesi 2019/12 — Bilgi ve İletişim Güvenliği Tedbirleri",
+    "gazetteDate": "2019-07-06",
+    "sourceUrl": "https://www.mevzuat.gov.tr/MevzuatMetin/CumhurbaskanligiGenelgeleri/20190706-12.pdf"
+  },
+  {
+    "code": "BIG",
+    "file": "07_BIG_Rehberi.pdf",
+    "parser": "big",
+    "kind": "guide",
+    "issuer": "Siber Güvenlik Başkanlığı",
+    "name": "Bilgi ve İletişim Güvenliği Rehberi",
+    "version": "1.1 (Mart 2026)",
+    "license": "CC BY 4.0",
+    "sourceUrl": "https://cdn.siberguvenlik.gov.tr/public/docs/bg_rehber.pdf"
+  },
+  {
+    "code": "SOME-2013",
+    "file": "08_SOME_Teblig_2013.pdf",
+    "parser": "articles",
+    "kind": "communique",
+    "issuer": "PLACEHOLDER (yayımlayan kurum doğrulanmalı)",
+    "name": "Siber Olaylara Müdahale Ekiplerinin Kuruluş, Görev ve Çalışmalarına Dair Usul ve Esaslar Hakkında Tebliğ",
+    "gazetteDate": "2013-11-11",
+    "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=19004&MevzuatTur=9&MevzuatTertip=5",
+    "notes": "Yürürlük durumu doğrulanmalı: 7545 sayılı Siber Güvenlik Kanunu ve Siber Güvenlik Başkanlığının kuruluşu sonrası geçerliliği teyit edilmedi."
+  },
+  {
+    "code": "CBG-2024-11",
+    "file": "09_CB_Genelgesi_2024-11_Ulusal_Siber_Guvenlik_Stratejisi_2024-2028.pdf",
+    "parser": "circular",
+    "kind": "circular",
+    "issuer": "Cumhurbaşkanlığı",
+    "name": "Cumhurbaşkanlığı Genelgesi 2024/11 — Ulusal Siber Güvenlik Stratejisi ve Eylem Planı (2024-2028)",
+    "gazetteDate": "2024-09-07",
+    "sourceUrl": "https://www.mevzuat.gov.tr/MevzuatMetin/CumhurbaskanligiGenelgeleri/20240907-11.pdf"
+  },
+  {
+    "code": "BDDK-BS",
+    "file": "10_BDDK_Bankalarin_Bilgi_Sistemleri_ve_Elektronik_Bankacilik_Yonetmeligi.pdf",
+    "parser": "articles",
+    "kind": "bylaw",
+    "issuer": "Bankacılık Düzenleme ve Denetleme Kurumu",
+    "name": "Bankaların Bilgi Sistemleri ve Elektronik Bankacılık Hizmetleri Hakkında Yönetmelik",
+    "gazetteDate": "2020-03-15",
+    "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=34360&MevzuatTur=7&MevzuatTertip=5"
+  },
+  {
+    "code": "TCMB-BS",
+    "file": "11_TCMB_Odeme_ve_E-Para_Kuruluslarinin_Bilgi_Sistemleri_Tebligi.pdf",
+    "parser": "articles",
+    "kind": "communique",
+    "issuer": "Türkiye Cumhuriyet Merkez Bankası",
+    "name": "Ödeme ve Elektronik Para Kuruluşlarının Bilgi Sistemleri ile Ödeme Hizmeti Sağlayıcılarının Ödeme Hizmetleri Alanındaki Veri Paylaşım Servislerine İlişkin Tebliğ",
+    "gazetteDate": "2021-12-01",
+    "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=39081&MevzuatTur=9&MevzuatTertip=5"
+  },
+  {
+    "code": "SPK-BS",
+    "file": "12_SPK_Bilgi_Sistemleri_Yonetimi_Tebligi_VII-128.10.pdf",
+    "parser": "articles",
+    "kind": "communique",
+    "issuer": "Sermaye Piyasası Kurulu",
+    "name": "Bilgi Sistemleri Yönetimine İlişkin Usul ve Esaslar Tebliği (VII-128.10)",
+    "gazetteDate": "2025-03-13",
+    "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=42464&MevzuatTur=9&MevzuatTertip=5"
+  },
+  {
+    "code": "SEDDK-IC",
+    "file": "13_SEDDK_Sigortacilik_Ic_Sistemler_Yonetmeligi.pdf",
+    "parser": "articles",
+    "kind": "bylaw",
+    "issuer": "Sigortacılık ve Özel Emeklilik Düzenleme ve Denetleme Kurumu",
+    "name": "Sigortacılık ve Özel Emeklilik Sektörlerinde İç Sistemlere Dair Yönetmelik",
+    "gazetteDate": "2021-11-25",
+    "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=39063&MevzuatTur=7&MevzuatTertip=5"
+  },
+  {
+    "code": "EPDK-SGYM",
+    "file": "14_EPDK_Enerji_Sektorunde_Siber_Guvenlik_Yetkinlik_Modeli_Yonetmeligi.pdf",
+    "parser": "articles",
+    "kind": "bylaw",
+    "issuer": "Enerji Piyasası Düzenleme Kurumu",
+    "name": "Enerji Sektöründe Siber Güvenlik Yetkinlik Modeli Yönetmeliği",
+    "gazetteDate": "2023-06-06",
+    "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=40224&MevzuatTur=7&MevzuatTertip=5"
+  },
+  {
+    "code": "5809",
+    "file": "20_5809_Elektronik_Haberlesme_Kanunu.pdf",
+    "parser": "articles",
+    "kind": "law",
+    "issuer": "TBMM",
+    "name": "5809 sayılı Elektronik Haberleşme Kanunu",
+    "gazetteDate": "2008-11-10",
+    "sourceUrl": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5809.pdf"
+  },
+  {
+    "code": "BTK-SBG",
+    "file": "21_BTK_Sebeke_ve_Bilgi_Guvenligi_Yonetmeligi.pdf",
+    "parser": "articles",
+    "kind": "bylaw",
+    "issuer": "Bilgi Teknolojileri ve İletişim Kurumu",
+    "name": "Elektronik Haberleşme Sektöründe Şebeke ve Bilgi Güvenliği Yönetmeliği",
+    "gazetteDate": "2014-07-13",
+    "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=19880&MevzuatTur=7&MevzuatTertip=5"
+  },
+  {
+    "code": "SAGLIK-VERI",
+    "file": "22_Kisisel_Saglik_Verileri_Hakkinda_Yonetmelik.pdf",
+    "parser": "articles",
+    "kind": "bylaw",
+    "issuer": "Sağlık Bakanlığı",
+    "name": "Kişisel Sağlık Verileri Hakkında Yönetmelik",
+    "gazetteDate": "2019-06-21",
+    "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=32610&MevzuatTur=7&MevzuatTertip=5"
+  },
+  {
+    "code": "ISO-27001",
+    "parser": "link_only",
+    "kind": "standard",
+    "issuer": "ISO/IEC",
+    "name": "ISO/IEC 27001:2022",
+    "version": "2022",
+    "license": "Lisanslı standart; metin kopyalanmaz",
+    "sourceUrl": "https://www.iso.org/standard/27001"
+  },
+  {
+    "code": "ISO-27002",
+    "parser": "link_only",
+    "kind": "standard",
+    "issuer": "ISO/IEC",
+    "name": "ISO/IEC 27002:2022",
+    "version": "2022",
+    "license": "Lisanslı standart; metin kopyalanmaz",
+    "sourceUrl": "https://www.iso.org/standard/75652.html"
+  },
+  {
+    "code": "PCI-DSS",
+    "parser": "link_only",
+    "kind": "standard",
+    "issuer": "PCI Security Standards Council",
+    "name": "PCI DSS",
+    "license": "Lisanslı standart; metin kopyalanmaz",
+    "sourceUrl": "https://www.pcisecuritystandards.org/document_library/"
+  }
+]

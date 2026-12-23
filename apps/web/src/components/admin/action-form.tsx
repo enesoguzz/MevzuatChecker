@@ -15,6 +15,7 @@ export function ActionForm({
   className,
   variant = "default",
   testId,
+  confirmMessage,
 }: {
   action: Action;
   submitLabel: string;
@@ -22,12 +23,28 @@ export function ActionForm({
   className?: string;
   variant?: "default" | "outline" | "secondary" | "destructive";
   testId?: string;
+  /** Verilirse gönderimden önce tarayıcı onayı istenir (geri alınamayan işlemler için). */
+  confirmMessage?: string;
 }) {
   const t = useTranslations("Admin");
   const [state, formAction, pending] = useActionState(action, null);
+  const fieldLabel = (path: string) => {
+    if (path.startsWith("parameters.")) {
+      return t("fields.parameter", { key: path.slice("parameters.".length) });
+    }
+    const key = `fields.${path}` as "fields.name";
+    return t.has(key) ? t(key) : path;
+  };
 
   return (
-    <form action={formAction} className={className ?? "flex flex-col gap-4"} data-testid={testId}>
+    <form
+      action={formAction}
+      className={className ?? "flex flex-col gap-4"}
+      data-testid={testId}
+      onSubmit={(e) => {
+        if (confirmMessage && !window.confirm(confirmMessage)) e.preventDefault();
+      }}
+    >
       {children}
       {state?.error && (
         <div
@@ -47,7 +64,7 @@ export function ActionForm({
           {state.details && (
             <ul className="mt-1 list-disc pl-5">
               {state.details.map((d) => (
-                <li key={d}>{d}</li>
+                <li key={d}>{state.error === "placeholder_content" ? fieldLabel(d) : d}</li>
               ))}
             </ul>
           )}

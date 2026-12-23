@@ -8,10 +8,12 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "seed": "tsx src/seed/run.ts"
+    "seed": "tsx src/seed/run.ts",
+    "seed:demo": "tsx src/seed/demo-run.ts"
   },
   "dependencies": {
     "@uyumkontrol/db": "workspace:*",
+    "@uyumkontrol/rules-engine": "workspace:*",
     "@uyumkontrol/shared": "workspace:*",
     "better-auth": "1.7.30",
     "zod": "4.6.7"

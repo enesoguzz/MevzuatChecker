@@ -53,16 +53,16 @@ export async function WorkflowActions({
             submitLabel={t("common.delete")}
             variant="destructive"
             className="flex items-center gap-2"
+            confirmMessage={t("common.confirmDelete")}
           />
         )}
       </div>
       <p className="text-xs text-muted-foreground">
-        {reviewedAt && status !== "draft" && <span>{fmt(reviewedAt)} · </span>}
-        {publishedAt && (
-          <span>
-            {t("workflow.toPublished")}: {fmt(publishedAt)}
-          </span>
+        {reviewedAt && status !== "draft" && (
+          <span>{t("workflow.reviewedAt", { when: fmt(reviewedAt) })}</span>
         )}
+        {reviewedAt && status !== "draft" && publishedAt && <span> · </span>}
+        {publishedAt && <span>{t("workflow.publishedAt", { when: fmt(publishedAt) })}</span>}
       </p>
     </div>
   );

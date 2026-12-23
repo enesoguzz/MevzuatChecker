@@ -1,6 +1,10 @@
 import { defineConfig, devices } from "@playwright/test";
+import { e2eDatabaseUrl } from "./e2e/env";
 
-const port = Number(process.env.PORT ?? 3000);
+// Ayrı E2E veritabanı tanımlıysa sunucu ayrı portta, o veritabanıyla başlatılır (geliştirme
+// sunucusu ve verisi etkilenmez).
+const separateDb = !!process.env.DATABASE_URL_E2E;
+const port = Number(process.env.PORT ?? (separateDb && !process.env.CI ? 3100 : 3000));
 const baseURL = process.env.E2E_BASE_URL ?? `http://localhost:${port}`;
 
 export default defineConfig({
@@ -23,5 +27,8 @@ export default defineConfig({
         url: `${baseURL}/api/health`,
         reuseExistingServer: !process.env.CI,
         timeout: 120_000,
+        env: separateDb
+          ? { DATABASE_URL: e2eDatabaseUrl ?? "", BETTER_AUTH_URL: baseURL }
+          : undefined,
       },
 });

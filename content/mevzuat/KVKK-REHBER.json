@@ -1,0 +1,169 @@
+{
+  "regulations": [
+    {
+      "code": "KVKK-REHBER",
+      "name": "Kişisel Veri Güvenliği Rehberi (Teknik ve İdari Tedbirler)",
+      "kind": "guide",
+      "issuer": "Kişisel Verileri Koruma Kurumu",
+      "sourceUrl": "https://www.kvkk.gov.tr/SharedFolderServer/CMSFiles/7512d0d4-f345-41cb-bc5b-8d5cf125e3a1.pdf",
+      "license": "Tüm hakları saklı (bireysel kullanım dışında çoğaltma izne tabi)",
+      "notes": "Rehberin kapak içi notuna göre içerik izin alınmadan kopyalanamaz/yayınlanamaz. Yalnızca bölüm başlıkları ve kaynak bağlantısı aktarıldı; metin için Kurumdan izin alınmalı.",
+      "sourceSha256": "35bdcb934ea96c5d2a47966c181615f8d2d51bb463715661e51ad597cf84cf6a"
+    }
+  ],
+  "articles": [
+    {
+      "regulationCode": "KVKK-REHBER",
+      "number": "1.1",
+      "sortOrder": 1,
+      "level": null,
+      "repealed": false,
+      "title": "Amaç ve Dayanak",
+      "body": "PLACEHOLDER: Metin telif koruması nedeniyle aktarılmadı; kaynak bağlantısına bakın."
+    },
+    {
+      "regulationCode": "KVKK-REHBER",
+      "number": "1.2",
+      "sortOrder": 2,
+      "level": null,
+      "repealed": false,
+      "title": "Kapsam",
+      "body": "PLACEHOLDER: Metin telif koruması nedeniyle aktarılmadı; kaynak bağlantısına bakın."
+    },
+    {
+      "regulationCode": "KVKK-REHBER",
+      "number": "1.3",
+      "sortOrder": 3,
+      "level": null,
+      "repealed": false,
+      "title": "Tanımlar",
+      "body": "PLACEHOLDER: Metin telif koruması nedeniyle aktarılmadı; kaynak bağlantısına bakın."
+    },
+    {
+      "regulationCode": "KVKK-REHBER",
+      "number": "2.1",
+      "sortOrder": 4,
+      "level": null,
+      "repealed": false,
+      "title": "Mevcut Risk ve Tehditlerin Belirlenmesi",
+      "body": "PLACEHOLDER: Metin telif koruması nedeniyle aktarılmadı; kaynak bağlantısına bakın."
+    },
+    {
+      "regulationCode": "KVKK-REHBER",
+      "number": "2.2",
+      "sortOrder": 5,
+      "level": null,
+      "repealed": false,
+      "title": "Çalışanların Eğitilmesi ve Farkındalık Çalışmaları",
+      "body": "PLACEHOLDER: Metin telif koruması nedeniyle aktarılmadı; kaynak bağlantısına bakın."
+    },
+    {
+      "regulationCode": "KVKK-REHBER",
+      "number": "2.3",
+      "sortOrder": 6,
+      "level": null,
+      "repealed": false,
+      "title": "Kişisel Veri Güvenliği Politikalarının ve Prosedürlerinin Belirlenmesi",
+      "body": "PLACEHOLDER: Metin telif koruması nedeniyle aktarılmadı; kaynak bağlantısına bakın."
+    },
+    {
+      "regulationCode": "KVKK-REHBER",
+      "number": "2.4",
+      "sortOrder": 7,
+      "level": null,
+      "repealed": false,
+      "title": "Kişisel Verilerin Mümkün Olduğunca Azaltılması",
+      "body": "PLACEHOLDER: Metin telif koruması nedeniyle aktarılmadı; kaynak bağlantısına bakın."
+    },
+    {
+      "regulationCode": "KVKK-REHBER",
+      "number": "2.5",
+      "sortOrder": 8,
+      "level": null,
+      "repealed": false,
+      "title": "Veri İşleyenler ile İlişkilerin Yönetimi",
+      "body": "PLACEHOLDER: Metin telif koruması nedeniyle aktarılmadı; kaynak bağlantısına bakın."
+    },
+    {
+      "regulationCode": "KVKK-REHBER",
+      "number": "3.1",
+      "sortOrder": 9,
+      "level": null,
+      "repealed": false,
+      "title": "Siber Güvenliğin Sağlanması",
+      "body": "PLACEHOLDER: Metin telif koruması nedeniyle aktarılmadı; kaynak bağlantısına bakın."
+    },
+    {
+      "regulationCode": "KVKK-REHBER",
+      "number": "3.2",
+      "sortOrder": 10,
+      "level": null,
+      "repealed": false,
+      "title": "Kişisel Veri Güvenliğinin Takibi",
+      "body": "PLACEHOLDER: Metin telif koruması nedeniyle aktarılmadı; kaynak bağlantısına bakın."
+    },
+    {
+      "regulationCode": "KVKK-REHBER",
+      "number": "3.3",
+      "sortOrder": 11,
+      "level": null,
+      "repealed": false,
+      "title": "Kişisel Veri İçeren Ortamların Güvenliğinin Sağlanması",
+      "body": "PLACEHOLDER: Metin telif koruması nedeniyle aktarılmadı; kaynak bağlantısına bakın."
+    },
+    {
+      "regulationCode": "KVKK-REHBER",
+      "number": "3.4",
+      "sortOrder": 12,
+      "level": null,
+      "repealed": false,
+      "title": "Kişisel Verilerin Bulutta Depolanması",
+      "body": "PLACEHOLDER: Metin telif koruması nedeniyle aktarılmadı; kaynak bağlantısına bakın."
+    },
+    {
+      "regulationCode": "KVKK-REHBER",
+      "number": "3.5",
+      "sortOrder": 13,
+      "level": null,
+      "repealed": false,
+      "title": "Bilgi Teknolojileri Sistemleri Tedariği, Geliştirme ve Bakımı",
+      "body": "PLACEHOLDER: Metin telif koruması nedeniyle aktarılmadı; kaynak bağlantısına bakın."
+    },
+    {
+      "regulationCode": "KVKK-REHBER",
+      "number": "3.6",
+      "sortOrder": 14,
+      "level": null,
+      "repealed": false,
+      "title": "Kişisel Verilerin Yedeklenmesi",
+      "body": "PLACEHOLDER: Metin telif koruması nedeniyle aktarılmadı; kaynak bağlantısına bakın."
+    },
+    {
+      "regulationCode": "KVKK-REHBER",
+      "number": "4",
+      "sortOrder": 15,
+      "level": null,
+      "repealed": false,
+      "title": "KİŞİSEL VERİ GÜVENLİĞİNE İLİŞKİN TEKNİK ve İDARİ TEDBİRLER KAPSAMINDAKİ ÖZET TABLOLAR",
+      "body": "PLACEHOLDER: Metin telif koruması nedeniyle aktarılmadı; kaynak bağlantısına bakın."
+    },
+    {
+      "regulationCode": "KVKK-REHBER",
+      "number": "4.1",
+      "sortOrder": 16,
+      "level": null,
+      "repealed": false,
+      "title": "Teknik Tedbirler Özet Tablosu",
+      "body": "PLACEHOLDER: Metin telif koruması nedeniyle aktarılmadı; kaynak bağlantısına bakın."
+    },
+    {
+      "regulationCode": "KVKK-REHBER",
+      "number": "4.2",
+      "sortOrder": 17,
+      "level": null,
+      "repealed": false,
+      "title": "İdari Tedbirler Özet Tablosu",
+      "body": "PLACEHOLDER: Metin telif koruması nedeniyle aktarılmadı; kaynak bağlantısına bakın."
+    }
+  ]
+}

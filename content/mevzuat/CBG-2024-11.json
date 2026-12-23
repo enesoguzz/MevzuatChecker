@@ -1,0 +1,24 @@
+{
+  "regulations": [
+    {
+      "code": "CBG-2024-11",
+      "name": "Cumhurbaşkanlığı Genelgesi 2024/11 — Ulusal Siber Güvenlik Stratejisi ve Eylem Planı (2024-2028)",
+      "kind": "circular",
+      "issuer": "Cumhurbaşkanlığı",
+      "gazetteDate": "2024-09-07",
+      "sourceUrl": "https://www.mevzuat.gov.tr/MevzuatMetin/CumhurbaskanligiGenelgeleri/20240907-11.pdf",
+      "sourceSha256": "4a6e5da9c10ed7cc61fdaa44f4facda633e95755c51afb57f2eb4c63de7fbc54"
+    }
+  ],
+  "articles": [
+    {
+      "regulationCode": "CBG-2024-11",
+      "number": "Metin",
+      "sortOrder": 1,
+      "level": null,
+      "repealed": false,
+      "title": "Genelge metni",
+      "body": "Bilgi ve iletişim teknolojilerinin haberleşme, ulaşım, enerji, bankacılık, finans ve sağlık gibi tüm sektörlerde yoğun olarak kullanılması, sürdürülebilir büyüme ve kalkınmada oynadığı kilit rol, siber güvenliği milli güvenliğin ayrılmaz bir parçası haline getirmiştir.\nÜlkemiz jeopolitik önemi, ekonomik yapısı ve teknoloji alanında özellikle son yıllarda gerçekleştirmiş olduğu hamleler ile siber tehdit aktörlerinin yoğun ilgisini çekmektedir. Türkiye ulusal siber güvenliğin sağlanması için erken dönemde aldığı tedbirler, oluşturduğu ulusal siber güvenlik organizasyonu ve artan kabiliyetleriyle birlikte gerçekleştirdiği faaliyetlerin sonucu olarak bu alanda öne çıkan ülkelerden biri haline gelmiştir.\nSiber güvenlik konusundaki kararlı stratejik yaklaşımımız çerçevesinde bugüne kadar (2013-2014), (2016-2019) ve (2020-2023) dönemlerini kapsayan Ulusal Siber Güvenlik Stratejisi ve Eylem Planları hazırlanmış ve ilgili tüm paydaşlarla birlikte gerekli çalışmalar yürütülmüştür.\nÜlkemizin siber güvenlik alanındaki öncü konumunu ve bugüne dek gerçekleştirilen çalışmalarda elde edilen kazanımları daha da ileriye taşımak amacıyla önümüzdeki dönemin hedef, strateji ve eylemlerini belirleyen “Ulusal Siber Güvenlik Stratejisi ve Eylem Planı (2024-2028)” Ulaştırma ve Altyapı Bakanlığının koordinasyonunda kamu, özel sektör, sivil toplum kuruluşları ve üniversitelerle iş birliği içinde hazırlanmıştır.\nBu kapsamda Ulusal Siber Güvenlik Stratejisi (2024-2028), Ulaştırma ve Altyapı Bakanlığının resmî internet adresinde (www.uab.gov.tr) yayımlanacak olup mezkûr Strateji doğrultusunda hazırlanmış olan Ulusal Siber Güvenlik Eylem Planı (2024-2028) ise belirlenen faaliyetlerden sorumlu olan ve bu faaliyetlerin gerçekleştirilmesinde iş birliği yapılacak olan kurumlarla paylaşılacaktır.\nUlusal Siber Güvenlik Stratejisi ve Eylem Planı (2024-2028) kapsamındaki tüm kurum ve kuruluşların üzerine düşen görev ve sorumlulukları hassasiyetle yerine getirmesi hususunda gereğini rica ederim."
+    }
+  ]
+}

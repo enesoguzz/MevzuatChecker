@@ -2,6 +2,7 @@ import { z } from "zod";
 import { conditionSchema } from "./conditions";
 import { outcomeSchema } from "./outcome";
 import { keySchema, parameterDefinitionSchema, parameterOptionSchema } from "./parameters";
+import { regulationKindSchema } from "./regulation";
 
 /**
  * Toplu içe aktarma (CSV/JSON) şemaları. Kayıtlar doğal anahtarlarıyla (kod) eşleştirilir;
@@ -34,17 +35,29 @@ const textList = z.array(z.string().trim().min(1)).default([]);
 export const regulationImportSchema = z.object({
   code: codeSchema,
   name: requiredText,
+  kind: regulationKindSchema.default("other"),
   issuer: requiredText,
   version: optionalText,
+  gazetteDate: isoDate,
   effectiveDate: isoDate,
   sourceUrl: optionalText,
   license: optionalText,
   attribution: optionalText,
+  sourceSha256: optionalText,
+  notes: optionalText,
 });
 
 export const articleImportSchema = z.object({
   regulationCode: codeSchema,
   number: requiredText,
+  sortOrder: z.number().int().default(0),
+  level: z
+    .number()
+    .int()
+    .min(1)
+    .nullish()
+    .transform((n) => n ?? null),
+  repealed: z.boolean().default(false),
   title: requiredText,
   body: requiredText,
   summary: optionalText,
@@ -129,14 +142,28 @@ export const CSV_COLUMNS: Record<ImportEntity, readonly string[]> = {
   regulations: [
     "code",
     "name",
+    "kind",
     "issuer",
     "version",
+    "gazetteDate",
     "effectiveDate",
     "sourceUrl",
     "license",
     "attribution",
+    "sourceSha256",
+    "notes",
   ],
-  articles: ["regulationCode", "number", "title", "body", "summary", "sourceUrl"],
+  articles: [
+    "regulationCode",
+    "number",
+    "sortOrder",
+    "level",
+    "repealed",
+    "title",
+    "body",
+    "summary",
+    "sourceUrl",
+  ],
   controls: ["code", "title", "description", "category"],
   controlArticleMaps: ["controlCode", "regulationCode", "articleNumber"],
   deviceTypes: ["code", "name"],
@@ -221,6 +248,15 @@ export function csvRowsToBundle(
           priority: parseIntOr(r.priority),
         };
       }
+      case "regulations":
+        return { ...r, kind: r.kind?.trim() || undefined };
+      case "articles":
+        return {
+          ...r,
+          sortOrder: parseIntOr(r.sortOrder),
+          level: parseIntOr(r.level) ?? null,
+          repealed: parseBool(r.repealed),
+        };
       case "operations":
         return { ...r, vendorCode: r.vendorCode?.trim() ? r.vendorCode : null };
       default:

@@ -5,6 +5,7 @@ import { applyImport } from "../import";
 import { resetWithAdmin, testDb, testUrl, actor } from "../test-helpers";
 import { ensurePlatformAdmin } from "../admin";
 import { seedBundle } from "./bundle";
+import { loadRegulationBundles, removePlaceholderArticles } from "./regulations";
 
 describe("seed bundle", () => {
   it("is a valid import bundle with 3 device types and 3–5 operations each", () => {
@@ -19,11 +20,10 @@ describe("seed bundle", () => {
     for (const n of counts.values()) expect(n).toBeLessThanOrEqual(5);
   });
 
-  it("marks all regulation content as PLACEHOLDER", () => {
-    for (const a of seedBundle.articles) {
-      expect(a.number).toMatch(/^PLACEHOLDER/);
-      expect(a.body).toMatch(/^PLACEHOLDER/);
-    }
+  it("contains no regulation content and only PLACEHOLDER rule texts", () => {
+    expect(seedBundle).not.toHaveProperty("regulations");
+    expect(seedBundle).not.toHaveProperty("articles");
+    expect(seedBundle).not.toHaveProperty("controlArticleMaps");
     for (const r of seedBundle.rules) {
       for (const s of [...r.mustDo, ...r.mustNotDo, ...r.evidenceRequired]) {
         expect(s).toMatch(/^PLACEHOLDER/);
@@ -41,12 +41,38 @@ describe.skipIf(!testUrl)("seed (integration)", () => {
     await db.$disconnect();
   });
 
-  it("loads everything as draft", async () => {
+  it("loads the official regulation bundles and the sample content as draft", async () => {
+    const regs = await applyImport(db, actor, loadRegulationBundles(), { dryRun: false });
+    expect(regs.issues).toEqual([]);
+    expect(regs.summary.articles.created).toBeGreaterThan(1000);
+    const again = await applyImport(db, actor, loadRegulationBundles(), { dryRun: true });
+    expect(again.summary.articles).toMatchObject({ created: 0, updated: 0 });
+
     const r = await applyImport(db, actor, seedBundle, { dryRun: false });
     expect(r.issues).toEqual([]);
     const statuses = await db.rule.groupBy({ by: ["status"], _count: true });
     expect(statuses).toEqual([{ status: "draft", _count: seedBundle.rules.length }]);
     expect(await db.regulationArticle.count({ where: { status: { not: "draft" } } })).toBe(0);
+  }, 120_000);
+
+  it("removes never-published PLACEHOLDER articles and their control mappings", async () => {
+    await applyImport(
+      db,
+      actor,
+      {
+        regulations: [{ code: "BIG", name: "PLACEHOLDER", issuer: "PLACEHOLDER" }],
+        articles: [{ regulationCode: "BIG", number: "PLACEHOLDER-1", title: "P", body: "P" }],
+        controls: [{ code: "CTL-1", title: "P", description: "P", category: "P" }],
+        controlArticleMaps: [
+          { controlCode: "CTL-1", regulationCode: "BIG", articleNumber: "PLACEHOLDER-1" },
+        ],
+      },
+      { dryRun: false },
+    );
+    expect(await removePlaceholderArticles(db, actor)).toBe(1);
+    expect(await db.regulationArticle.count()).toBe(0);
+    expect(await db.controlArticleMap.count()).toBe(0);
+    expect(await db.control.count()).toBe(1);
   });
 
   it("creates a platform admin idempotently with a verifiable password", async () => {

@@ -4,14 +4,10 @@ import { actor, resetWithAdmin, testDb, testUrl } from "./test-helpers";
 import { transitionStatus } from "./workflow";
 
 const bundle = (outcome = "risky") => ({
-  regulations: [{ code: "KVKK", name: "PLACEHOLDER", issuer: "PLACEHOLDER" }],
-  articles: [
-    { regulationCode: "KVKK", number: "PLACEHOLDER-1", title: "PLACEHOLDER", body: "PLACEHOLDER" },
-  ],
+  regulations: [{ code: "KVKK", name: "TEST", issuer: "TEST" }],
+  articles: [{ regulationCode: "KVKK", number: "TEST-1", title: "TEST", body: "TEST" }],
   controls: [{ code: "CTL-LOG", title: "Log", description: "d", category: "log" }],
-  controlArticleMaps: [
-    { controlCode: "CTL-LOG", regulationCode: "KVKK", articleNumber: "PLACEHOLDER-1" },
-  ],
+  controlArticleMaps: [{ controlCode: "CTL-LOG", regulationCode: "KVKK", articleNumber: "TEST-1" }],
   deviceTypes: [{ code: "FIREWALL", name: "Firewall" }],
   vendors: [{ code: "FORTINET", name: "Fortinet" }],
   operations: [
@@ -32,7 +28,7 @@ const bundle = (outcome = "risky") => ({
       controlCode: "CTL-LOG",
       conditions: { field: "params.remote_syslog", op: "eq", value: false },
       outcome,
-      mustDo: ["PLACEHOLDER"],
+      mustDo: ["TEST"],
     },
   ],
 });

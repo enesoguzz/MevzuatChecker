@@ -6,11 +6,13 @@
   "Home": {
     "title": "UyumKontrol",
     "subtitle": "Before changing a device, see the relevant regulation articles, what to do and not to do, and which evidence to keep.",
-    "comingSoon": "The platform is under development.",
+    "comingSoon": "Pick a change and see the relevant articles and a Compliant / Conditional / Risky / Non-compliant result.",
     "disclaimer": "UyumKontrol is a decision support tool, not legal advice.",
     "catalogLink": "Operations in scope",
     "adminLink": "Admin panel",
-    "signIn": "Sign in"
+    "signIn": "Sign in",
+    "cta": "Start a check",
+    "historyLink": "Check history"
   },
   "Auth": {
     "signInTitle": "Sign in",
@@ -60,9 +62,11 @@
       "deviceTypes": "Device types",
       "operations": "Operations",
       "rules": "Rules",
+      "trial": "Rule trial",
       "import": "Import",
       "history": "Change history",
-      "catalog": "Catalog"
+      "catalog": "Catalog",
+      "orgs": "Organizations"
     },
     "common": {
       "new": "New",
@@ -85,16 +89,17 @@
       "yes": "Yes",
       "no": "No",
       "select": "Select…",
-      "placeholderHint": "Write PLACEHOLDER if you do not know the real content."
+      "placeholderHint": "If you do not know the real content, write PLACEHOLDER; records containing PLACEHOLDER cannot be published.",
+      "confirmDelete": "This draft will be permanently deleted. Are you sure?"
     },
     "workflow": {
       "toReviewed": "Mark as reviewed",
       "toPublished": "Publish",
       "toDraft": "Back to draft",
       "toArchived": "Archive",
-      "reviewedBy": "Reviewed by {who}, {when}",
-      "publishedBy": "Published by {who}, {when}",
-      "editResetsReview": "Note: editing reviewed or published content moves it back to draft; it must be reviewed and published again."
+      "editResetsReview": "Note: editing reviewed or published content moves it back to draft; it must be reviewed and published again.",
+      "reviewedAt": "Reviewed: {when}",
+      "publishedAt": "Published: {when}"
     },
     "dashboard": {
       "intro": "Content by review status.",
@@ -121,21 +126,48 @@
       "license": "License",
       "attribution": "Attribution",
       "articles": "Articles",
-      "newArticle": "New article"
+      "newArticle": "New article",
+      "kind": "Type",
+      "gazetteDate": "Official Gazette date",
+      "notes": "Expert note",
+      "sourceSha256": "Source document hash (SHA-256)",
+      "kinds": {
+        "law": "Law",
+        "presidential_decree": "Presidential decree",
+        "bylaw": "Regulation",
+        "communique": "Communiqué",
+        "circular": "Circular",
+        "guide": "Guide",
+        "standard": "Standard",
+        "other": "Other"
+      },
+      "bulkTitle": "Bulk actions",
+      "bulkReview": "Mark {count} draft articles as reviewed",
+      "bulkPublish": "Publish {count} reviewed articles",
+      "bulkHint": "Bulk actions only affect this regulation's articles. Articles with PLACEHOLDER in any field are not published. An audit entry is written for each article.",
+      "bulkCounts": "Draft: {draft} · Reviewed: {reviewed} · Published: {published}",
+      "level": "Level",
+      "repealed": "Repealed",
+      "bulkConfirm": "{count} articles will be published and become visible to end users. Continue?"
     },
     "articles": {
       "number": "Article / section no",
       "body": "Text",
       "summary": "Summary",
-      "regulation": "Regulation"
+      "regulation": "Regulation",
+      "sortOrder": "Order",
+      "level": "Level",
+      "levelHint": "For guide measures (e.g. BİG 1/2/3).",
+      "repealed": "Repealed"
     },
     "controls": {
       "title": "Controls",
       "new": "New control",
       "category": "Category",
       "mappedArticles": "Mapped articles",
-      "mappingHelp": "Select the regulation articles this control maps to.",
-      "saveMapping": "Save mapping"
+      "mappingHelp": "Select the regulation articles this control is based on. Click a regulation to expand its articles.",
+      "saveMapping": "Save mapping",
+      "selectedCount": "({selected}/{total} selected)"
     },
     "deviceTypes": {
       "title": "Device types",
@@ -238,13 +270,287 @@
       "not_found": "Record not found.",
       "invalid_transition": "This status change is not allowed.",
       "immutable": "A published rule version cannot be changed; open a new version.",
-      "dependency_not_published": "The related operation and control must be published first.",
+      "dependency_not_published": "Linked records (device type, operation, control) must be published first.",
       "invalid_conditions": "Conditions do not match the operation's parameters.",
       "has_dependents": "Other records depend on this record.",
       "conflict": "This code is already in use.",
       "validation": "Please fix the highlighted fields.",
       "invalid_json": "Invalid JSON.",
-      "unknown": "An unexpected error occurred."
+      "unknown": "An unexpected error occurred.",
+      "placeholder_content": "Content containing PLACEHOLDER cannot be published. Fill in these fields with real content:"
+    },
+    "trial": {
+      "title": "Rule trial",
+      "intro": "Choose an operation, enter its parameters and a sample organisation profile, and see the rules engine result. Nothing is saved. Include draft rules to try them before publishing.",
+      "operation": "Operation",
+      "chooseOperation": "Choose operation",
+      "operationNotFound": "Operation not found.",
+      "operationNotPublished": "This operation (or its device type) is not published. Include drafts to try it.",
+      "params": "Operation parameters",
+      "noParams": "This operation has no parameters.",
+      "empty": "(empty)",
+      "org": "Sample organisation profile",
+      "sector": "Sector",
+      "sectorHint": "Free text; compared with org.sector in rule conditions.",
+      "critical": "Critical infrastructure",
+      "personal": "Processes personal data",
+      "regulations": "Applicable regulations",
+      "includeDrafts": "Include draft content (newest version of each rule)",
+      "run": "Evaluate",
+      "errorTitle": "Could not evaluate",
+      "invalidSnapshot": "Rule content is inconsistent (multiple versions of the same key).",
+      "paramErrors": {
+        "unknown_parameter": "unknown parameter",
+        "required": "required",
+        "invalid_type": "invalid value type",
+        "invalid_option": "invalid option"
+      },
+      "resultTitle": "Result",
+      "overall": "Overall status:",
+      "draftsIncluded": "Drafts included",
+      "meta": "Engine version {engine} · Content updated {updated}",
+      "noFindings": "No rule matched; overall status is Not evaluated.",
+      "findings": "Findings",
+      "excluded": "Rules out of scope",
+      "excludedHint": "Condition matched but the control has no article in the organisation's regulations.",
+      "ruleVersions": "Evaluated rule versions",
+      "noRules": "No rules for this operation.",
+      "articles": "Related articles",
+      "mustDo": "Must do",
+      "mustNotDo": "Must not do",
+      "evidence": "Evidence to keep"
+    },
+    "fields": {
+      "name": "Name",
+      "issuer": "Issuer",
+      "attribution": "Attribution",
+      "number": "Article / section no",
+      "title": "Title",
+      "body": "Text",
+      "summary": "Summary",
+      "description": "Description",
+      "category": "Category",
+      "mustDo": "Must do",
+      "mustNotDo": "Must not do",
+      "evidenceRequired": "Evidence to keep",
+      "rationale": "Rationale / note",
+      "parameter": "Parameter: {key}"
+    },
+    "orgs": {
+      "title": "Organizations",
+      "new": "New organization",
+      "intro": "End-user organizations and their profiles. Results only show articles of regulations the organization is subject to. Until sign-up and invitations (Phase 5), users are added here.",
+      "empty": "No organizations yet.",
+      "name": "Organization name",
+      "slug": "Short name",
+      "slugHint": "Lowercase letters, digits and dashes (e.g. sample-bank). Cannot be changed later.",
+      "sector": "Sector",
+      "criticalSector": "Critical infrastructure sector",
+      "critical": "Critical infrastructure operator",
+      "personal": "Processes personal data",
+      "regulations": "Applicable regulations",
+      "regulationsHint": "Articles of unpublished regulations do not appear in results until published.",
+      "notPublished": "unpublished",
+      "members": "Users",
+      "checks": "Checks",
+      "noMembers": "No users in this organization.",
+      "memberName": "Full name",
+      "email": "Email",
+      "role": "Role",
+      "password": "Temporary password",
+      "passwordHint": "Only for a new account (min 12 characters); an existing account's password is not changed. Share it over a secure channel.",
+      "addMember": "Add user",
+      "addMemberHint": "If the email is registered, the existing account is added; otherwise a new account is created with the temporary password.",
+      "remove": "Remove",
+      "removeConfirm": "Remove {name} from the organization?",
+      "rolesHint": "Owner and admin: organization users; engineer: runs and saves checks; auditor: read-only.",
+      "roles": {
+        "owner": "Owner",
+        "admin": "Admin",
+        "engineer": "Engineer",
+        "auditor": "Auditor"
+      }
     }
+  },
+  "App": {
+    "brand": "UyumKontrol",
+    "nav": {
+      "newCheck": "New check",
+      "history": "Check history",
+      "catalog": "Scope",
+      "admin": "Admin"
+    },
+    "noOrgTitle": "You are not a member of an organization",
+    "noOrgBody": "Your account must be added to an organization before you can run checks. Contact your organization admin.",
+    "demoNotice": "Sample content: rules, do / don't / evidence lists and control–article mappings in this environment are samples awaiting expert approval. Article numbers and titles come from the official texts.",
+    "disclaimer": "UyumKontrol is a decision-support tool, not legal advice. Results are produced deterministically from published rules and your organization profile."
+  },
+  "Check": {
+    "steps": {
+      "device": "Device type",
+      "operation": "Operation",
+      "params": "Parameters",
+      "result": "Result"
+    },
+    "stepLabel": "Step {n} / 4",
+    "device": {
+      "title": "Which device are you changing?",
+      "subtitle": "Pick the device type, then the operation.",
+      "operations": "{count, plural, =0 {no operations} one {# operation} other {# operations}}",
+      "empty": "No published device types yet."
+    },
+    "operation": {
+      "title": "Which operation on {device}?",
+      "subtitle": "Pick the operation; operation-specific questions follow.",
+      "rules": "{count, plural, =0 {no rules} one {# rule} other {# rules}}",
+      "empty": "No published operations for this device type.",
+      "back": "Change device type"
+    },
+    "params": {
+      "title": "{operation}",
+      "subtitle": "Enter the change details. The result is computed from these answers.",
+      "required": "Required",
+      "optional": "Optional",
+      "yes": "Yes",
+      "no": "No",
+      "none": "Leave empty",
+      "submit": "Check compliance",
+      "back": "Change operation",
+      "noParams": "No extra information needed for this operation.",
+      "org": "Evaluated against your organization profile: {org}",
+      "orgRegs": "Applicable regulations: {regs}",
+      "noRegs": "No regulations selected in the organization profile; no articles can be shown."
+    },
+    "result": {
+      "title": "Check result",
+      "overall": "Overall status",
+      "explain": {
+        "compliant": "The configuration looks compliant with the relevant controls. Keep the evidence.",
+        "conditional": "The change can be made, provided the conditions below are met.",
+        "risky": "The change is risky. Do not apply it without mitigations.",
+        "non_compliant": "As configured, the change does not meet the requirements. Change the configuration.",
+        "not_evaluated": "No rule matched these inputs; the result could not be evaluated. Consult a domain expert if needed."
+      },
+      "counts": "{findings, plural, =0 {no findings} one {# finding} other {# findings}} · {regs, plural, =0 {no regulations} one {# regulation} other {# regulations}} · {articles, plural, =0 {no articles} one {# article} other {# articles}}",
+      "input": "Checked change",
+      "edit": "Change answers",
+      "regulations": "Relevant regulations and articles",
+      "regulationsHint": "Articles relevant to this change in the regulations your organization is subject to. Click an article number to open the official source.",
+      "noArticles": "No relevant article found in your organization's regulations.",
+      "articleText": "Article text",
+      "source": "Official source",
+      "level": "Level {level}",
+      "todo": "Do",
+      "dont": "Don't",
+      "evidence": "Evidence to keep",
+      "actionsTitle": "What should you do?",
+      "findings": "Findings (by control)",
+      "noFindings": "No matching rules.",
+      "control": "Control",
+      "articlesOf": "Basis articles",
+      "excluded": "{count, plural, one {# rule is} other {# rules are}} hidden because your regulations have no article for them.",
+      "trace": "Traceability",
+      "ruleVersions": "Rule versions",
+      "engine": "Engine version",
+      "contentUpdated": "Last content update",
+      "evaluatedAt": "Evaluated at",
+      "attribution": "Attribution",
+      "save": "Save check",
+      "saveHint": "Saved checks go into your organization's history; you can later mark them applied and add evidence.",
+      "reference": "Change record / ticket no (optional)",
+      "referencePlaceholder": "e.g. CHG-2026-0412",
+      "invalid": "Some inputs are missing or invalid:",
+      "paramErrors": {
+        "unknown_parameter": "unknown field",
+        "required": "required",
+        "invalid_type": "invalid value",
+        "invalid_option": "invalid option"
+      },
+      "notFound": "Operation not found or unpublished."
+    },
+    "history": {
+      "title": "Check history",
+      "subtitle": "Saved checks of {org}.",
+      "search": "Search",
+      "searchPlaceholder": "Operation, ticket no or person",
+      "status": "Status",
+      "overall": "Result",
+      "device": "Device type",
+      "from": "From",
+      "to": "To",
+      "all": "All",
+      "filter": "Filter",
+      "clear": "Clear",
+      "empty": "No checks match the filter.",
+      "total": "{count, plural, =0 {no records} one {# record} other {# records}}",
+      "cols": {
+        "date": "Date",
+        "operation": "Operation",
+        "reference": "Ticket",
+        "overall": "Result",
+        "status": "Status",
+        "evidence": "Evidence",
+        "user": "Person"
+      },
+      "newCheck": "New check"
+    },
+    "status": {
+      "planned": "Planned",
+      "applied": "Applied",
+      "cancelled": "Cancelled"
+    },
+    "detail": {
+      "title": "Check record",
+      "saved": "Check saved.",
+      "by": "{user} · {date}",
+      "appliedAt": "Applied: {date}",
+      "markApplied": "Mark as applied",
+      "markAppliedConfirm": "Confirm that you applied the change? This cannot be undone.",
+      "cancel": "Cancel",
+      "cancelConfirm": "Cancel this check? This cannot be undone.",
+      "frozen": "This result was produced with the content published at save time; it does not change when content changes later.",
+      "evidence": "Evidence",
+      "noEvidence": "No evidence yet.",
+      "addEvidence": "Add evidence",
+      "evidenceType": "Evidence type",
+      "typeText": "Note",
+      "typeLink": "Link",
+      "evidenceText": "Description",
+      "evidenceUrl": "Link URL (https://…)",
+      "evidenceTextPlaceholder": "e.g. show run output of Gi1/0/14 attached to the ticket.",
+      "audit": "Record history",
+      "auditActions": {
+        "check_create": "Check saved",
+        "check_status": "Status changed",
+        "evidence_create": "Evidence added"
+      },
+      "back": "Back to history",
+      "typeFile": "File",
+      "evidenceFile": "File (max 10 MB)",
+      "fileHint": "File types: screenshots (png, jpg), pdf, text/config output (txt, log, conf, cfg), csv, json, zip, docx, xlsx. The file's SHA-256 hash is recorded.",
+      "fileMeta": "{size} KB"
+    },
+    "errors": {
+      "not_found": "Record not found.",
+      "invalid_transition": "This record's status can no longer change.",
+      "validation": "Invalid input.",
+      "invalid_params": "Invalid parameters.",
+      "operation_not_found": "Operation is not published.",
+      "unknown": "An unexpected error occurred."
+    },
+    "fieldErrors": {
+      "text": "Description",
+      "url": "Link",
+      "reference": "Ticket no",
+      "required": "required",
+      "too_long": "too long",
+      "invalid_url": "must be a valid http(s) URL",
+      "file": "File",
+      "too_large": "larger than 10 MB",
+      "file_type": "file type not allowed",
+      "password": "Password",
+      "min_12": "at least 12 characters"
+    },
+    "ok": "Saved."
   }
 }

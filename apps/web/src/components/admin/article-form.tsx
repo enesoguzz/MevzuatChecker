@@ -27,7 +27,17 @@ export async function ArticleForm({
         <Field label={t("common.title")} htmlFor="title">
           <Input id="title" name="title" defaultValue={a?.title} required />
         </Field>
+        <Field label={t("articles.sortOrder")} htmlFor="sortOrder">
+          <Input id="sortOrder" name="sortOrder" type="number" defaultValue={a?.sortOrder ?? 0} />
+        </Field>
+        <Field label={t("articles.level")} htmlFor="level" hint={t("articles.levelHint")}>
+          <Input id="level" name="level" type="number" min={1} defaultValue={a?.level ?? ""} />
+        </Field>
       </div>
+      <label className="flex items-center gap-2 text-sm">
+        <input type="checkbox" name="repealed" defaultChecked={a?.repealed ?? false} />
+        {t("articles.repealed")}
+      </label>
       <Field label={t("articles.body")} htmlFor="body" hint={t("common.placeholderHint")}>
         <Textarea id="body" name="body" defaultValue={a?.body} rows={10} required />
       </Field>

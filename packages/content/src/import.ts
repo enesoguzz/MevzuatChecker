@@ -124,7 +124,11 @@ class Importer {
 
   private async regulations() {
     for (const r of this.b.regulations) {
-      const data = { ...r, effectiveDate: toDate(r.effectiveDate) };
+      const data = {
+        ...r,
+        gazetteDate: toDate(r.gazetteDate),
+        effectiveDate: toDate(r.effectiveDate),
+      };
       const before = await this.tx.regulation.findUnique({ where: { code: r.code } });
       if (!before) {
         const row = await this.tx.regulation.create({

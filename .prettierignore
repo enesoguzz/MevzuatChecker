@@ -5,3 +5,5 @@ coverage
 playwright-report
 test-results
 **/generated
+content/mevzuat/*.json
+content/mevzuat/RAPOR.md

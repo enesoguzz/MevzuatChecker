@@ -47,34 +47,11 @@ const rule = (
   rationale: RATIONALE,
 });
 
+/**
+ * Örnek işlem/kontrol/kural içeriği (hepsi draft, metinler PLACEHOLDER). Mevzuat ve maddeler
+ * `content/mevzuat/*.json` resmî paketlerinden gelir; kontrol–madde eşlemesini alan uzmanı yapar.
+ */
 export const seedBundle = {
-  regulations: [
-    {
-      code: "BIG",
-      name: "Bilgi ve İletişim Güvenliği Rehberi",
-      issuer: "Siber Güvenlik Başkanlığı",
-      version: P,
-      sourceUrl: P,
-      license: "CC BY 4.0",
-      attribution: `${P}: CC BY 4.0 atıf metni`,
-    },
-    {
-      code: "KVKK",
-      name: "KVKK – Kişisel veri güvenliğine ilişkin teknik tedbirler",
-      issuer: P,
-      version: P,
-      sourceUrl: P,
-    },
-    { code: "5651", name: "5651 sayılı Kanun", issuer: P, version: P, sourceUrl: P },
-  ],
-  articles: ["BIG", "KVKK", "5651"].flatMap((regulationCode) =>
-    [1, 2].map((n) => ({
-      regulationCode,
-      number: `${P}-${n}`,
-      title: P,
-      body: `${P}: madde metni alan uzmanı tarafından girilecek.`,
-    })),
-  ),
   controls: [
     [
       "CTL-MGMT-ENCRYPTED",
@@ -94,22 +71,6 @@ export const seedBundle = {
     category: category!,
     description: `${P}: kontrol açıklaması alan uzmanı tarafından doğrulanacak.`,
   })),
-  controlArticleMaps: [
-    ["CTL-MGMT-ENCRYPTED", "BIG"],
-    ["CTL-MGMT-ENCRYPTED", "KVKK"],
-    ["CTL-MGMT-SOURCE", "BIG"],
-    ["CTL-LOG-CENTRAL", "BIG"],
-    ["CTL-LOG-CENTRAL", "5651"],
-    ["CTL-LOG-RETENTION", "5651"],
-    ["CTL-CHANGE-BACKUP", "BIG"],
-    ["CTL-NET-AUTH", "BIG"],
-    ["CTL-WIFI-ENCRYPTION", "BIG"],
-    ["CTL-SEGMENTATION", "BIG"],
-  ].map(([controlCode, regulationCode]) => ({
-    controlCode: controlCode!,
-    regulationCode: regulationCode!,
-    articleNumber: `${P}-1`,
-  })),
   deviceTypes: [
     { code: "FIREWALL", name: "Firewall" },
     { code: "SWITCH", name: "Switch" },
@@ -121,7 +82,7 @@ export const seedBundle = {
     ["FW_POLICY_ADD", "FIREWALL", "Firewall kuralı ekleme"],
     ["FW_LOG_CONFIG", "FIREWALL", "Log yapılandırması değiştirme"],
     ["FW_FIRMWARE_UPGRADE", "FIREWALL", "Firmware yükseltme"],
-    ["SW_PORT_ENABLE", "SWITCH", "Port canlıya alma"],
+    ["SW_PORT_ENABLE", "SWITCH", "Port açma (canlıya alma)"],
     ["SW_MGMT_ACCESS", "SWITCH", "Yönetim erişimi açma"],
     ["SW_VLAN_ADD", "SWITCH", "VLAN ekleme"],
     ["AP_SSID_ADD", "ACCESS_POINT", "SSID ekleme"],
@@ -233,17 +194,39 @@ export const seedBundle = {
     },
     {
       operationCode: "SW_PORT_ENABLE",
+      key: "vlan_purpose",
+      label: "Portun bağlanacağı VLAN",
+      type: "enum",
+      options: opt(
+        ["user", "Kullanıcı"],
+        ["server", "Sunucu"],
+        ["guest", "Misafir"],
+        ["management", "Yönetim"],
+      ),
+      order: 2,
+    },
+    {
+      operationCode: "SW_PORT_ENABLE",
       key: "nac_8021x",
       label: "802.1X / NAC etkin mi?",
       type: "bool",
-      order: 2,
+      order: 3,
     },
     {
       operationCode: "SW_PORT_ENABLE",
       key: "port_security",
       label: "Port security (MAC sınırlama) etkin mi?",
       type: "bool",
-      order: 3,
+      order: 4,
+    },
+    {
+      operationCode: "SW_PORT_ENABLE",
+      key: "trunk_allowed_all",
+      label: "Trunk portta tüm VLAN'lara izin veriliyor mu?",
+      type: "bool",
+      order: 5,
+      required: false,
+      helpText: "Yalnızca trunk port için doldurun.",
     },
     {
       operationCode: "SW_MGMT_ACCESS",

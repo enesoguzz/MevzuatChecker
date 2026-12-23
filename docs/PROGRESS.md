@@ -59,3 +59,92 @@ Sonraki faz için notlar:
 
 - Faz 2 motoru `getPublishedRulesForOperation` çıktısını ve `conditions` dilini kullanacak.
 - Seed içeriğinin gerçek mevzuat içeriğiyle doldurulması ve doğrulanması alan uzmanında.
+
+## Faz 2 — Kural motoru ✅ (2026-12-15)
+
+Yapılanlar:
+
+- `packages/rules-engine`: saf, deterministik `evaluate()` — koşul değerlendirici (tüm operatörler),
+  parametre doğrulama/normalizasyon, kurumun mevzuatına göre madde filtresi, en kötü sonuç kazanır,
+  eşleşme yoksa `not_evaluated`, izlenebilir kural sürümleri ve motor sürümü
+- `packages/content`: `loadEngineSnapshot` / `evaluateOperation` (varsayılan yalnızca yayımlanmış içerik;
+  admin denemesi için taslak modu)
+- Admin "Kural deneme" ekranı (`/admin/kural-deneme`): işlem + parametreler + örnek kurum profili, taslak
+  kuralları dahil etme seçeneği; genel durum, bulgular (madde, yapılacak/yapılmayacak, kanıt), kapsam dışı
+  kalan kurallar, değerlendirilen sürümler
+
+Kabul kriterleri:
+
+- [x] Motor girdisi `{ orgProfile, operation, params }`, çıktısı `{ overallStatus, findings[], ruleVersions }`
+- [x] En kötü sonuç kazanır (Uygun Değil > Riskli > Koşullu Uygun > Uygun); eşleşme yoksa Değerlendirilemedi
+- [x] Yalnızca kurumun mevzuatlarının maddeleri; maddesiz kalan bulgu düşer
+- [x] ≥30 birim testi: koşul kombinasyonları dahil 52 test (`packages/rules-engine`)
+- [x] Aynı girdi → aynı çıktı testi (100 tekrar + karıştırılmış girdi sırası + girdiyi değiştirmeme)
+- [x] Yükleyici entegrasyon testleri (5) ve e2e: `rule-trial.spec.ts`
+- [x] `pnpm lint`, `pnpm typecheck`, `pnpm test` (121 test), `pnpm build`, `pnpm test:e2e` (6 test) lokalde yeşil
+- [x] CI yeşil (PR #3)
+
+Sonraki faz için notlar:
+
+- Faz 3 kontrol akışı `evaluateOperation` (yayın modu) kullanacak; sonuç anlık görüntüsü + `ruleVersions`
+  - `engineVersion` kontrol kaydına yazılacak.
+- Bulguların UI'da kontrol bazında gruplanması Faz 3 son kullanıcı ekranında.
+
+## Ara iş — Resmî mevzuatın içe aktarılması (2026-12-21)
+
+Yapılanlar:
+
+- Şema: `Regulation.kind/gazetteDate/sourceSha256/notes`, `RegulationArticle.sortOrder/level/repealed`
+- `scripts/mevzuat/`: 21 resmî PDF'ten çıkarım (madde, BİG tedbiri, rehber bölümü, OCR'lı genelge) →
+  `content/mevzuat/*.json` (24 mevzuat, 1242 madde/tedbir/bölüm) + `RAPOR.md` (uzman kontrolü için uyarılar)
+- `pnpm db:seed` resmî paketleri yükler, örnek PLACEHOLDER maddeleri siler; hepsi `draft`
+- Admin mevzuat sayfası: toplu inceleme/yayımlama, seviye ve mülga gösterimi; form alanları
+- Motor: maddeler kaynak sırasına göre (`ENGINE_VERSION` 1.1.0)
+
+Bekleyen (alan uzmanı):
+
+- [ ] Önerilen kontrol–madde eşlemelerinin onayı → onaylananların içe aktarımı
+- [ ] `RAPOR.md` uyarılarının gözden geçirilmesi, maddelerin incelenip yayımlanması
+- [ ] KVKK Kişisel Veri Güvenliği Rehberi tam metni için izin; SOME Tebliği yürürlük durumu;
+      `PLACEHOLDER` yayımlayan kurumlar
+
+### Uçtan uca simülasyon (2026-12-21)
+
+Resmî içerikle admin akışı baştan sona denendi (BİG toplu inceleme/yayın 660 madde ≈1 sn, kontrol eşleme,
+işlem/kural yayını, kural deneme, katalog). Bulunan ve düzeltilenler:
+
+- [x] PLACEHOLDER metinli kontrol/kural/işlem yayımlanabiliyordu → engellendi, hangi alanın doldurulacağı
+      gösteriliyor (unit + e2e test)
+- [x] Cihaz tipi taslakken işlem yayımlanabiliyordu → engellendi
+- [x] Yayın tarihi "Yayımla: …" diye görünüyordu → "İncelendi: … · Yayımlandı: …"
+- [x] Kontrol eşleme sayfası 1242 onay kutusunu açık listeliyordu → mevzuat başına katlanır grup, seçili
+      sayısı ve seçilenlerin özeti
+- [x] Silme ve toplu yayın onaysızdı → onay soruluyor
+- [x] E2E testleri geliştirme veritabanına kalıcı kayıt bırakıyordu → ayrı E2E veritabanı
+- [x] Ek/geçici madde başlıkları "Madde Ek 1" idi → "Ek Madde 1"
+
+## Faz 3 — Yönlendirmeli kontrol sihirbazı (2026-12-22, devam ediyor)
+
+Alan uzmanının "bir IT çalışanı gözüyle switch'te port açmayı seçip hangi mevzuatta hangi maddelerin
+ilgilendiğini ve olumlu/olumsuz değerlendirmeyi görsün" isteğiyle başlatıldı.
+
+- [x] Sihirbaz: `/kontrol` cihaz tipi → işlem → parametreler (dinamik form) → sonuç (yalnızca yayımlanmış içerik)
+- [x] Sonuç ekranı: renkli genel durum, kontrol edilen değişiklik özeti, birleştirilmiş Yap / Yapma / Kanıt
+      listeleri, mevzuat bazında madde listesi (kaynak linki, BİG seviyesi, madde metni, madde bazında en kötü
+      sonuç), kontrol bazında bulgu kartları, kural sürümü, son içerik güncellemesi, atıf ve sorumluluk notu
+- [x] Kayıt (`ComplianceCheck`, ticket no alanı): sonuç sunucuda yeniden hesaplanır, değişmez anlık görüntü
+- [x] Uygulandı / iptal işareti (geri alınamaz), metin ve bağlantı kanıtı, kurum denetim kaydı
+- [x] Geçmiş: arama (işlem, ticket, kişi), sonuç/durum/cihaz tipi/tarih filtresi
+- [x] Kabul e2e: giriş → switch işlemi → sonuç → kaydet → kanıt → uygulandı → geçmişte arama
+- [x] Demo veritabanı (`pnpm db:demo`): örnek banka kurumu, ÖRNEK kurallar ve önerilen (onaysız) eşlemeler;
+      GitHub Pages önizlemesi bu veritabanından, tüm seçenek kombinasyonlarının sonuçlarıyla üretilir
+
+- [x] Admin "Kurumlar": kurum açma, profil (sektör, kritik altyapı, kişisel veri, tabi mevzuat), kullanıcı
+      ekleme (yeni hesap geçici parolayla / mevcut hesap), rol değiştirme, çıkarma; kurum denetim kaydı
+      (alan uzmanı kararı 2026-12-22: admin ekranı + dosya kanıtı)
+- [x] Dosya kanıtı: en fazla 10 MB, uzantı listesi, SHA-256; yalnızca aynı kurumun üyeleri indirebilir (ek olarak)
+- [x] Testler: 134 birim/entegrasyon, 8 e2e (kurum/kullanıcı açma ve dosya kanıtı dahil)
+
+Açık:
+
+- [ ] Canlı ortam için kanıt dosyalarının bulut deposu (Vercel'e yayında; arayüz hazır)

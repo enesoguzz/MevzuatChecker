@@ -4,6 +4,7 @@ import { createPrismaClient } from "@uyumkontrol/db";
 import { applyImport } from "../import";
 import { ensurePlatformAdmin } from "../admin";
 import { seedBundle } from "./bundle";
+import { loadRegulationBundles, removePlaceholderArticles } from "./regulations";
 
 config({ path: path.resolve(import.meta.dirname, "../../../../.env"), quiet: true });
 
@@ -18,13 +19,24 @@ async function main() {
     const admin = await ensurePlatformAdmin(db, { email, password });
     console.log(`Platform admin ${admin.created ? "oluşturuldu" : "güncellendi"}: ${email}`);
 
-    const result = await applyImport(db, { userId: admin.id }, seedBundle, { dryRun: false });
-    if (!result.ok) {
-      console.error(result.issues);
-      throw new Error("Seed içeriği yüklenemedi");
-    }
-    for (const [entity, s] of Object.entries(result.summary)) {
-      console.log(`${entity.padEnd(20)} +${s.created} ~${s.updated} =${s.unchanged}`);
+    const actor = { userId: admin.id };
+    const removed = await removePlaceholderArticles(db, actor);
+    if (removed) console.log(`PLACEHOLDER madde kaldırıldı: ${removed}`);
+
+    for (const [label, bundle] of [
+      ["Resmî mevzuat", loadRegulationBundles()],
+      ["Örnek işlem/kural içeriği", seedBundle],
+    ] as const) {
+      const result = await applyImport(db, actor, bundle, { dryRun: false });
+      if (!result.ok) {
+        console.error(result.issues.slice(0, 20));
+        throw new Error(`${label} yüklenemedi`);
+      }
+      console.log(`— ${label}`);
+      for (const [entity, s] of Object.entries(result.summary)) {
+        if (s.created + s.updated + s.unchanged === 0) continue;
+        console.log(`${entity.padEnd(20)} +${s.created} ~${s.updated} =${s.unchanged}`);
+      }
     }
     console.log("Tüm seed içeriği draft durumunda. Yayımlamadan önce alan uzmanı doğrulamalı.");
   } finally {

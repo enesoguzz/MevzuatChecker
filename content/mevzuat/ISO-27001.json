@@ -1,0 +1,14 @@
+{
+  "regulations": [
+    {
+      "code": "ISO-27001",
+      "name": "ISO/IEC 27001:2022",
+      "kind": "standard",
+      "issuer": "ISO/IEC",
+      "version": "2022",
+      "sourceUrl": "https://www.iso.org/standard/27001",
+      "license": "Lisanslı standart; metin kopyalanmaz"
+    }
+  ],
+  "articles": []
+}

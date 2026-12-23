@@ -52,6 +52,7 @@ export async function transitionStatus(
 
     if (entity === "rule") await guardRuleTransition(tx, id, to);
     if (entity === "operation" && to === "published") await guardOperationPublish(tx, id);
+    if (to === "published") await guardNoPlaceholder(tx, entity, row);
 
     const now = new Date();
     const data: Record<string, unknown> = { status: to };
@@ -111,6 +112,16 @@ async function guardRuleTransition(tx: Tx, id: string, to: ContentStatus) {
 }
 
 async function guardOperationPublish(tx: Tx, operationId: string) {
+  const op = await tx.operation.findUniqueOrThrow({
+    where: { id: operationId },
+    include: { deviceType: { select: { status: true } } },
+  });
+  if (op.deviceType.status !== "published") {
+    throw new ContentError(
+      "dependency_not_published",
+      "İşlem yayımlanmadan önce cihaz tipi yayımlanmış olmalı",
+    );
+  }
   const params = await loadParameterDefinitions(tx, operationId);
   const rules = await tx.rule.findMany({
     where: { operationId, status: { not: "archived" } },
@@ -123,4 +134,102 @@ async function guardOperationPublish(tx: Tx, operationId: string) {
       `Parametrelerle uyumsuz kurallar var: ${broken.map((r) => `${r.ruleKey} v${r.version}`).join(", ")}`,
     );
   }
+}
+
+export const PLACEHOLDER_MARKER = "PLACEHOLDER";
+
+/** Son kullanıcıya görünen metin alanları: yayımlanırken PLACEHOLDER içeremezler. */
+const PUBLIC_TEXT_FIELDS: Record<ContentEntity, readonly string[]> = {
+  regulation: ["name", "issuer", "attribution"],
+  article: ["number", "title", "body", "summary"],
+  control: ["title", "description", "category"],
+  deviceType: ["name"],
+  operation: ["name", "description"],
+  rule: ["mustDo", "mustNotDo", "evidenceRequired", "rationale"],
+};
+
+const hasMarker = (v: unknown): boolean =>
+  typeof v === "string"
+    ? v.includes(PLACEHOLDER_MARKER)
+    : Array.isArray(v)
+      ? v.some(hasMarker)
+      : v !== null && typeof v === "object"
+        ? Object.values(v).some(hasMarker)
+        : false;
+
+/** Kaydın PLACEHOLDER içeren, son kullanıcıya görünen alanlarının adları. */
+export function placeholderFields(entity: ContentEntity, row: object): string[] {
+  const r = row as Record<string, unknown>;
+  return PUBLIC_TEXT_FIELDS[entity].filter((f) => hasMarker(r[f]));
+}
+
+/**
+ * Bilinmeyen içerik (PLACEHOLDER) yayımlanamaz: alan uzmanı doldurana kadar taslakta kalır.
+ * İşlemlerde parametre etiketleri, açıklamaları ve seçenekleri de denetlenir.
+ */
+async function guardNoPlaceholder(tx: Tx, entity: ContentEntity, row: object) {
+  const fields = placeholderFields(entity, row);
+  if (entity === "operation") {
+    const params = await tx.operationParameter.findMany({
+      where: { operationId: (row as { id: string }).id },
+      select: { key: true, label: true, helpText: true, options: true },
+    });
+    for (const p of params) {
+      if (hasMarker([p.label, p.helpText, p.options])) fields.push(`parameters.${p.key}`);
+    }
+  }
+  if (fields.length) {
+    throw new ContentError(
+      "placeholder_content",
+      "PLACEHOLDER içeren içerik yayımlanamaz",
+      fields.map((f) => ({ path: f, message: PLACEHOLDER_MARKER })),
+    );
+  }
+}
+
+/**
+ * Bir mevzuatın maddelerini toplu olarak bir sonraki duruma taşır: draft → reviewed ya da
+ * reviewed → published. Her madde için ayrı denetim kaydı yazılır. Görünen alanlarında PLACEHOLDER
+ * geçen maddeler yayımlanmaz (atlanır) — bilinmeyen içerik taslakta kalır.
+ */
+export async function bulkTransitionArticles(
+  db: Db,
+  actor: Actor,
+  regulationId: string,
+  to: "reviewed" | "published",
+): Promise<{ updated: number; skippedPlaceholder: number }> {
+  const from: ContentStatus = to === "reviewed" ? "draft" : "reviewed";
+  return db.$transaction(
+    async (tx) => {
+      const reg = await tx.regulation.findUnique({ where: { id: regulationId } });
+      if (!reg) throw new ContentError("not_found", "Mevzuat bulunamadı");
+      const rows = await tx.regulationArticle.findMany({
+        where: { regulationId, status: from },
+        select: { id: true, number: true, title: true, body: true, summary: true },
+      });
+      const isPlaceholder = (r: object) => placeholderFields("article", r).length > 0;
+      const eligible = to === "published" ? rows.filter((r) => !isPlaceholder(r)) : rows;
+      const now = new Date();
+      const data =
+        to === "reviewed"
+          ? { status: to, reviewedById: actor.userId, reviewedAt: now }
+          : { status: to, publishedById: actor.userId, publishedAt: now };
+      const ids = eligible.map((r) => r.id);
+      await tx.regulationArticle.updateMany({ where: { id: { in: ids } }, data });
+      for (const id of ids) {
+        await auditContent(
+          tx,
+          actor,
+          "content.status",
+          "article",
+          id,
+          { status: from },
+          { status: to },
+          { bulk: true, regulationId },
+        );
+      }
+      return { updated: ids.length, skippedPlaceholder: rows.length - eligible.length };
+    },
+    { timeout: 120_000, maxWait: 10_000 },
+  );
 }

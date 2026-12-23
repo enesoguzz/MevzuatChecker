@@ -123,6 +123,9 @@ importers:
       '@uyumkontrol/db':
         specifier: workspace:*
         version: link:../db
+      '@uyumkontrol/rules-engine':
+        specifier: workspace:*
+        version: link:../rules-engine
       '@uyumkontrol/shared':
         specifier: workspace:*
         version: link:../shared

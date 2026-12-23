@@ -2,6 +2,7 @@
 
 import {
   applyImport,
+  bulkTransitionArticles,
   createArticle,
   createControl,
   createDeviceType,
@@ -30,6 +31,7 @@ import {
   IMPORT_ENTITIES,
   type ContentStatus,
   type ImportEntity,
+  type RegulationKind,
 } from "@uyumkontrol/shared";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -86,15 +88,34 @@ export async function deleteDraftAction(
 
 // ─── Mevzuat ve maddeler ───
 
+/** Bir mevzuatın tüm taslak maddelerini incelendi / incelenmiş maddelerini yayımlandı yapar. */
+export async function bulkArticlesAction(
+  regulationId: string,
+  to: "reviewed" | "published",
+  _prev: ActionState,
+): Promise<ActionState> {
+  const a = await actor();
+  const r = await runAction(async () => {
+    await bulkTransitionArticles(db(), a, regulationId, to);
+  });
+  done();
+  return r;
+}
+
 const regulationInput = (fd: FormData) => ({
   code: str(fd, "code"),
   name: str(fd, "name"),
+  // Geçerliliği servisteki zod şeması doğrular.
+  kind: (str(fd, "kind") || undefined) as RegulationKind | undefined,
   issuer: str(fd, "issuer"),
   version: optStr(fd, "version"),
+  gazetteDate: optStr(fd, "gazetteDate"),
   effectiveDate: optStr(fd, "effectiveDate"),
   sourceUrl: optStr(fd, "sourceUrl"),
   license: optStr(fd, "license"),
   attribution: optStr(fd, "attribution"),
+  sourceSha256: optStr(fd, "sourceSha256"),
+  notes: optStr(fd, "notes"),
 });
 
 export async function saveRegulationAction(
@@ -116,6 +137,9 @@ export async function saveRegulationAction(
 const articleInput = (regulationId: string, fd: FormData) => ({
   regulationId,
   number: str(fd, "number"),
+  sortOrder: int(fd, "sortOrder"),
+  level: str(fd, "level") === "" ? null : int(fd, "level"),
+  repealed: bool(fd, "repealed"),
   title: str(fd, "title"),
   body: str(fd, "body"),
   summary: optStr(fd, "summary"),

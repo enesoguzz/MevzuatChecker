@@ -47,18 +47,37 @@ enum ParameterType {
 
 // ───────────────────────────── Mevzuat katmanı ─────────────────────────────
 
+/// Mevzuat belgesinin türü.
+enum RegulationKind {
+  law
+  presidential_decree
+  bylaw
+  communique
+  circular
+  guide
+  standard
+  other
+}
+
 model Regulation {
-  id            String        @id @default(cuid())
+  id            String         @id @default(cuid())
   /// Kısa kod: BIG, KVKK, 5651…
-  code          String        @unique
+  code          String         @unique
   name          String
+  kind          RegulationKind @default(other)
   issuer        String
   version       String?
-  effectiveDate DateTime?     @db.Date
+  /// Resmî Gazete yayım tarihi (varsa).
+  gazetteDate   DateTime?      @db.Date
+  effectiveDate DateTime?      @db.Date
   sourceUrl     String?
   license       String?
   /// Atıf metni (ör. BİG Rehberi CC BY 4.0 atfı).
   attribution   String?
+  /// Aktarımda kullanılan kaynak belgenin SHA-256 özeti (izlenebilirlik).
+  sourceSha256  String?
+  /// Uzman için not (ör. yürürlük durumu doğrulanmalı).
+  notes         String?
   status        ContentStatus @default(draft)
   createdById   String?
   reviewedById  String?
@@ -78,6 +97,12 @@ model RegulationArticle {
   regulationId  String
   /// Madde/bölüm numarası, kaynaktaki yazımıyla (serbest metin).
   number        String
+  /// Kaynaktaki sıra (madde numaraları metin olduğu için sıralama bununla yapılır).
+  sortOrder     Int           @default(0)
+  /// Rehberlerde tedbir seviyesi (ör. BİG Rehberi 1/2/3); maddelerde boş.
+  level         Int?
+  /// Kaynakta mülga olarak işaretli.
+  repealed      Boolean       @default(false)
   title         String
   /// Tam metin (KVKK ve BİG için tam metin saklanabilir — ürün kararı 2026-12-15).
   body          String
@@ -332,6 +357,8 @@ model ComplianceCheck {
   operationId    String
   params         Json
   freeText       String?
+  /// Değişiklik kaydı / ticket numarası (kullanıcı girer; denetimde eşleştirme için).
+  reference      String?
   /// Motor çıktısının değişmez anlık görüntüsü.
   result         Json
   overallStatus  OverallStatus
@@ -348,6 +375,7 @@ model ComplianceCheck {
   evidence  Evidence[]
 
   @@index([orgId, createdAt])
+  @@index([orgId, status])
   @@map("compliance_check")
 }
 
@@ -366,6 +394,10 @@ model Evidence {
   url         String?
   fileKey     String?
   fileName    String?
+  /// Dosya kanıtı: MIME türü, bayt cinsinden boyut ve SHA-256 (bütünlük doğrulaması için).
+  contentType String?
+  fileSize    Int?
+  sha256      String?
   createdById String
   createdAt   DateTime     @default(now())
 
